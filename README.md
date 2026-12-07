@@ -128,6 +128,7 @@ Ad-hoc builds get a new code identity each time, so macOS asks again for Accessi
 11. To ignore only the next copy, click on the menu icon with <kbd>OPTION (⌥)</kbd> + <kbd>SHIFT (⇧)</kbd> pressed.
 12. To run one of the item's [actions](#actions) from the keyboard, press <kbd>OPTION (⌥)</kbd> + <kbd>COMMAND (⌘)</kbd> + `n` (1–9) for the nth action in the Actions list (it used to be <kbd>CONTROL (⌃)</kbd> + `n`, which macOS reserves for switching Desktops). VoiceOver lists the same actions on each row.
 13. To customize the behavior, check "Preferences…" window, or press <kbd>COMMAND (⌘)</kbd> + <kbd>,</kbd>.
+14. New to MaccyPlus? **MaccyPlus Guide** at the bottom of the popup (or in the menu bar icon's right-click menu) opens a short tour. After an update with new features, a short What's New window shows them once.
 
 ## Actions
 
