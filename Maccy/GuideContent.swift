@@ -54,7 +54,7 @@ enum GuideApp {
   static let news: [GuidePage] = [
     GuidePage(news: "guide", introduced: "2.12.0",
               title: "New: the MaccyPlus Guide",
-              text: "A short guide walks through the history, actions, rules and shortcuts. Open it any time from the menu-bar icon's right-click menu or from About.",
+              text: "A short guide walks through the history, actions, rules and shortcuts. Open it any time from the bottom of the history, the right-click menu or About.",
               picture: "The first page of the MaccyPlus Guide.", art: .history, guide: "history")
   ]
 }

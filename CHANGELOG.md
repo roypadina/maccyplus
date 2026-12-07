@@ -10,8 +10,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [2.12.0] - 2026-12-07
 
 ### Added
-- The MaccyPlus Guide: a short paged tour of the history, actions, rules, shortcuts and plugins. It opens once on a fresh install, after the Welcome window; open it any time from the menu-bar icon's right-click menu, About or Settings › General. Skip closes it on any page.
+- The MaccyPlus Guide: a short paged tour of the history, actions, rules, shortcuts and plugins. It opens once on a fresh install, after the Welcome window; open it any time from the bottom of the history popup, the menu-bar icon's right-click menu, About or Settings › General. Skip closes it on any page.
 - What's New after updates: when an update brings new features, a short What's New window shows them, once. A launch at login opens nothing; the right-click menu marks "What's New in MaccyPlus" as New until you open it. Turn it off in Settings › General › Show What's New after updates.
+
+- Check for Updates… at the bottom of the history popup, beside About.
 
 ### Changed
 - The Ko-fi card's receipt shows since when it counts ("Since" the day you installed 2.11.0) instead of today's date, and the card stays away for a day after the Guide or What's New opened by itself.

@@ -66,6 +66,13 @@ class Footer: ItemsContainer {
           AppState.shared.openPreferences()
         }
       },
+      // MaccyPlus: updates come from this fork's own feed (Info.plist SUFeedURL), never upstream Maccy's.
+      FooterItem(title: "Check for Updates…", help: "Check for a new MaccyPlus version") {
+        SoftwareUpdater.shared.checkForUpdates()
+      },
+      FooterItem(title: "MaccyPlus Guide", help: "A short tour of the history, actions, rules and shortcuts") {
+        GuideWindow.showTour()
+      },
       FooterItem(
         title: "about",
         help: "about_tooltip"
