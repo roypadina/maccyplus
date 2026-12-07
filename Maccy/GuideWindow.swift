@@ -1,4 +1,4 @@
-// GuideKit 1.1.0 — vendored from finalize-app-release/references/guide-kit. Do not edit here.
+// GuideKit 1.1.1 — vendored from finalize-app-release/references/guide-kit. Do not edit here.
 // The guide + What's New window and launcher (AppKit + SwiftUI). Identical in every app: names only the kit's own
 // types and the app's `GuideApp`, `GuideArt` and `GuidePicture` (GuideContent.swift). No app code here.
 import OSLog
@@ -283,7 +283,7 @@ struct GuideView: View {
                 HStack(spacing: 8) {
                     Button("Skip", action: close)
                         .keyboardShortcut(.cancelAction)
-                        .help("Close; Help › \(GuideApp.name) Guide opens the guide again (Esc)")
+                        .help("Close (Esc); the \(GuideApp.name) Guide stays in the app's menus")
                     Spacer()
                     if model.pages.count > 1 {
                         Button("Back") { model.back() }

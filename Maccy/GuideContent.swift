@@ -2,7 +2,7 @@ import SwiftUI
 
 /// MaccyPlus's side of the guide kit (GuideState.swift + GuideWindow.swift are vendored and identical in every app):
 /// the adapter, the pages and their pictures. A change users can see updates this file in the same change: a `news`
-/// page stamped "2.12.0" (or, for a feature that has one, `updated: "2.12.0"` + `changed:`), every `tour` page that
+/// page stamped NEXT (or, for a feature that has one, an updated stamp of NEXT plus a changed line), every `tour` page that
 /// describes it, and the CHANGELOG.
 enum GuideApp {
   static let name = "MaccyPlus"
@@ -38,7 +38,7 @@ enum GuideApp {
               picture: "Actions with their own shortcuts and the run-automatically switch.", art: .shortcuts),
     GuidePage(tour: "plugins", introduced: "2.12.0",
               title: "Add your own actions",
-              text: "Settings › Plugins adds conditions and actions without rebuilding the app: a JSON transform or a small sandboxed script. Plugins only change text; they never open files or the network.",
+              text: "Settings › Plugins adds conditions and actions without rebuilding the app: a JSON transform or a small sandboxed script. Plugins you add only change text; they can't reach files or the network.",
               picture: "The plugins list with two plugins switched on.", art: .plugins),
     GuidePage(tour: "agents", introduced: "2.12.0",
               title: "Scripts can leave you values",
@@ -116,8 +116,8 @@ struct GuidePicture: View {
   private var historyList: some View {
     VStack(spacing: 2) {
       row("doc.text", "Meeting notes for Thursday", key: "⌘1", pinned: true)
-      row("link", "https://example.com/q3.pdf", key: "⌘2", selected: true)
-      row("doc.text", "RD-1234", key: "⌘3")
+      row("link", "https://example.com/report.pdf", key: "⌘2", selected: true)
+      row("doc.text", "ABC-123", key: "⌘3")
       row("terminal", "git status --short", key: "⌘4")
     }
     .padding([.horizontal, .bottom], 6)
@@ -136,8 +136,8 @@ struct GuidePicture: View {
       card(width: 190) {
         Text("Actions").font(.caption.weight(.semibold)).foregroundStyle(.secondary).padding([.horizontal, .top], 8)
         VStack(spacing: 2) {
-          row("safari", "Open in Browser", key: "⌥⌘1", selected: true)
-          row("magnifyingglass", "Search Google", key: "⌥⌘2")
+          row("safari", "Open as URL", key: "⌥⌘1", selected: true)
+          row("magnifyingglass", "Web search", key: "⌥⌘2")
           row("iphone", "Send to ntfy", key: "⌥⌘3")
         }
         .padding(6)
@@ -162,7 +162,7 @@ struct GuidePicture: View {
     card(width: 420) {
       VStack(spacing: 8) {
         ruleBox("Open ticket", "Matches the pattern [A-Z]+-[0-9]+", ["Web search: example.com/browse/{query}"])
-        ruleBox("Reveal paths in Finder", "Copied value is a file or folder path", ["Reveal in Finder", "Open File"])
+        ruleBox("Reveal paths in Finder", "Copied value is a file or folder path", ["Reveal in Finder", "Open file"])
       }
       .padding(10)
     }
@@ -238,6 +238,8 @@ struct GuidePicture: View {
           row(nil, "Settings…", key: "⌘,")
           row(nil, "About MaccyPlus")
           row(nil, "MaccyPlus Guide", selected: true)
+          row(nil, "What's New in MaccyPlus")
+          Divider().padding(.vertical, 2)
           row(nil, "Quit MaccyPlus", key: "⌘Q")
         }
         .padding(6)

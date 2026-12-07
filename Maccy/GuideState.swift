@@ -1,4 +1,4 @@
-// GuideKit 1.1.0 — vendored from finalize-app-release/references/guide-kit. Do not edit here.
+// GuideKit 1.1.1 — vendored from finalize-app-release/references/guide-kit. Do not edit here.
 // The guide + What's New version logic, pure Foundation. Identical in every app; no app code here.
 import Foundation
 
