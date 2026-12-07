@@ -81,6 +81,8 @@ It's a menu-bar app (no Dock icon). On first launch a **Welcome** window explain
 > [!WARNING]
 > **Beware of fake websites impersonating Maccy.** Malicious sites (such as `maccyapp.net` and `maccyapp.com`) distribute malware disguised as Maccy. [**maccy.app**](https://maccy.app) is the **only** official website for Maccy. MaccyPlus is only distributed from this repo and the `roypadina/tap` Homebrew tap.
 
+Looking for a Linux version? Try [Laccy](https://github.com/mlkonrad/laccy), a clipboard manager for GNOME, Sway, Hyprland and Niri.
+
 <!-- vim-markdown-toc GFM -->
 
 * [What MaccyPlus adds over Maccy](#what-maccyplus-adds-over-maccy)
