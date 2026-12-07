@@ -129,6 +129,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
   }
 
   func applicationDidFinishLaunching(_ aNotification: Notification) {
+    let quietLaunch = GuideLauncher.launchedAtLogin // MaccyPlus guide: read while launching
+    let existingInstall = UserDefaults.standard.bool(forKey: "didShowWelcome") // before Welcome writes it
     migrateUserDefaults()
     if !AppDelegate.isTesting { _ = SoftwareUpdater.shared } // MaccyPlus: starts the daily update check
     disableUnusedGlobalHotkeys()
@@ -139,6 +141,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
       WelcomeWindow.show()
     }
     if !AppDelegate.isTesting { SupportPrompt.setUp() } // MaccyPlus: Ko-fi support card
+    if !AppDelegate.isTesting { GuideLauncher.start(existingInstall: existingInstall, quietLaunch: quietLaunch) } // MaccyPlus
 
     panel = FloatingPanel(
       contentRect: NSRect(origin: .zero, size: Defaults[.windowSize]),
@@ -152,6 +155,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
   func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
     panel.toggle(height: AppState.shared.popup.height)
+    GuideLauncher.userOpenedApp() // MaccyPlus: opens what a login launch held back, once the popup closes
     return true
   }
 
@@ -260,6 +264,14 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     item("Show Support Prompt Now", #selector(statusMenuSupportPreview)) // ⌥ swaps it in for About; never recorded
     menu.items.last?.isAlternate = true
     menu.items.last?.keyEquivalentModifierMask = .option
+    item("MaccyPlus Guide", #selector(statusMenuGuide))
+    item("Show All What's New Pages", #selector(statusMenuAllNews)) // ⌥: unreleased pages too, for review
+    menu.items.last?.isAlternate = true
+    menu.items.last?.keyEquivalentModifierMask = .option
+    if GuideLauncher.hasNews {
+      item("What's New in MaccyPlus", #selector(statusMenuNews))
+      if GuideLauncher.hasPendingNews { menu.items.last?.badge = NSMenuItemBadge(string: "New") } // after a login launch
+    }
     menu.addItem(.separator())
     item("Quit MaccyPlus", #selector(NSApplication.terminate(_:)), key: "q")
     menu.items.last?.target = NSApp
@@ -270,6 +282,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
   @objc private func statusMenuSettings() { AppState.shared.openPreferences() }
   @objc private func statusMenuAbout() { AppState.shared.openAbout() }
   @objc private func statusMenuSupportPreview() { SupportPrompt.present(record: false) }
+  @objc private func statusMenuGuide() { GuideWindow.showTour() }
+  @objc private func statusMenuNews() { GuideWindow.showNews() }
+  @objc private func statusMenuAllNews() { GuideWindow.showAllNews() }
   @objc private func statusMenuSupportAnswer(_ sender: NSMenuItem) {
     SupportPanel.respond([SupportPromptState.Answer.support, .snooze, .never][sender.tag])
     SupportPanel.close()

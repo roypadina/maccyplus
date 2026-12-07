@@ -10,13 +10,13 @@ import XCTest
 @MainActor
 final class ScreenshotRenderTests: XCTestCase {
   // Renders a light and a "-dark" variant so the README can serve the one matching the GitHub theme.
-  private func render<V: View>(_ view: V, size: CGSize, name: String, wait: TimeInterval = 0.5) throws {
+  private func render<V: View>(_ view: V, size: CGSize, name: String, wait: TimeInterval = 0.5, dir: URL? = nil) throws {
     for dark in [false, true] {
-      try render(view, size: size, name: dark ? "\(name)-dark" : name, dark: dark, wait: wait)
+      try render(view, size: size, name: dark ? "\(name)-dark" : name, dark: dark, wait: wait, dir: dir)
     }
   }
 
-  private func render<V: View>(_ view: V, size: CGSize, name: String, dark: Bool, wait: TimeInterval) throws {
+  private func render<V: View>(_ view: V, size: CGSize, name: String, dark: Bool, wait: TimeInterval, dir: URL? = nil) throws {
     let host = NSHostingView(rootView: view.environment(\.colorScheme, dark ? .dark : .light))
     let window = NSWindow(
       contentRect: CGRect(origin: .zero, size: size),
@@ -82,9 +82,27 @@ final class ScreenshotRenderTests: XCTestCase {
     )
     NSGraphicsContext.restoreGraphicsState()
     let png = try XCTUnwrap(flat.representation(using: .png, properties: [:]))
-    let dir = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("maccyplus-shots")
+    let dir = dir ?? URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("maccyplus-shots")
     try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
     try png.write(to: dir.appendingPathComponent("\(name).png"))
+  }
+
+  /// Every guide page (NEXT ones too), light and dark, into $RENDER_GUIDE (default $TMPDIR/guide-renders/MaccyPlus) for review.
+  func testRenderGuide() throws {
+    let dir = URL(fileURLWithPath: ProcessInfo.processInfo.environment["RENDER_GUIDE"]
+      ?? NSTemporaryDirectory() + "guide-renders/MaccyPlus")
+    let size = CGSize(width: 560, height: 520)
+    for (i, page) in GuideApp.tour.enumerated() {
+      let model = GuideModel(pages: GuideApp.tour)
+      model.page = i
+      try render(GuideView(model: model, close: {}), size: size, name: "tour-\(page.id)", dir: dir)
+    }
+    for (i, page) in GuideApp.news.enumerated() {
+      let labels = GuideApp.news.map { GuidePageLabel(badge: GuideSchedule.badge($0, seen: "0").text) }
+      let model = GuideModel(pages: GuideApp.news, labels: labels, isNews: true)
+      model.page = i
+      try render(GuideView(model: model, close: {}), size: size, name: "news-\(page.id)", dir: dir)
+    }
   }
 
   func testRenderScreenshots() throws {

@@ -81,6 +81,8 @@ It's a menu-bar app (no Dock icon). On first launch a **Welcome** window explain
 > [!WARNING]
 > **Beware of fake websites impersonating Maccy.** Malicious sites (such as `maccyapp.net` and `maccyapp.com`) distribute malware disguised as Maccy. [**maccy.app**](https://maccy.app) is the **only** official website for Maccy. MaccyPlus is only distributed from this repo and the `roypadina/tap` Homebrew tap.
 
+Looking for a Linux version? Try [Laccy](https://github.com/mlkonrad/laccy), a clipboard manager for GNOME, Sway, Hyprland and Niri.
+
 <!-- vim-markdown-toc GFM -->
 
 * [What MaccyPlus adds over Maccy](#what-maccyplus-adds-over-maccy)
@@ -126,6 +128,7 @@ Ad-hoc builds get a new code identity each time, so macOS asks again for Accessi
 11. To ignore only the next copy, click on the menu icon with <kbd>OPTION (⌥)</kbd> + <kbd>SHIFT (⇧)</kbd> pressed.
 12. To run one of the item's [actions](#actions) from the keyboard, press <kbd>OPTION (⌥)</kbd> + <kbd>COMMAND (⌘)</kbd> + `n` (1–9) for the nth action in the Actions list (it used to be <kbd>CONTROL (⌃)</kbd> + `n`, which macOS reserves for switching Desktops). VoiceOver lists the same actions on each row.
 13. To customize the behavior, check "Preferences…" window, or press <kbd>COMMAND (⌘)</kbd> + <kbd>,</kbd>.
+14. New to MaccyPlus? **MaccyPlus Guide** at the bottom of the popup (or in the menu bar icon's right-click menu) opens a short tour. After an update with new features, a short What's New window shows them once.
 
 ## Actions
 

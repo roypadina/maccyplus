@@ -67,6 +67,9 @@ private struct AboutView: View {
         Link("Report an issue", destination: URL(string: "https://github.com/roypadina/maccyplus/issues")!)
         Button("Welcome Guide…") { WelcomeWindow.show() }
           .buttonStyle(.link)
+        Button("MaccyPlus Guide") { GuideWindow.showTour() }
+          .buttonStyle(.link)
+          .help("A short tour of the history, actions, rules and shortcuts")
       }
       .font(.callout)
 
@@ -114,6 +117,7 @@ private struct AboutView: View {
 // MaccyPlus: first-launch Welcome window (house style). Kept in this fork-owned file so it needs no new pbxproj entry.
 enum WelcomeWindow {
   private static var window: NSWindow?
+  static var isShowing: Bool { window?.isVisible == true } // the guide waits for it
 
   static func show() {
     if window == nil {
