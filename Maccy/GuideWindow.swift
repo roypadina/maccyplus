@@ -1,4 +1,4 @@
-// GuideKit 1.0.0 — vendored from finalize-app-release/references/guide-kit. Do not edit here.
+// GuideKit 1.1.0 — vendored from finalize-app-release/references/guide-kit. Do not edit here.
 // The guide + What's New window and launcher (AppKit + SwiftUI). Identical in every app: names only the kit's own
 // types and the app's `GuideApp`, `GuideArt` and `GuidePicture` (GuideContent.swift). No app code here.
 import OSLog
@@ -169,7 +169,13 @@ final class GuideWindow: NSWindow {
 @MainActor
 enum GuideLauncher {
     static var store = GuideStore()
+    /// A launch planned an automatic open (the tour or What's New); at most one per launch.
     private(set) static var openedThisLaunch = false
+    /// When the guide last opened by itself, so the app's support card can stay away from that moment.
+    private(set) static var openedAt: Date?
+    /// The support card's guard: quiet for a day after the guide opened by itself (apps run for weeks, and the
+    /// usual relaunch is an update, which is when What's New opens).
+    static func quietForSupport(now: Date = Date()) -> Bool { openedAt.map { now.timeIntervalSince($0) < 86_400 } ?? false }
     private static let log = Logger(subsystem: Bundle.main.bundleIdentifier ?? "GuideKit", category: "guide")
 
     /// The system started this launch as a login item (the launch Apple event says so). Read it while the app finishes
@@ -207,8 +213,8 @@ enum GuideLauncher {
             // Planned again: the user may have opened and closed the guide from a menu meanwhile.
             let now = GuideSchedule.plan(store, news: GuideApp.news, current: GuideApp.version, existingInstall: false, quietLaunch: false)
             switch now {
-            case .tour: GuideWindow.showTour()
-            case let .news(pages, from): GuideWindow.showNews(pages, from: from)
+            case .tour: GuideWindow.showTour(); openedAt = Date()
+            case let .news(pages, from): GuideWindow.showNews(pages, from: from); openedAt = Date()
             case .nothing: break
             }
         }

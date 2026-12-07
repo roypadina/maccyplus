@@ -120,7 +120,7 @@ enum SupportPrompt {
     let d = UserDefaults.standard
     // Not now: the popup or another MaccyPlus window up, a menu open (ours or another app's), a mouse button
     // down, nobody at the desk (no input in the last 10 s), typing right now, the screen locked, or a call.
-    guard !SupportPanel.isShowing, !GuideLauncher.openedThisLaunch, AppState.shared.popup.isClosed(),
+    guard !SupportPanel.isShowing, !GuideLauncher.quietForSupport(now: now), AppState.shared.popup.isClosed(),
           !NSApp.windows.contains(where: { $0.isVisible && $0.styleMask.contains(.titled) }),
           RunLoop.main.currentMode != .eventTracking, NSEvent.pressedMouseButtons == 0, !SupportPanel.menuOpen(),
           SupportPanel.idleSeconds() < 10, SupportPanel.idleSeconds(.keyDown) >= 2,
@@ -319,6 +319,8 @@ struct SupportPromptView: View {
   let pastes: Int
   let ruleActions: Int  // 0 = row hidden
   var settled = false  // start fully printed, no entry animation (screenshot renders)
+  /// Counting began at this install date (2.11.0 or the user's first launch): the receipt says "Since" it.
+  var since = UserDefaults.standard.object(forKey: SupportPrompt.installDateKey) as? Date
 
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
   @Environment(\.colorSchemeContrast) private var contrast
@@ -395,7 +397,7 @@ struct SupportPromptView: View {
         .resizable().frame(width: 22, height: 22)
         .accessibilityHidden(true)
       Text("MACCYPLUS ★ RECEIPT").font(.system(size: 11.5, weight: .bold, design: .monospaced)).tracking(1.4)
-      Text(Date().formatted(date: .abbreviated, time: .omitted))
+      Text(since.map { "Since \($0.formatted(date: .abbreviated, time: .omitted))" } ?? Date().formatted(date: .abbreviated, time: .omitted))
         .font(.system(size: 10, design: .monospaced)).foregroundStyle(faded)
         .padding(.bottom, 6)
       row("Picks from history", pastes.formatted())

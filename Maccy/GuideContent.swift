@@ -2,7 +2,7 @@ import SwiftUI
 
 /// MaccyPlus's side of the guide kit (GuideState.swift + GuideWindow.swift are vendored and identical in every app):
 /// the adapter, the pages and their pictures. A change users can see updates this file in the same change: a `news`
-/// page stamped "NEXT" (or, for a feature that has one, `updated: "NEXT"` + `changed:`), every `tour` page that
+/// page stamped "2.12.0" (or, for a feature that has one, `updated: "2.12.0"` + `changed:`), every `tour` page that
 /// describes it, and the CHANGELOG.
 enum GuideApp {
   static let name = "MaccyPlus"
@@ -17,34 +17,34 @@ enum GuideApp {
   }
 
   /// A release with Added/Changed entries that deliberately gets no What's New page: set to that version.
-  static let reviewedFor = "2.11.2"
+  static let reviewedFor = "2.12.0"
 
   static let tour: [GuidePage] = [
-    GuidePage(tour: "history", introduced: "NEXT",
+    GuidePage(tour: "history", introduced: "2.12.0",
               title: "Your clipboard, one key away",
               text: "Press ⌥⌘C or click the menu-bar icon, then type to search. Return copies the item, ⌥Return pastes it, and ⌥P pins it to the top.",
               picture: "The history popup with a search and a few copied items.", art: .history),
-    GuidePage(tour: "actions", introduced: "NEXT",
+    GuidePage(tour: "actions", introduced: "2.12.0",
               title: "Act on what you copied",
               text: "The Actions list beside the history shows what fits the selected item: open it, search for it, send it on. Press ⌥⌘1 to ⌥⌘9, or click an action.",
               picture: "A copied link selected in the history, with its actions beside it.", art: .actions),
-    GuidePage(tour: "rules", introduced: "NEXT",
+    GuidePage(tour: "rules", introduced: "2.12.0",
               title: "Rules decide what fits",
               text: "In Settings › Actions, a rule matches what you copy, such as a link, a ticket key, a file path, a pattern or the app it came from, and lists the actions for it. The top action is the default.",
               picture: "Two rules in Settings › Actions, each with its condition and actions.", art: .rules),
-    GuidePage(tour: "shortcuts", introduced: "NEXT",
+    GuidePage(tour: "shortcuts", introduced: "2.12.0",
               title: "One key per action",
               text: "Give any action its own global shortcut to run it on your latest copy from any app. A rule can also run its default action by itself whenever a matching value is copied.",
               picture: "Actions with their own shortcuts and the run-automatically switch.", art: .shortcuts),
-    GuidePage(tour: "plugins", introduced: "NEXT",
+    GuidePage(tour: "plugins", introduced: "2.12.0",
               title: "Add your own actions",
               text: "Settings › Plugins adds conditions and actions without rebuilding the app: a JSON transform or a small sandboxed script. Plugins only change text; they never open files or the network.",
               picture: "The plugins list with two plugins switched on.", art: .plugins),
-    GuidePage(tour: "agents", introduced: "NEXT",
+    GuidePage(tour: "agents", introduced: "2.12.0",
               title: "Scripts can leave you values",
               text: "Scripts and AI agents can add, label and read history items with the MaccyPlus history command, so a value they made is waiting at the top of your history.",
               picture: "A terminal adding a labelled item to the history.", art: .agents),
-    GuidePage(tour: "menu", introduced: "NEXT",
+    GuidePage(tour: "menu", introduced: "2.12.0",
               title: "Right-click for the rest",
               text: "Right-click the menu-bar icon for Check for Updates, Settings, About and this guide. ⌥-click the icon to pause recording copies.",
               picture: "The menu-bar icon's right-click menu.", art: .menu)
@@ -52,7 +52,7 @@ enum GuideApp {
 
   /// What's New pages, one per feature worth showing after an update.
   static let news: [GuidePage] = [
-    GuidePage(news: "guide", introduced: "NEXT",
+    GuidePage(news: "guide", introduced: "2.12.0",
               title: "New: the MaccyPlus Guide",
               text: "A short guide walks through the history, actions, rules and shortcuts. Open it any time from the menu-bar icon's right-click menu or from About.",
               picture: "The first page of the MaccyPlus Guide.", art: .history, guide: "history")
