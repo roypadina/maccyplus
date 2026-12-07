@@ -120,7 +120,7 @@ enum SupportPrompt {
     let d = UserDefaults.standard
     // Not now: the popup or another MaccyPlus window up, a menu open (ours or another app's), a mouse button
     // down, nobody at the desk (no input in the last 10 s), typing right now, the screen locked, or a call.
-    guard !SupportPanel.isShowing, AppState.shared.popup.isClosed(),
+    guard !SupportPanel.isShowing, !GuideLauncher.openedThisLaunch, AppState.shared.popup.isClosed(),
           !NSApp.windows.contains(where: { $0.isVisible && $0.styleMask.contains(.titled) }),
           RunLoop.main.currentMode != .eventTracking, NSEvent.pressedMouseButtons == 0, !SupportPanel.menuOpen(),
           SupportPanel.idleSeconds() < 10, SupportPanel.idleSeconds(.keyDown) >= 2,

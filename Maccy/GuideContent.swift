@@ -1,0 +1,247 @@
+import SwiftUI
+
+/// MaccyPlus's side of the guide kit (GuideState.swift + GuideWindow.swift are vendored and identical in every app):
+/// the adapter, the pages and their pictures. A change users can see updates this file in the same change: a `news`
+/// page stamped "NEXT" (or, for a feature that has one, `updated: "NEXT"` + `changed:`), every `tour` page that
+/// describes it, and the CHANGELOG.
+enum GuideApp {
+  static let name = "MaccyPlus"
+  static let releaseNotes = URL(string: "https://github.com/roypadina/maccyplus/releases")!
+  static var version: String { SupportPrompt.appVersion }
+  /// Other windows the guide waits for: the history popup, Welcome, the Ko-fi card.
+  static var isBusy: Bool { !AppState.shared.popup.isClosed() || WelcomeWindow.isShowing || SupportPanel.isShowing }
+  /// Forceful, as the app's other windows: on macOS 14+ a plain activate() can be refused.
+  static func present(_ window: NSWindow) {
+    NSApp.activate(ignoringOtherApps: true)
+    window.makeKeyAndOrderFront(nil)
+  }
+
+  /// A release with Added/Changed entries that deliberately gets no What's New page: set to that version.
+  static let reviewedFor = "2.11.2"
+
+  static let tour: [GuidePage] = [
+    GuidePage(tour: "history", introduced: "NEXT",
+              title: "Your clipboard, one key away",
+              text: "Press ⌥⌘C or click the menu-bar icon, then type to search. Return copies the item, ⌥Return pastes it, and ⌥P pins it to the top.",
+              picture: "The history popup with a search and a few copied items.", art: .history),
+    GuidePage(tour: "actions", introduced: "NEXT",
+              title: "Act on what you copied",
+              text: "The Actions list beside the history shows what fits the selected item: open it, search for it, send it on. Press ⌥⌘1 to ⌥⌘9, or click an action.",
+              picture: "A copied link selected in the history, with its actions beside it.", art: .actions),
+    GuidePage(tour: "rules", introduced: "NEXT",
+              title: "Rules decide what fits",
+              text: "In Settings › Actions, a rule matches what you copy, such as a link, a ticket key, a file path, a pattern or the app it came from, and lists the actions for it. The top action is the default.",
+              picture: "Two rules in Settings › Actions, each with its condition and actions.", art: .rules),
+    GuidePage(tour: "shortcuts", introduced: "NEXT",
+              title: "One key per action",
+              text: "Give any action its own global shortcut to run it on your latest copy from any app. A rule can also run its default action by itself whenever a matching value is copied.",
+              picture: "Actions with their own shortcuts and the run-automatically switch.", art: .shortcuts),
+    GuidePage(tour: "plugins", introduced: "NEXT",
+              title: "Add your own actions",
+              text: "Settings › Plugins adds conditions and actions without rebuilding the app: a JSON transform or a small sandboxed script. Plugins only change text; they never open files or the network.",
+              picture: "The plugins list with two plugins switched on.", art: .plugins),
+    GuidePage(tour: "agents", introduced: "NEXT",
+              title: "Scripts can leave you values",
+              text: "Scripts and AI agents can add, label and read history items with the MaccyPlus history command, so a value they made is waiting at the top of your history.",
+              picture: "A terminal adding a labelled item to the history.", art: .agents),
+    GuidePage(tour: "menu", introduced: "NEXT",
+              title: "Right-click for the rest",
+              text: "Right-click the menu-bar icon for Check for Updates, Settings, About and this guide. ⌥-click the icon to pause recording copies.",
+              picture: "The menu-bar icon's right-click menu.", art: .menu)
+  ]
+
+  /// What's New pages, one per feature worth showing after an update.
+  static let news: [GuidePage] = [
+    GuidePage(news: "guide", introduced: "NEXT",
+              title: "New: the MaccyPlus Guide",
+              text: "A short guide walks through the history, actions, rules and shortcuts. Open it any time from the menu-bar icon's right-click menu or from About.",
+              picture: "The first page of the MaccyPlus Guide.", art: .history, guide: "history")
+  ]
+}
+
+/// One picture per page; a What's New page adds its case here and its view in `GuidePicture`.
+enum GuideArt: CaseIterable { case history, actions, rules, shortcuts, plugins, agents, menu }
+
+/// One page's picture. Drawn mocks with made-up, fixed data: the app's real panes read the user's own history and
+/// rules, which must never show in a picture.
+struct GuidePicture: View {
+  let art: GuideArt
+
+  var body: some View {
+    switch art {
+    case .history: history
+    case .actions: actions
+    case .rules: rules
+    case .shortcuts: shortcuts
+    case .plugins: plugins
+    case .agents: agents
+    case .menu: menu
+    }
+  }
+
+  private func card<C: View>(width: CGFloat = 300, @ViewBuilder _ content: () -> C) -> some View {
+    VStack(alignment: .leading, spacing: 0, content: content)
+      .frame(width: width)
+      .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+      .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(.separator, lineWidth: 0.5))
+      .shadow(color: .black.opacity(0.15), radius: 6, y: 2)
+  }
+
+  private func row(_ icon: String?, _ text: String, key: String? = nil, selected: Bool = false, pinned: Bool = false) -> some View {
+    HStack(spacing: 8) {
+      if let icon { Image(systemName: icon).frame(width: 16).foregroundStyle(selected ? .white : .secondary) }
+      Text(text).lineLimit(1)
+      Spacer(minLength: 4)
+      if pinned { Image(systemName: "pin.fill").font(.caption).foregroundStyle(selected ? .white : .secondary) }
+      if let key { Text(key).font(.callout.monospaced()).foregroundStyle(selected ? .white : .secondary) }
+    }
+    .font(.callout)
+    .foregroundStyle(selected ? .white : .primary)
+    .padding(.horizontal, 8).padding(.vertical, 5)
+    .background(selected ? AnyShapeStyle(.tint) : AnyShapeStyle(.clear), in: RoundedRectangle(cornerRadius: 5))
+  }
+
+  private func search(_ text: String) -> some View {
+    HStack(spacing: 6) {
+      Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+      Text(text)
+      Spacer()
+    }
+    .font(.callout)
+    .padding(6)
+    .background(.quaternary, in: RoundedRectangle(cornerRadius: 6))
+    .padding(8)
+  }
+
+  private var historyList: some View {
+    VStack(spacing: 2) {
+      row("doc.text", "Meeting notes for Thursday", key: "⌘1", pinned: true)
+      row("link", "https://example.com/q3.pdf", key: "⌘2", selected: true)
+      row("doc.text", "RD-1234", key: "⌘3")
+      row("terminal", "git status --short", key: "⌘4")
+    }
+    .padding([.horizontal, .bottom], 6)
+  }
+
+  private var history: some View {
+    card(width: 320) {
+      search("rep")
+      historyList
+    }
+  }
+
+  private var actions: some View {
+    HStack(alignment: .top, spacing: 10) {
+      card(width: 270) { historyList.padding(.top, 6) }
+      card(width: 190) {
+        Text("Actions").font(.caption.weight(.semibold)).foregroundStyle(.secondary).padding([.horizontal, .top], 8)
+        VStack(spacing: 2) {
+          row("safari", "Open in Browser", key: "⌥⌘1", selected: true)
+          row("magnifyingglass", "Search Google", key: "⌥⌘2")
+          row("iphone", "Send to ntfy", key: "⌥⌘3")
+        }
+        .padding(6)
+      }
+    }
+  }
+
+  private func ruleBox(_ name: String, _ condition: String, _ actions: [String]) -> some View {
+    VStack(alignment: .leading, spacing: 6) {
+      Text(name).font(.headline)
+      Label(condition, systemImage: "line.3.horizontal.decrease.circle").font(.callout).foregroundStyle(.secondary)
+      ForEach(actions, id: \.self) { action in
+        Label(action, systemImage: "bolt").font(.callout)
+      }
+    }
+    .padding(10)
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 8))
+  }
+
+  private var rules: some View {
+    card(width: 420) {
+      VStack(spacing: 8) {
+        ruleBox("Open ticket", "Matches the pattern [A-Z]+-[0-9]+", ["Web search: example.com/browse/{query}"])
+        ruleBox("Reveal paths in Finder", "Copied value is a file or folder path", ["Reveal in Finder", "Open File"])
+      }
+      .padding(10)
+    }
+  }
+
+  private func keycap(_ text: String) -> some View {
+    Text(text).font(.callout.monospaced())
+      .padding(.horizontal, 8).padding(.vertical, 3)
+      .background(.background, in: RoundedRectangle(cornerRadius: 5))
+      .overlay(RoundedRectangle(cornerRadius: 5).strokeBorder(.separator))
+  }
+
+  private var shortcuts: some View {
+    card(width: 420) {
+      VStack(alignment: .leading, spacing: 10) {
+        HStack { Label("Web search", systemImage: "bolt"); Spacer(); Text("Shortcut:").foregroundStyle(.secondary); keycap("⌃⌥⌘J") }
+        HStack { Label("Reveal in Finder", systemImage: "bolt"); Spacer(); Text("Shortcut:").foregroundStyle(.secondary); keycap("⌃⌥⌘F") }
+        Divider()
+        Toggle("Run the default action automatically when a matching value is copied", isOn: .constant(true))
+          .toggleStyle(.switch).controlSize(.small)
+      }
+      .font(.callout)
+      .padding(12)
+    }
+  }
+
+  private func plugin(_ name: String, _ kind: String, _ icon: String) -> some View {
+    HStack(spacing: 10) {
+      Image(systemName: icon).font(.title3).frame(width: 24).foregroundStyle(.tint)
+      VStack(alignment: .leading, spacing: 1) {
+        Text(name)
+        Text(kind).font(.caption).foregroundStyle(.secondary)
+      }
+      Spacer()
+      Toggle("", isOn: .constant(true)).toggleStyle(.switch).controlSize(.small).labelsHidden()
+    }
+    .font(.callout)
+  }
+
+  private var plugins: some View {
+    card(width: 380) {
+      VStack(alignment: .leading, spacing: 10) {
+        Text("Plugins").font(.headline)
+        plugin("Strip tracking parameters", "Declarative · action", "curlybraces")
+        plugin("Title Case", "JavaScript · action", "chevron.left.forwardslash.chevron.right")
+        plugin("Looks like an order number", "JavaScript · condition", "chevron.left.forwardslash.chevron.right")
+      }
+      .padding(12)
+    }
+  }
+
+  private var agents: some View {
+    card(width: 440) {
+      VStack(alignment: .leading, spacing: 4) {
+        Text("$ printf 'SELECT 1;' | MaccyPlus history add \\")
+        Text("    --label \"orders-debug\" --note \"DataGrip → dev\"")
+        Text("$ MaccyPlus history list --label orders-debug").padding(.top, 6)
+      }
+      .font(.callout.monospaced())
+      .padding(12)
+    }
+  }
+
+  private var menu: some View {
+    VStack(alignment: .trailing, spacing: 6) {
+      Image(nsImage: MenuIcon.maccy.image)
+        .padding(.horizontal, 10).padding(.vertical, 4)
+        .background(.quaternary, in: RoundedRectangle(cornerRadius: 5))
+      card(width: 230) {
+        VStack(alignment: .leading, spacing: 2) {
+          row(nil, "Check for Updates…")
+          Divider().padding(.vertical, 2)
+          row(nil, "Settings…", key: "⌘,")
+          row(nil, "About MaccyPlus")
+          row(nil, "MaccyPlus Guide", selected: true)
+          row(nil, "Quit MaccyPlus", key: "⌘Q")
+        }
+        .padding(6)
+      }
+    }
+  }
+}
