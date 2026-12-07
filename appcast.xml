@@ -6,6 +6,25 @@
     <description>Most recent changes with links to updates.</description>
     <language>en</language>
     <item>
+      <title>2.12.0</title>
+      <description>
+        <![CDATA[
+          <ul>
+            <li>The MaccyPlus Guide: a short paged tour of the history, actions, rules, shortcuts and plugins. It opens once on a fresh install, after the Welcome window; open it any time from the bottom of the history popup, the menu-bar icon's right-click menu, About or Settings › General. Skip closes it on any page.</li>
+            <li>What's New after updates: when an update brings new features, a short What's New window shows them, once. A launch at login opens nothing; the right-click menu marks "What's New in MaccyPlus" as New until you open it. Turn it off in Settings › General › Show What's New after updates.</li>
+            <li>Check for Updates… and MaccyPlus Guide at the bottom of the history popup.</li>
+            <li>Indonesian translation (from Maccy 2.8.0).</li>
+            <li>The Ko-fi card's receipt shows since when it counts ("Since" the day you installed 2.11.0) instead of today's date, and the card stays away for up to a day after the Guide or What's New opened by itself.</li>
+            <li>A pinned item that has no free shortcut key no longer runs on an unrelated key press (from Maccy 2.8.0).</li>
+          </ul>
+        ]]>
+      </description>
+      <pubDate>Mon, 07 Dec 2026 19:40:00 +0200</pubDate>
+      <releaseNotesLink>https://github.com/roypadina/maccyplus/releases/tag/v2.12.0</releaseNotesLink>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/roypadina/maccyplus/releases/download/v2.12.0/MaccyPlus.zip" length="9407625" type="application/octet-stream" sparkle:version="88" sparkle:shortVersionString="2.12.0" sparkle:edSignature="HgvhmiVzZWmeTTl00OYaag3NBtyLSU1euN3VEzMUB9kexhDCIOFTck5TAIjcz74egbtwG7X50ZZbdQARAPEPAw=="/>
+    </item>
+    <item>
       <title>2.11.2</title>
       <description>
         <![CDATA[
