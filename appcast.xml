@@ -6,6 +6,21 @@
     <description>Most recent changes with links to updates.</description>
     <language>en</language>
     <item>
+      <title>2.12.1</title>
+      <description>
+        <![CDATA[
+          <ul>
+            <li>What's New after updates is always on; the Settings switch is gone.</li>
+            <li>After the Guide or What's New opens by itself, the support card stays away for a day, also across a relaunch.</li>
+          </ul>
+        ]]>
+      </description>
+      <pubDate>Thu, 10 Dec 2026 17:30:00 +0200</pubDate>
+      <releaseNotesLink>https://github.com/roypadina/maccyplus/releases/tag/v2.12.1</releaseNotesLink>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/roypadina/maccyplus/releases/download/v2.12.1/MaccyPlus.zip" length="9408109" type="application/octet-stream" sparkle:version="89" sparkle:shortVersionString="2.12.1" sparkle:edSignature="uP/4SRtcX3gTyxJSjmX9DDym695VGPomZ3S2P3Ve5cV6GPPWT5awQ0MCyvOo72JL7NiKNCWA/N5LaJEnkyB8DQ=="/>
+    </item>
+    <item>
       <title>2.12.0</title>
       <description>
         <![CDATA[
