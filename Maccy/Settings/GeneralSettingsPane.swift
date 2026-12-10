@@ -26,7 +26,6 @@ struct GeneralSettingsPane: View {
         Toggle(isOn: $updater.automaticallyChecksForUpdates) {
           Text("CheckForUpdates", tableName: "GeneralSettings")
         }
-        GuideSettingsToggle() // MaccyPlus
         Button("MaccyPlus Guide") { GuideWindow.showTour() }
           .help("A short tour of the history, actions, rules and shortcuts")
       }
