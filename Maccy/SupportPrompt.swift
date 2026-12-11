@@ -1,5 +1,7 @@
 import AppKit
 import CoreAudio
+import Defaults
+import LaunchAtLogin
 import SwiftUI
 
 // MaccyPlus: the Ko-fi support card. Counting starts with the version that ships it; everything stays in
@@ -92,13 +94,13 @@ enum SupportPrompt {
   }
 
   /// History.select(): one item picked from history (copied or pasted).
-  static func notePaste() { count(pastesKey) }
+  static func notePaste() { UsageData.count("picks"); count(pastesKey) }
 
   /// A rule action ran to the end (replaced the clipboard or did its side effect).
-  static func noteRuleAction() { count(ruleActionsKey) }
+  static func noteRuleAction() { UsageData.count("ruleActions"); count(ruleActionsKey) }
 
   /// A rule action failed (beep): no card right after it.
-  static func noteFailure() { pending?.cancel() }
+  static func noteFailure() { UsageData.count("ruleActionFailed"); pending?.cancel() }
 
   /// Counts the event, then gives the card one try ~20 s later; a newer event restarts the wait.
   private static func count(_ key: String) {
@@ -120,13 +122,23 @@ enum SupportPrompt {
     let d = UserDefaults.standard
     // Not now: the popup or another MaccyPlus window up, a menu open (ours or another app's), a mouse button
     // down, nobody at the desk (no input in the last 10 s), typing right now, the screen locked, or a call.
-    guard !SupportPanel.isShowing, !GuideLauncher.quietForSupport(now: now), AppState.shared.popup.isClosed(),
+    guard !SupportPanel.isShowing, !FeedbackCardPanel.isShowing, !GuideLauncher.quietForSupport(now: now),
+          AppState.shared.popup.isClosed(),
           !NSApp.windows.contains(where: { $0.isVisible && $0.styleMask.contains(.titled) }),
           RunLoop.main.currentMode != .eventTracking, NSEvent.pressedMouseButtons == 0, !SupportPanel.menuOpen(),
           SupportPanel.idleSeconds() < 10, SupportPanel.idleSeconds(.keyDown) >= 2,
           !SupportPanel.screenLocked, !SupportPanel.micInUse(),
-          let installDate = d.object(forKey: installDateKey) as? Date,
-          state.mayAsk(now: now, installDate: installDate, pastes: d.integer(forKey: pastesKey), appVersion: appVersion)
+          let installDate = d.object(forKey: installDateKey) as? Date
+    else { return }
+    // The feedback card goes first (it asks for words, not money); the two cards stay ≥ 14 days apart.
+    let uses = d.integer(forKey: pastesKey) + d.integer(forKey: ruleActionsKey)
+    if FeedbackPrompt.state.mayAsk(now: now, installDate: installDate, uses: uses, otherCardShownAt: state.shownAt.max()) {
+      FeedbackPrompt.state.recordShown(now)
+      return FeedbackPrompt.present()
+    }
+    if let feedbackShown = FeedbackPrompt.state.shownAt.max(), now < feedbackShown.addingTimeInterval(14 * SupportPromptState.day) { return }
+    if FeedbackPrompt.state.holdsSupportAsk(now: now, appVersion: appVersion) { return }
+    guard state.mayAsk(now: now, installDate: installDate, pastes: d.integer(forKey: pastesKey), appVersion: appVersion)
     else { return }
     state.recordShown(now)
     present()
@@ -134,19 +146,109 @@ enum SupportPrompt {
 
   /// `record: false` = the ⌥ menu preview: shows the real card but never touches the ask bookkeeping.
   static func present(record: Bool = true) {
+    guard !FeedbackCardPanel.isShowing else { return }
     let d = UserDefaults.standard
     SupportPanel.show(pastes: d.integer(forKey: pastesKey), ruleActions: d.integer(forKey: ruleActionsKey)) { answer in
       if answer == .support { NSWorkspace.shared.open(URL(string: "https://ko-fi.com/roypadina")!) }
       guard record else { return }
+      let name = switch answer { case .support: "supportCard_tip"; case .snooze: "supportCard_snooze"; case .never: "supportCard_never" }
+      UsageData.count(name)
       state.record(answer, now: Date(), appVersion: appVersion)
     }
   }
 
   static func makeWay() {
     pending?.cancel()
+    if FeedbackCardPanel.isShowing { FeedbackCardPanel.answer(.notNow) }
     guard SupportPanel.isShowing else { return }
     SupportPanel.respond(.snooze)
     SupportPanel.close()
+  }
+}
+
+/// The "tell me what's missing" card and the report form (FeedbackKit.swift, FeedbackCard.swift, UsageData.swift are
+/// vendored and identical in every app). It shows at the same settled moment as the Ko-fi card, first, and the two
+/// stay ≥ 14 days apart. State lives in UserDefaults → feedbackPrompt.
+enum FeedbackPrompt {
+  static let stateKey = "feedbackPrompt"
+  static let relay = "maccyplus"
+
+  static var state: FeedbackPromptState {
+    get {
+      UserDefaults.standard.data(forKey: stateKey)
+        .flatMap { try? JSONDecoder().decode(FeedbackPromptState.self, from: $0) } ?? FeedbackPromptState()
+    }
+    set { UserDefaults.standard.set(try? JSONEncoder().encode(newValue), forKey: stateKey) }
+  }
+
+  /// At launch: the report form's app facts, the usage-data wiring, and the daily-report tick.
+  static func setUp() {
+    FeedbackWindow.app = FeedbackApp(
+      name: "MaccyPlus", slug: relay, repo: "roypadina/maccyplus", bugField: "description",
+      diagnostics: {
+        ["Accessibility: \(Accessibility.allowed ? "granted" : "not granted")",
+         "Paste automatically: \(Defaults[.pasteByDefault] ? "on" : "off")",
+         "Rules: \(ActionEngine.shared.rules.count)"]
+      },
+      present: { GuideApp.present($0) },
+      supporterNote: "Tipped on Ko-fi? Add your Ko-fi name and your request goes to the front of my queue.",
+      onBugSent: { state.recordBugSent(now: Date(), appVersion: SupportPrompt.appVersion) })
+    UsageData.slug = relay
+    UsageData.endpoint = { FeedbackWindow.app.endpoint }
+    // The app runs for weeks: check twice an hour whether today's report is due (it sends at most one a day).
+    Timer.scheduledTimer(withTimeInterval: 1800, repeats: true) { _ in MainActor.assumeIsolated { sendUsageIfDue() } }
+    sendUsageIfDue()
+  }
+
+  static func sendUsageIfDue() {
+    UsageData.sendIfDue(installDate: UserDefaults.standard.object(forKey: SupportPrompt.installDateKey) as? Date,
+                        settings: usageSettings())
+  }
+
+  /// Settings snapshot for the daily usage report: booleans, enums and buckets only. Never rule names or text,
+  /// plugin or marketplace names, app ids, regular expressions or anything copied.
+  static func usageSettings() -> [String: String] {
+    let types = Defaults[.enabledPasteboardTypes]
+    return [
+      "launchAtLogin": String(LaunchAtLogin.isEnabled),
+      "autoUpdateChecks": String(UserDefaults.standard.object(forKey: "SUEnableAutomaticChecks") as? Bool ?? true),  // Sparkle's own switch
+      "searchMode": Defaults[.searchMode].rawValue,
+      "popupPosition": Defaults[.popupPosition].rawValue,
+      "pinTo": Defaults[.pinTo].rawValue,
+      "menuIcon": Defaults[.menuIcon].rawValue,
+      "pasteByDefault": String(Defaults[.pasteByDefault]),
+      "removeFormattingByDefault": String(Defaults[.removeFormattingByDefault]),
+      "showInStatusBar": String(Defaults[.showInStatusBar]),
+      "showRecentCopyInMenuBar": String(Defaults[.showRecentCopyInMenuBar]),
+      "clearOnQuit": String(Defaults[.clearOnQuit]),
+      "storesText": String(!types.isDisjoint(with: StorageType.text.types)),
+      "storesImages": String(!types.isDisjoint(with: StorageType.images.types)),
+      "storesFiles": String(!types.isDisjoint(with: StorageType.files.types)),
+      "historySize": UsageData.bucket(Defaults[.size] / 50),  // 1-2 = 50-149 items, 11+ = 550 and up
+      "ignoredApps": UsageData.bucket(Defaults[.ignoredApps].count),
+      "ignoreRegexps": UsageData.bucket(Defaults[.ignoreRegexp].count),
+      "rules": UsageData.bucket(ActionEngine.shared.rules.count),
+      "pluginSources": UsageData.bucket(Defaults[.installedMarketplaces].count + Defaults[.localMarketplaceFolders].count),
+    ]
+  }
+
+  /// `record: false` = the ⌥ menu preview: the real card, but the ask bookkeeping stays untouched.
+  static func present(record: Bool = true) {
+    guard !FeedbackCardPanel.isShowing, !SupportPanel.isShowing else { return }
+    FeedbackCardPanel.show(appName: "MaccyPlus", accent: Theme.feedback, onAccent: Theme.onSignal,
+                           hasRelay: !FeedbackWindow.app.endpoint.isEmpty,
+                           giveUp: { SupportPanel.idleSeconds() > 120 || SupportPanel.micInUse() },
+                           onAnswer: { answer in answered(answer, record: record) },
+                           onClosed: {})
+  }
+
+  private static func answered(_ answer: FeedbackPromptState.Answer, record: Bool) {
+    // Open the form after this answer has finished: its window becoming key makes way for cards (makeWay).
+    if case .report(let kind) = answer { DispatchQueue.main.async { FeedbackWindow.show(kind) } }
+    guard record else { return }
+    let name = switch answer { case .report: "feedbackCard_report"; case .notNow: "feedbackCard_notNow"; case .never: "feedbackCard_never" }
+    UsageData.count(name)
+    state.record(answer, now: Date())
   }
 }
 
@@ -172,6 +274,9 @@ private enum Theme {
                         dark: NSColor(red: 1.00, green: 0.37, blue: 0.36, alpha: 1),    // #FF5E5B
                         hcLight: NSColor(red: 0.64, green: 0.14, blue: 0.13, alpha: 1), // #A32320
                         hcDark: NSColor(red: 1.00, green: 0.53, blue: 0.51, alpha: 1))  // #FF8783
+  /// The feedback card's buttons: deep blue in light, bright blue in dark; `onSignal` text is ≥ 4.5:1 on both.
+  static let feedback = dyn(light: NSColor(red: 0.12, green: 0.37, blue: 0.80, alpha: 1),  // #1F5FCC
+                            dark: NSColor(red: 0.37, green: 0.63, blue: 1.00, alpha: 1))   // #5FA0FF
   /// Ink text on the bright dark-mode fill, white on the deep light-mode fill.
   static let onSignal = dyn(light: .white, dark: NSColor(red: 0.05, green: 0.07, blue: 0.13, alpha: 1))
 }

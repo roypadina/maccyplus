@@ -1,0 +1,121 @@
+import Foundation
+import Testing
+@testable import Maccy
+
+@MainActor
+struct FeedbackPromptTests {
+  private let day: TimeInterval = 86400
+  private let install = Date(timeIntervalSince1970: 1_800_000_000)
+
+  private func may(_ state: FeedbackPromptState, days: Double, uses: Int = 20, other: Date? = nil) -> Bool {
+    state.mayAsk(now: install.addingTimeInterval(days * day), installDate: install, uses: uses, otherCardShownAt: other)
+  }
+
+  @Test("First ask needs 7 days and 10 uses")
+  func firstAskNeedsSevenDaysAndTenUses() {
+    let state = FeedbackPromptState()
+    #expect(!may(state, days: 6.9))
+    #expect(!may(state, days: 8, uses: 9))
+    #expect(may(state, days: 7, uses: 10))
+  }
+
+  @Test("A sent bug holds the tip card until a new version or 30 days")
+  func sentBugHoldsTipAsk() throws {
+    var state = FeedbackPromptState()
+    #expect(!state.holdsSupportAsk(now: install, appVersion: "2.13.0"))
+    state.recordBugSent(now: install, appVersion: "2.13.0")
+    #expect(state.holdsSupportAsk(now: install.addingTimeInterval(29 * day), appVersion: "2.13.0"))
+    #expect(!state.holdsSupportAsk(now: install.addingTimeInterval(30 * day), appVersion: "2.13.0"))
+    #expect(!state.holdsSupportAsk(now: install.addingTimeInterval(day), appVersion: "2.13.1"))
+    let decoded = try JSONDecoder().decode(FeedbackPromptState.self, from: JSONEncoder().encode(state))
+    #expect(decoded == state)
+    #expect(try JSONDecoder().decode(FeedbackPromptState.self, from: Data("{}".utf8)).bugSentAt == nil)
+  }
+
+  @Test("60 days between asks, 120 after a report")
+  func sixtyDaysBetweenAsksAndQuietAfterAnswers() {
+    var state = FeedbackPromptState()
+    let shown = install.addingTimeInterval(8 * day)
+    state.recordShown(shown)
+    state.record(.notNow, now: shown)
+    #expect(!may(state, days: 8 + 59))
+    #expect(may(state, days: 8 + 60))
+    state.record(.report(.bug), now: shown)
+    #expect(!may(state, days: 8 + 119))
+    #expect(may(state, days: 8 + 120))
+  }
+
+  @Test("Never is for good, and an install gets 3 asks")
+  func neverIsForeverAndThreeAsksPerInstall() {
+    var state = FeedbackPromptState()
+    state.record(.never, now: install)
+    #expect(!may(state, days: 5000))
+    state = FeedbackPromptState()
+    for index in 0..<3 { state.recordShown(install.addingTimeInterval(Double(10 + index * 100) * day)) }
+    #expect(!may(state, days: 1000))
+  }
+
+  @Test("14 days away from the Ko-fi card")
+  func fourteenDaysAwayFromTheOtherCard() {
+    let other = install.addingTimeInterval(10 * day)
+    #expect(!may(FeedbackPromptState(), days: 23.9, other: other))
+    #expect(may(FeedbackPromptState(), days: 24, other: other))
+  }
+
+  @Test("The GitHub fallback stays short for Hebrew and emoji")
+  func gitHubFallbackStaysShort() {
+    let app = FeedbackApp(name: "MaccyPlus", slug: "maccyplus", repo: "roypadina/maccyplus", bugField: "description")
+    let url = FeedbackClient.githubURL(app, kind: .bug, title: "באג", details: String(repeating: "העתקה 📋 ", count: 600),
+                                       diagnostics: ["v1"])
+    #expect(url.absoluteString.utf8.count <= 6000)
+    #expect(url.absoluteString.contains("description="))
+  }
+
+  @Test("The GitHub fallback prefills the template field")
+  func gitHubFallbackPrefillsTemplateField() {
+    let app = FeedbackApp(name: "MaccyPlus", slug: "maccyplus", repo: "roypadina/maccyplus", bugField: "description")
+    let url = FeedbackClient.githubURL(app, kind: .feature, title: "Zoom & Meet", details: "x", diagnostics: ["v1"])
+    let items = URLComponents(url: url, resolvingAgainstBaseURL: false)!.queryItems!
+    #expect(items.first { $0.name == "template" }?.value == "feature_request.yml")
+    #expect(items.first { $0.name == "title" }?.value == "Zoom & Meet")
+    #expect(items.first { $0.name == "problem" }?.value == "x\n\nv1")
+  }
+
+  @Test("The bug template has the field the app prefills")
+  func bugTemplateHasTheField() throws {
+    let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+    let template = try String(contentsOf: root.appendingPathComponent(".github/ISSUE_TEMPLATE/bug_report.yml"), encoding: .utf8)
+    #expect(template.contains("id: description"))
+  }
+}
+
+@MainActor
+struct UsageDataTests {
+  @Test("Never sends or counts under test")
+  func neverSendsUnderTest() {
+    #expect(UsageData.blocked)
+  }
+
+  /// The report is the whole list of what is ever sent: this pins its keys and the settings snapshot's keys.
+  @Test("The report holds only the documented keys")
+  func reportHoldsOnlyTheDocumentedKeys() throws {
+    let settings = FeedbackPrompt.usageSettings()
+    let report = UsageData.report(installDate: Date(timeIntervalSinceNow: -10 * 86400), settings: settings,
+                                  counts: ["picks": 3], now: Date())
+    #expect(Set(report.keys) == ["app", "install", "day", "version", "build", "os", "arch", "lang",
+                                 "installAge", "settings", "counts"])
+    #expect(Set(settings.keys) == [
+      "launchAtLogin", "autoUpdateChecks", "searchMode", "popupPosition", "pinTo", "menuIcon", "pasteByDefault",
+      "removeFormattingByDefault", "showInStatusBar", "showRecentCopyInMenuBar", "clearOnQuit", "storesText",
+      "storesImages", "storesFiles", "historySize", "ignoredApps", "ignoreRegexps", "rules", "pluginSources"])
+    #expect(report["installAge"] as? String == "8-30")
+    #expect(settings.values.allSatisfy { $0.count <= 12 }, "settings carry enums, bools and buckets only")
+  }
+
+  @Test("Buckets")
+  func buckets() {
+    #expect(UsageData.bucket(0) == "0")
+    #expect(UsageData.bucket(4) == "3-5")
+    #expect(UsageData.bucket(50) == "11+")
+  }
+}

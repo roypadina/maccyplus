@@ -141,6 +141,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
       WelcomeWindow.show()
     }
     if !AppDelegate.isTesting { SupportPrompt.setUp() } // MaccyPlus: Ko-fi support card
+    if !AppDelegate.isTesting { FeedbackPrompt.setUp() } // MaccyPlus: bug/feature reports, usage data, feedback card
     if !AppDelegate.isTesting { GuideLauncher.start(existingInstall: existingInstall, quietLaunch: quietLaunch) } // MaccyPlus
 
     panel = FloatingPanel(
@@ -257,6 +258,14 @@ class AppDelegate: NSObject, NSApplicationDelegate {
       }
       menu.addItem(.separator())
     }
+    if FeedbackCardPanel.isShowing { // the feedback card is mouse-only; same four answers here
+      menu.addItem(.sectionHeader(title: "Feedback for MaccyPlus"))
+      for (tag, title) in ["Report a Bug…", "Request a Feature…", "Not Now", "Don't Ask Again"].enumerated() {
+        item(title, #selector(statusMenuFeedbackAnswer(_:)))
+        menu.items.last?.tag = tag
+      }
+      menu.addItem(.separator())
+    }
     item(SoftwareUpdater.shared.menuTitle, #selector(statusMenuCheckForUpdates))
     menu.addItem(.separator())
     item("Settings…", #selector(statusMenuSettings), key: ",")
@@ -264,6 +273,11 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     item("Show Support Prompt Now", #selector(statusMenuSupportPreview)) // ⌥ swaps it in for About; never recorded
     menu.items.last?.isAlternate = true
     menu.items.last?.keyEquivalentModifierMask = .option
+    item(FeedbackKind.bug.menuTitle, #selector(statusMenuReportBug))
+    item("Show Feedback Prompt Now", #selector(statusMenuFeedbackPreview)) // ⌥ swaps it in for Report a Bug; never recorded
+    menu.items.last?.isAlternate = true
+    menu.items.last?.keyEquivalentModifierMask = .option
+    item(FeedbackKind.feature.menuTitle, #selector(statusMenuRequestFeature))
     item("MaccyPlus Guide", #selector(statusMenuGuide))
     item("Show All What's New Pages", #selector(statusMenuAllNews)) // ⌥: unreleased pages too, for review
     menu.items.last?.isAlternate = true
@@ -282,6 +296,12 @@ class AppDelegate: NSObject, NSApplicationDelegate {
   @objc private func statusMenuSettings() { AppState.shared.openPreferences() }
   @objc private func statusMenuAbout() { AppState.shared.openAbout() }
   @objc private func statusMenuSupportPreview() { SupportPrompt.present(record: false) }
+  @objc private func statusMenuReportBug() { FeedbackWindow.show(.bug) }
+  @objc private func statusMenuRequestFeature() { FeedbackWindow.show(.feature) }
+  @objc private func statusMenuFeedbackPreview() { FeedbackPrompt.present(record: false) }
+  @objc private func statusMenuFeedbackAnswer(_ sender: NSMenuItem) {
+    FeedbackCardPanel.answer([FeedbackPromptState.Answer.report(.bug), .report(.feature), .notNow, .never][sender.tag])
+  }
   @objc private func statusMenuGuide() { GuideWindow.showTour() }
   @objc private func statusMenuNews() { GuideWindow.showNews() }
   @objc private func statusMenuAllNews() { GuideWindow.showAllNews() }

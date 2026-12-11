@@ -8,8 +8,9 @@ enum GuideApp {
   static let name = "MaccyPlus"
   static let releaseNotes = URL(string: "https://github.com/roypadina/maccyplus/releases")!
   static var version: String { SupportPrompt.appVersion }
-  /// Other windows the guide waits for: the history popup, Welcome, the Ko-fi card.
-  static var isBusy: Bool { !AppState.shared.popup.isClosed() || WelcomeWindow.isShowing || SupportPanel.isShowing }
+  /// Other windows the guide waits for: the history popup, Welcome, the Ko-fi and feedback cards.
+  static var isBusy: Bool { !AppState.shared.popup.isClosed() || WelcomeWindow.isShowing || SupportPanel.isShowing
+    || FeedbackCardPanel.isShowing }
   /// Forceful, as the app's other windows: on macOS 14+ a plain activate() can be refused.
   static func present(_ window: NSWindow) {
     NSApp.activate(ignoringOtherApps: true)
@@ -17,7 +18,7 @@ enum GuideApp {
   }
 
   /// A release with Added/Changed entries that deliberately gets no What's New page: set to that version.
-  static let reviewedFor = "2.12.1"
+  static let reviewedFor = "2.13.0"
 
   static let tour: [GuidePage] = [
     GuidePage(tour: "history", introduced: "2.12.0",
@@ -46,7 +47,7 @@ enum GuideApp {
               picture: "A terminal adding a labelled item to the history.", art: .agents),
     GuidePage(tour: "menu", introduced: "2.12.0",
               title: "Right-click for the rest",
-              text: "Right-click the menu-bar icon for Check for Updates, Settings, About and this guide. ⌥-click the icon to pause recording copies.",
+              text: "Right-click the menu-bar icon for Check for Updates, Settings, About, Report a Bug, Request a Feature and this guide. ⌥-click the icon to pause recording copies.",
               picture: "The menu-bar icon's right-click menu.", art: .menu)
   ]
 
@@ -237,6 +238,8 @@ struct GuidePicture: View {
           Divider().padding(.vertical, 2)
           row(nil, "Settings…", key: "⌘,")
           row(nil, "About MaccyPlus")
+          row(nil, "Report a Bug…")
+          row(nil, "Request a Feature…")
           row(nil, "MaccyPlus Guide", selected: true)
           row(nil, "What's New in MaccyPlus")
           Divider().padding(.vertical, 2)

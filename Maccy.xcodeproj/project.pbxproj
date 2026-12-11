@@ -49,6 +49,7 @@
 		9B24FC30A093450F29E2CC4A /* View+Invisible.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DC045710F4F8773D1A5EC87 /* View+Invisible.swift */; };
 		C0FFEE000000000000000003 /* ShortenedTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0FFEE000000000000000004 /* ShortenedTests.swift */; };
 		28751EA3A9128FA6EE49E0D4 /* SupportPromptTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21B3075611DB5B605FE0116A /* SupportPromptTests.swift */; };
+		659FD32BBA538CDBA4C748FF /* FeedbackTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A3A5B119D22CD2F6D9D208A /* FeedbackTests.swift */; };
 		1086B12CC6A4147356443D99 /* GuideContentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B15C475A514B83CCB04FBF1 /* GuideContentTests.swift */; };
 		63E9830DA48A3B9CBA64753F /* GuideTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7413DD59F862EAB913B1ED6F /* GuideTests.swift */; };
 		A60B4DDAA95ACB59A2EC0076 /* GuideStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10F66C233D3703FBA46464B2 /* GuideStateTests.swift */; };
@@ -149,6 +150,9 @@
 		9AA69BB132DB4C9FA4E1E398 /* BuiltinProviders.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1AEB61E332E4F2BBC3E4915 /* BuiltinProviders.swift */; };
 		DA6D98E22AEABE03008A77CE /* Accessibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA6D98E12AEABE03008A77CE /* Accessibility.swift */; };
 		25DB35111D070B2030B50C96 /* SupportPrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = B39BDD8515CBAC51B93219A9 /* SupportPrompt.swift */; };
+		49F3A66EC4428A6CBDEB9B72 /* UsageData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 054784E88DEF34ED573C6580 /* UsageData.swift */; };
+		B5EA61180B279CA17842D82F /* FeedbackCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B61097FDF687D12BB5348F2B /* FeedbackCard.swift */; };
+		ED9993BB6219558C2EAD81CD /* FeedbackKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F071F12BF8E19DF19EE19A8 /* FeedbackKit.swift */; };
 		B0FEE00C6FEF91E2A3162006 /* GuideContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = E537D8F9F812DEC18DAFCD92 /* GuideContent.swift */; };
 		98BDBEDE683E5B0DDDC34F07 /* GuideWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51671C624499D576B0FCC7F5 /* GuideWindow.swift */; };
 		011923EE8BF20A67EC144811 /* GuideState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FBDE2C9AB04826317CDA17E /* GuideState.swift */; };
@@ -313,6 +317,7 @@
 		BC59C5474269463B8A32BCEF /* pt */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pt; path = pt.lproj/AppearanceSettings.strings; sourceTree = "<group>"; };
 		C0FFEE000000000000000004 /* ShortenedTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortenedTests.swift; sourceTree = "<group>"; };
 		21B3075611DB5B605FE0116A /* SupportPromptTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupportPromptTests.swift; sourceTree = "<group>"; };
+		6A3A5B119D22CD2F6D9D208A /* FeedbackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackTests.swift; sourceTree = "<group>"; };
 		9B15C475A514B83CCB04FBF1 /* GuideContentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideContentTests.swift; sourceTree = "<group>"; };
 		7413DD59F862EAB913B1ED6F /* GuideTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideTests.swift; sourceTree = "<group>"; };
 		10F66C233D3703FBA46464B2 /* GuideStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideStateTests.swift; sourceTree = "<group>"; };
@@ -546,6 +551,9 @@
 		29F892DE26D74479963E5C1D /* DeclarativeEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeclarativeEngineTests.swift; sourceTree = "<group>"; };
 		DA6D98E12AEABE03008A77CE /* Accessibility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Accessibility.swift; sourceTree = "<group>"; };
 		B39BDD8515CBAC51B93219A9 /* SupportPrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupportPrompt.swift; sourceTree = "<group>"; };
+		054784E88DEF34ED573C6580 /* UsageData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageData.swift; sourceTree = "<group>"; };
+		B61097FDF687D12BB5348F2B /* FeedbackCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackCard.swift; sourceTree = "<group>"; };
+		2F071F12BF8E19DF19EE19A8 /* FeedbackKit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackKit.swift; sourceTree = "<group>"; };
 		E537D8F9F812DEC18DAFCD92 /* GuideContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideContent.swift; sourceTree = "<group>"; };
 		51671C624499D576B0FCC7F5 /* GuideWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideWindow.swift; sourceTree = "<group>"; };
 		1FBDE2C9AB04826317CDA17E /* GuideState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideState.swift; sourceTree = "<group>"; };
@@ -890,6 +898,7 @@
 				CA110ED10000000000000002 /* CollectionSurroundingTests.swift */,
 				C0FFEE000000000000000004 /* ShortenedTests.swift */,
 				21B3075611DB5B605FE0116A /* SupportPromptTests.swift */,
+				6A3A5B119D22CD2F6D9D208A /* FeedbackTests.swift */,
 				9B15C475A514B83CCB04FBF1 /* GuideContentTests.swift */,
 				7413DD59F862EAB913B1ED6F /* GuideTests.swift */,
 				10F66C233D3703FBA46464B2 /* GuideStateTests.swift */,
@@ -1009,6 +1018,9 @@
 				DAAEB195219694AE00A7883C /* About.swift */,
 				DA6D98E12AEABE03008A77CE /* Accessibility.swift */,
 				B39BDD8515CBAC51B93219A9 /* SupportPrompt.swift */,
+				054784E88DEF34ED573C6580 /* UsageData.swift */,
+				B61097FDF687D12BB5348F2B /* FeedbackCard.swift */,
+				2F071F12BF8E19DF19EE19A8 /* FeedbackKit.swift */,
 				E537D8F9F812DEC18DAFCD92 /* GuideContent.swift */,
 				51671C624499D576B0FCC7F5 /* GuideWindow.swift */,
 				1FBDE2C9AB04826317CDA17E /* GuideState.swift */,
@@ -1316,6 +1328,7 @@
 				CA110ED10000000000000001 /* CollectionSurroundingTests.swift in Sources */,
 				C0FFEE000000000000000003 /* ShortenedTests.swift in Sources */,
 				28751EA3A9128FA6EE49E0D4 /* SupportPromptTests.swift in Sources */,
+				659FD32BBA538CDBA4C748FF /* FeedbackTests.swift in Sources */,
 				1086B12CC6A4147356443D99 /* GuideContentTests.swift in Sources */,
 				63E9830DA48A3B9CBA64753F /* GuideTests.swift in Sources */,
 				A60B4DDAA95ACB59A2EC0076 /* GuideStateTests.swift in Sources */,
@@ -1397,6 +1410,9 @@
 				DAAEB196219694AE00A7883C /* About.swift in Sources */,
 				DA6D98E22AEABE03008A77CE /* Accessibility.swift in Sources */,
 				25DB35111D070B2030B50C96 /* SupportPrompt.swift in Sources */,
+				49F3A66EC4428A6CBDEB9B72 /* UsageData.swift in Sources */,
+				B5EA61180B279CA17842D82F /* FeedbackCard.swift in Sources */,
+				ED9993BB6219558C2EAD81CD /* FeedbackKit.swift in Sources */,
 				B0FEE00C6FEF91E2A3162006 /* GuideContent.swift in Sources */,
 				98BDBEDE683E5B0DDDC34F07 /* GuideWindow.swift in Sources */,
 				011923EE8BF20A67EC144811 /* GuideState.swift in Sources */,
@@ -2066,7 +2082,7 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 89;
+				CURRENT_PROJECT_VERSION = 90;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -2083,7 +2099,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 2.12.1;
+				MARKETING_VERSION = 2.13.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.royp.MaccyPlus;
 				PRODUCT_NAME = "MaccyPlus";
 				PRODUCT_MODULE_NAME = Maccy;
@@ -2105,7 +2121,7 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 89;
+				CURRENT_PROJECT_VERSION = 90;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -2121,7 +2137,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 2.12.1;
+				MARKETING_VERSION = 2.13.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.royp.MaccyPlus;
 				PRODUCT_NAME = "MaccyPlus";
 				PRODUCT_MODULE_NAME = Maccy;
