@@ -6,6 +6,23 @@
     <description>Most recent changes with links to updates.</description>
     <language>en</language>
     <item>
+      <title>2.13.0</title>
+      <description>
+        <![CDATA[
+          <ul>
+            <li>Report a Bug… and Request a Feature… in the menu-bar icon's right-click menu: write it in the app and it becomes a GitHub issue, no GitHub account needed.</li>
+            <li>Now and then, at the same quiet moment as the Ko-fi card, a small card asks whether anything is broken or missing. "Don't Ask Again" stops it for good.</li>
+            <li>Anonymous usage data, sent once a day. Turn it off in Settings › General › Share anonymous usage data. Details in the README.</li>
+            <li>After you send a bug report, the Ko-fi card waits until the next version or 30 days.</li>
+          </ul>
+        ]]>
+      </description>
+      <pubDate>Sat, 12 Dec 2026 00:55:00 +0200</pubDate>
+      <releaseNotesLink>https://github.com/roypadina/maccyplus/releases/tag/v2.13.0</releaseNotesLink>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/roypadina/maccyplus/releases/download/v2.13.0/MaccyPlus.zip" length="9716319" type="application/octet-stream" sparkle:version="90" sparkle:shortVersionString="2.13.0" sparkle:edSignature="rbsZ0ZnNxSGmMnL2arVMVp0Q9vp2USbQZiibteGnsCJDM0P5p6WQl1kH11jsgvwU+v7DwYyq9azqMB1Q88dxDw=="/>
+    </item>
+    <item>
       <title>2.12.1</title>
       <description>
         <![CDATA[
