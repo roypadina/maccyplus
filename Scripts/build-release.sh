@@ -4,8 +4,14 @@
 # (the maintainer does this so macOS keeps the Accessibility grant across updates).
 set -e
 cd "$(dirname "$0")/.."
+# Relay for Report a Bug + usage data: release builds only, never committed, so forks and source builds post nowhere.
+case "${FEEDBACK_ENDPOINT:-}" in
+  "" | https://*) ;;
+  *) echo "FEEDBACK_ENDPOINT must start with https://" >&2; exit 1 ;;
+esac
+echo "FeedbackEndpoint: ${FEEDBACK_ENDPOINT:-none (reports open GitHub in the browser, no usage data)}"
 xcodebuild build -project Maccy.xcodeproj -scheme Maccy -configuration Release \
-  -derivedDataPath build ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO
+  -derivedDataPath build ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO FEEDBACK_ENDPOINT="${FEEDBACK_ENDPOINT:-}"
 APP=build/Build/Products/Release/MaccyPlus.app
 if [ -n "${MACCYPLUS_SIGN_IDENTITY:-}" ]; then
   ENT=$(mktemp)

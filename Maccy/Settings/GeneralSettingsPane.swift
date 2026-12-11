@@ -16,6 +16,7 @@ struct GeneralSettingsPane: View {
   @State private var pasteWithoutFormatting = HistoryItemAction.pasteWithoutFormatting.modifierFlags.description
 
   @State private var updater = SoftwareUpdater.shared
+  @State private var usageData = UsageData.enabled
 
   var body: some View {
     Settings.Container(contentWidth: 450) {
@@ -28,6 +29,17 @@ struct GeneralSettingsPane: View {
         }
         Button("MaccyPlus Guide") { GuideWindow.showTour() }
           .help("A short tour of the history, actions, rules and shortcuts")
+        if !UsageData.endpoint().isEmpty { // builds without a relay send nothing, so no switch either
+          Toggle("Share anonymous usage data", isOn: $usageData)
+            .onChange(of: usageData) { _, isOn in UsageData.enabled = isOn }
+            .onAppear { usageData = UsageData.enabled }
+          Text("Once a day: app version, macOS version, which settings are on and counts such as picks from history, "
+            + "with a random ID that isn't tied to you or your Mac. Never what you copied, rule or plugin names, "
+            + "or app names. Turning this off deletes the ID.")
+            .fixedSize(horizontal: false, vertical: true)
+            .foregroundStyle(.gray)
+            .controlSize(.small)
+        }
       }
 
       Settings.Section(label: { Text("Open", tableName: "GeneralSettings") }) {

@@ -410,11 +410,28 @@ You can use it to suggest changes in translations and localize the application t
 
 ## Feature requests and contributions
 
-Have an idea for MaccyPlus? [Request a feature](https://github.com/roypadina/maccyplus/issues/new?template=feature_request.yml) and say what you're trying to do; that matters more than the exact feature. Found a bug? [Report it](https://github.com/roypadina/maccyplus/issues/new?template=bug_report.yml).
+The quickest way is from the app: **Report a Bug…** or **Request a Feature…** in the menu-bar icon's right-click menu. No GitHub account needed; your report becomes a public GitHub issue, so leave out anything private. Now and then, at the same quiet moment as the Ko-fi card, a small card asks whether anything is broken or missing: after 7 days and 10 uses, at most 3 times, and never twice within 60 days. "Don't Ask Again" stops it for good.
+
+Or on GitHub: have an idea for MaccyPlus? [Request a feature](https://github.com/roypadina/maccyplus/issues/new?template=feature_request.yml) and say what you're trying to do; that matters more than the exact feature. Found a bug? [Report it](https://github.com/roypadina/maccyplus/issues/new?template=bug_report.yml).
 
 Code is welcome too: small, focused pull requests, and an issue first for anything bigger. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Tipped on [Ko-fi](https://ko-fi.com/roypadina)? Add your Ko-fi name to the request and it goes to the front of my queue. It's a thank-you, not a purchase: no promise on what ships or when.
+
+## Privacy
+
+**Usage data (on by default).** Once a day the release build sends one anonymous report, so I can see which versions and features are used and what to fix next. The report never holds what you copied, your rules, plugin or app names, or anything that identifies you. It holds:
+
+- a random ID made on your Mac (not tied to you, your Mac or your Apple ID), the day, the app version and build, the macOS major version (for example 27), Apple Silicon or Intel, and your language;
+- how long ago MaccyPlus was installed, in ranges (0, 1, 2–7, 8–30, 31–90, 91+ days);
+- which settings are on: booleans, choices and count ranges (0, 1–2, 3–5, 6–10, 11+), such as paste automatically, the search mode, the popup position, which kinds of items are stored, how many rules, ignored apps and plugin sources you have ([the full list](Maccy/SupportPrompt.swift), `FeedbackPrompt.usageSettings()`);
+- counts since the last report: picks from the history, rule actions run and failed, and which button you chose on the feedback and Ko-fi cards.
+
+The complete list of fields is one function: `UsageData.report` in [UsageData.swift](Maccy/UsageData.swift). The report goes through a small relay I run on Cloudflare, which stores it (one row per install per day) and forwards it to [TelemetryDeck](https://telemetrydeck.com) (EU-hosted, built for privacy). Neither stores your IP address. The first report waits at least 24 hours after you install or update to a version that has the switch.
+
+**Turn it off:** Settings › General › Share anonymous usage data, or `defaults write com.royp.MaccyPlus usageDataEnabled -bool false`. Off deletes the random ID and any counts not yet sent, and nothing more is sent.
+
+**Bug reports and feature requests** you send from the app go through the same relay and become public GitHub issues. They hold what you type, how long the form was open (a spam check) and the app and Mac details shown under the checkbox (app version and build, macOS version, Apple Silicon or Intel, whether Accessibility is granted, whether Paste automatically is on, and how many rules you have; ticked by default, untick to leave them out). Source builds (without the release relay) open GitHub in your browser instead and send nothing.
 
 ## More Mac apps by Roy
 
@@ -429,7 +446,7 @@ Free, open-source Mac menu-bar apps and terminal tools, all on one site: **[apps
 
 If MaccyPlus saves you time with your clipboard, you can support its development — it's optional and always appreciated.
 
-Once in a while, MaccyPlus asks too. A small receipt card shows up about 20 seconds after you pick an item from the history (copy or paste), or a rule action runs, while you are still at the Mac. It only appears after more than 60 picks from the history, and at most 3 times a year. "Ask me in 2 weeks" snoozes it, and "Nope, don't ask again" keeps it away until the next major version. If you open the history popup, a MaccyPlus window or an update prompt while the card is still open, it closes and counts as a snooze; one left unanswered for 5 minutes, or when you step away (2 minutes without input, sleep or screen lock), fades and counts as a snooze too. It never takes keyboard focus, and its counts stay on your Mac.
+Once in a while, MaccyPlus asks too. A small receipt card shows up about 20 seconds after you pick an item from the history (copy or paste), or a rule action runs, while you are still at the Mac. It only appears after more than 60 picks from the history, and at most 3 times a year. "Ask me in 2 weeks" snoozes it, and "Nope, don't ask again" keeps it away until the next major version. If you open the history popup, a MaccyPlus window or an update prompt while the card is still open, it closes and counts as a snooze; one left unanswered for 5 minutes, or when you step away (2 minutes without input, sleep or screen lock), fades and counts as a snooze too. It never takes keyboard focus. The two cards (this one and the feedback card above) never show within 14 days of each other, and after you send a bug report the Ko-fi card waits until the next version or 30 days. The receipt's numbers are counted on your Mac; they also go in the anonymous usage report if you leave that on (see [Privacy](#privacy)).
 
 [![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/roypadina)
 

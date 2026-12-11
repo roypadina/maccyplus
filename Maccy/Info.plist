@@ -36,6 +36,8 @@
 	<true/>
 	<key>SUEnableInstallerLauncherService</key>
 	<true/>
+	<key>FeedbackEndpoint</key>
+	<string>$(FEEDBACK_ENDPOINT)</string>
 	<key>SUFeedURL</key>
 	<string>https://raw.githubusercontent.com/roypadina/maccyplus/main/appcast.xml</string>
 	<key>SUPublicEDKey</key>
