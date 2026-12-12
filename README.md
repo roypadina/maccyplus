@@ -424,6 +424,7 @@ Tipped on [Ko-fi](https://ko-fi.com/roypadina)? Add your Ko-fi name to the reque
 
 - a random ID made on your Mac (not tied to you, your Mac or your Apple ID), the day, the app version and build, the macOS major version (for example 27), Apple Silicon or Intel, and your language;
 - how long ago MaccyPlus was installed, in ranges (0, 1, 2–7, 8–30, 31–90, 91+ days);
+- which of my other apps are installed on this Mac: only their names, checked against a fixed list of my apps (for example MeetAlert or PullPing);
 - which settings are on: booleans, choices and count ranges (0, 1–2, 3–5, 6–10, 11+), such as paste automatically, the search mode, the popup position, which kinds of items are stored, how many rules, ignored apps and plugin sources you have ([the full list](Maccy/SupportPrompt.swift), `FeedbackPrompt.usageSettings()`);
 - counts since the last report: picks from the history, rule actions run and failed, and which button you chose on the feedback and Ko-fi cards.
 

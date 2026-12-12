@@ -103,7 +103,7 @@ struct UsageDataTests {
     let report = UsageData.report(installDate: Date(timeIntervalSinceNow: -10 * 86400), settings: settings,
                                   counts: ["picks": 3], now: Date())
     #expect(Set(report.keys) == ["app", "install", "day", "version", "build", "os", "arch", "lang",
-                                 "installAge", "settings", "counts"])
+                                 "installAge", "settings", "counts", "otherApps"])
     #expect(Set(settings.keys) == [
       "launchAtLogin", "autoUpdateChecks", "searchMode", "popupPosition", "pinTo", "menuIcon", "pasteByDefault",
       "removeFormattingByDefault", "showInStatusBar", "showRecentCopyInMenuBar", "clearOnQuit", "storesText",
