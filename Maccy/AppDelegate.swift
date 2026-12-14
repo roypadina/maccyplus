@@ -135,6 +135,12 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     if !AppDelegate.isTesting { _ = SoftwareUpdater.shared } // MaccyPlus: starts the daily update check
     disableUnusedGlobalHotkeys()
 
+    // MaccyPlus: a window of ours opening (Settings, About, Guide, an update) closes the history popup right away.
+    NotificationCenter.default.addObserver(forName: NSWindow.didBecomeKeyNotification, object: nil, queue: .main) { note in
+      guard let window = note.object as? NSWindow, window.canBecomeMain else { return }
+      MainActor.assumeIsolated { if !AppState.shared.popup.isClosed() { AppState.shared.popup.close() } }
+    }
+
     // MaccyPlus: first-launch Welcome window; its button asks for Accessibility, so no prompt at launch.
     if !AppDelegate.isTesting, !UserDefaults.standard.bool(forKey: "didShowWelcome") {
       UserDefaults.standard.set(true, forKey: "didShowWelcome")
