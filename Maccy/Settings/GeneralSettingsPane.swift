@@ -35,7 +35,7 @@ struct GeneralSettingsPane: View {
             .onAppear { usageData = UsageData.enabled }
           Text("Once a day: app version, macOS version, which settings are on and counts such as picks from history, "
             + "with a random ID that isn't tied to you or your Mac. Never what you copied, rule or plugin names, "
-            + "or app names. Turning this off deletes the ID.")
+            + "or the apps you use or ignore; only which of my other apps are installed. Turning this off deletes the ID.")
             .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(.gray)
             .controlSize(.small)

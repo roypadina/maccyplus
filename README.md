@@ -420,7 +420,7 @@ Tipped on [Ko-fi](https://ko-fi.com/roypadina)? Add your Ko-fi name to the reque
 
 ## Privacy
 
-**Usage data (on by default).** Once a day the release build sends one anonymous report, so I can see which versions and features are used and what to fix next. The report never holds what you copied, your rules, plugin or app names, or anything that identifies you. It holds:
+**Usage data (on by default).** Once a day the release build sends one anonymous report, so I can see which versions and features are used and what to fix next. The report never holds what you copied, your rules, plugin names, the apps you use or ignore, or anything that identifies you. It holds:
 
 - a random ID made on your Mac (not tied to you, your Mac or your Apple ID), the day, the app version and build, the macOS major version (for example 27), Apple Silicon or Intel, and your language;
 - how long ago MaccyPlus was installed, in ranges (0, 1, 2–7, 8–30, 31–90, 91+ days);
