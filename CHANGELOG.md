@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.13.1] - 2026-12-14
+
 ### Fixed
 - Any window opened from the history popup (Settings, About, Guide, an update) now closes the popup right away instead of leaving it open until you click elsewhere.
 

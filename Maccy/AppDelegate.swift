@@ -137,8 +137,11 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     // MaccyPlus: a window of ours opening (Settings, About, Guide, an update) closes the history popup right away.
     NotificationCenter.default.addObserver(forName: NSWindow.didBecomeKeyNotification, object: nil, queue: .main) { note in
-      guard let window = note.object as? NSWindow, window.canBecomeMain else { return }
-      MainActor.assumeIsolated { if !AppState.shared.popup.isClosed() { AppState.shared.popup.close() } }
+      guard let window = note.object as? NSWindow, window.canBecomeMain, window.sheetParent == nil else { return }
+      MainActor.assumeIsolated {
+        // not while the popup is busy with its own sheet, a drag or the pinned-item editor
+        if !AppState.shared.suppressPopupAutoClose, !AppState.shared.popup.isClosed() { AppState.shared.popup.close() }
+      }
     }
 
     // MaccyPlus: first-launch Welcome window; its button asks for Accessibility, so no prompt at launch.
