@@ -6,6 +6,21 @@
     <description>Most recent changes with links to updates.</description>
     <language>en</language>
     <item>
+      <title>2.13.1</title>
+      <description>
+        <![CDATA[
+          <ul>
+            <li>Any window opened from the history popup (Settings, About, Guide, an update) now closes the popup right away instead of leaving it open until you click elsewhere.</li>
+            <li>The daily usage report also says which of the author's other apps are installed on the same Mac (app names from a fixed list, nothing else).</li>
+          </ul>
+        ]]>
+      </description>
+      <pubDate>Mon, 14 Dec 2026 14:55:00 +0200</pubDate>
+      <releaseNotesLink>https://github.com/roypadina/maccyplus/releases/tag/v2.13.1</releaseNotesLink>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/roypadina/maccyplus/releases/download/v2.13.1/MaccyPlus.zip" length="9725058" type="application/octet-stream" sparkle:version="91" sparkle:shortVersionString="2.13.1" sparkle:edSignature="z3lJpANJLflgL2QvTVZsdGdC6GylOLd/EDDjY9+mdMJY4/zM9/M1YtZ3uhpuTlR81256792bacrkIv8GDVTCAw=="/>
+    </item>
+    <item>
       <title>2.13.0</title>
       <description>
         <![CDATA[
