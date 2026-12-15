@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [2.13.2] - 2026-12-15
 
 ### Changed
+- The Ko-fi card closes by itself when a call starts (it asks again in 2 weeks), so it never sits over a call.
 - What's New now ends with a "Fixes in this update" page that lists the bug fixes of each release, starting with the fixes from 2.13.1.
 
 ## [2.13.1] - 2026-12-14
