@@ -56,7 +56,11 @@ enum GuideApp {
     GuidePage(news: "guide", introduced: "2.12.0",
               title: "New: the MaccyPlus Guide",
               text: "A short guide walks through the history, actions, rules and shortcuts. Open it any time from the bottom of the history, the right-click menu or About.",
-              picture: "The first page of the MaccyPlus Guide.", art: .history, guide: "history")
+              picture: "The first page of the MaccyPlus Guide.", art: .history, guide: "history"),
+    GuidePage(news: "fixes", introduced: "NEXT",
+              title: "Fixes in this update",
+              text: "Any window you open from the history popup, such as Settings, About, the Guide or an update, now closes the popup right away.",
+              picture: "The history popup with a search and a few copied items.", art: .history)
   ]
 }
 
