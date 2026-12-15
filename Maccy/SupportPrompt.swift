@@ -318,11 +318,11 @@ enum SupportPanel {
       "MaccyPlus: \(pastes.formatted()) picks from history. Tip a coffee on Ko-fi? "
         + "Options are in the MaccyPlus menu: right-click its icon."
     ).post()
-    Task {  // unanswered 5 min, or 2 min without input (walked off): fade away as "Ask me in 2 weeks"
+    Task {  // unanswered 5 min, 2 min without input (walked off), or a call started: fade away as "Ask me in 2 weeks"
       for _ in 0..<20 {
         try? await Task.sleep(for: .seconds(15))
         guard panel === p else { return }
-        if idleSeconds() > 120 { break }
+        if idleSeconds() > 120 || micInUse() { break }
       }
       respond(.snooze)
       close()
