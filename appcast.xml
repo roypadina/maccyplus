@@ -6,6 +6,21 @@
     <description>Most recent changes with links to updates.</description>
     <language>en</language>
     <item>
+      <title>2.13.2</title>
+      <description>
+        <![CDATA[
+          <ul>
+            <li>The Ko-fi card closes by itself when a call starts (it asks again in 2 weeks), so it never sits over a call.</li>
+            <li>What's New now ends with a "Fixes in this update" page that lists the bug fixes of each release, starting with the fixes from 2.13.1.</li>
+          </ul>
+        ]]>
+      </description>
+      <pubDate>Tue, 15 Dec 2026 22:50:00 +0200</pubDate>
+      <releaseNotesLink>https://github.com/roypadina/maccyplus/releases/tag/v2.13.2</releaseNotesLink>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/roypadina/maccyplus/releases/download/v2.13.2/MaccyPlus.zip" length="9727239" type="application/octet-stream" sparkle:version="92" sparkle:shortVersionString="2.13.2" sparkle:edSignature="heCgvIW7fDwLB+6eg0S50+4gWZZHXenWFZaF4y8+7echNjtc1N716t98O6nXnHLHQgbkM3xpBakqzFS7WcX1Bg=="/>
+    </item>
+    <item>
       <title>2.13.1</title>
       <description>
         <![CDATA[
