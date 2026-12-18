@@ -33,7 +33,8 @@ struct GeneralSettingsPane: View {
           Toggle("Share anonymous usage data", isOn: $usageData)
             .onChange(of: usageData) { _, isOn in UsageData.enabled = isOn }
             .onAppear { usageData = UsageData.enabled }
-          Text("Once a day: app version, macOS version, which settings are on and counts such as picks from history, "
+          Text("Once a day: app version, macOS version, how the app was installed, its update settings, which settings are on "
+            + "and counts such as picks from history, launches and Settings opened, "
             + "with a random ID that isn't tied to you or your Mac. Never what you copied, rule or plugin names, "
             + "or the apps you use or ignore; only which of my other apps are installed. Turning this off deletes the ID.")
             .fixedSize(horizontal: false, vertical: true)

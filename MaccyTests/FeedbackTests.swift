@@ -107,9 +107,23 @@ struct UsageDataTests {
     #expect(Set(settings.keys) == [
       "launchAtLogin", "autoUpdateChecks", "searchMode", "popupPosition", "pinTo", "menuIcon", "pasteByDefault",
       "removeFormattingByDefault", "showInStatusBar", "showRecentCopyInMenuBar", "clearOnQuit", "storesText",
-      "storesImages", "storesFiles", "historySize", "ignoredApps", "ignoreRegexps", "rules", "pluginSources"])
+      "storesImages", "storesFiles", "historySize", "ignoredApps", "ignoreRegexps", "rules", "pluginSources",
+      "clearSystemClipboard", "ignoreEvents", "ignoreAllApps", "ignoredTypes", "imageHeight", "previewAuto", "previewDelay",
+      "highlightMatch", "showSpecialSymbols", "showSearch", "searchVisibility", "showTitle", "appIcons", "hexSwatch",
+      "showFooter", "sortBy", "popupShortcut", "pinShortcut", "deleteShortcut", "previewShortcut", "ruleShortcut",
+      "rulesOn", "rulesAutoRun", "actionShortcuts", "pluginsOff", "checkInterval"])
     #expect(report["installAge"] as? String == "8-30")
-    #expect(settings.values.allSatisfy { $0.count <= 12 }, "settings carry enums, bools and buckets only")
+    #expect(settings.values.allSatisfy { $0.count <= 16 }, "settings carry enums, bools and buckets only")  // the relay's limit
+  }
+
+  /// The kit's shared fields (same UsageData.swift in every app; full tests in the other apps' UsageKitTests).
+  @Test("Kit: launch counts, Sparkle state, install source")
+  func kitFields() {
+    #expect(UsageData.launchCounts(wasRunning: false) == ["launches"])
+    #expect(UsageData.launchCounts(wasRunning: true) == ["launches", "uncleanExits"])
+    #expect(UsageData.updateSettings(info: [:], defaults: UserDefaults(suiteName: "usage-kit-\(UUID().uuidString)")!, sparkle: false)
+            == ["updateChecks": "none"])
+    #expect(UsageData.installSource(app: URL(fileURLWithPath: "/tmp/X.app"), sandboxed: true, caskrooms: ["/nonexistent"]) == "unknown")
   }
 
   @Test("Buckets")

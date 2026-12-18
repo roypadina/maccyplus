@@ -1,6 +1,7 @@
 import AppKit
 import CoreAudio
 import Defaults
+import KeyboardShortcuts
 import LaunchAtLogin
 import SwiftUI
 
@@ -195,6 +196,7 @@ enum FeedbackPrompt {
       onBugSent: { state.recordBugSent(now: Date(), appVersion: SupportPrompt.appVersion) })
     UsageData.slug = relay
     UsageData.endpoint = { FeedbackWindow.app.endpoint }
+    UsageData.start()
     // The app runs for weeks: check twice an hour whether today's report is due (it sends at most one a day).
     Timer.scheduledTimer(withTimeInterval: 1800, repeats: true) { _ in MainActor.assumeIsolated { sendUsageIfDue() } }
     sendUsageIfDue()
@@ -209,6 +211,10 @@ enum FeedbackPrompt {
   /// plugin or marketplace names, app ids, regular expressions or anything copied.
   static func usageSettings() -> [String: String] {
     let types = Defaults[.enabledPasteboardTypes]
+    let rules = ActionEngine.shared.rules
+    func shortcut(_ name: KeyboardShortcuts.Name) -> String {  // never the keys themselves
+      name.shortcut == nil ? "unset" : name.shortcut == name.initialShortcut ? "default" : "custom"
+    }
     return [
       "launchAtLogin": String(LaunchAtLogin.isEnabled),
       "autoUpdateChecks": String(UserDefaults.standard.object(forKey: "SUEnableAutomaticChecks") as? Bool ?? true),  // Sparkle's own switch
@@ -229,6 +235,32 @@ enum FeedbackPrompt {
       "ignoreRegexps": UsageData.bucket(Defaults[.ignoreRegexp].count),
       "rules": UsageData.bucket(ActionEngine.shared.rules.count),
       "pluginSources": UsageData.bucket(Defaults[.installedMarketplaces].count + Defaults[.localMarketplaceFolders].count),
+      "clearSystemClipboard": String(Defaults[.clearSystemClipboard]),
+      "ignoreEvents": String(Defaults[.ignoreEvents]),
+      "ignoreAllApps": String(Defaults[.ignoreAllAppsExceptListed]),
+      "ignoredTypes": UsageData.bucket(Defaults[.ignoredPasteboardTypes].count),
+      "imageHeight": Defaults[.imageMaxHeight] == 40 ? "default" : "custom",
+      "previewAuto": String(Defaults[.openPreviewAutomatically]),
+      "previewDelay": Defaults[.previewDelay] == 1500 ? "default" : "custom",
+      "highlightMatch": Defaults[.highlightMatch].rawValue,
+      "showSpecialSymbols": String(Defaults[.showSpecialSymbols]),
+      "showSearch": String(Defaults[.showSearch]),
+      "searchVisibility": Defaults[.searchVisibility].rawValue,
+      "showTitle": String(Defaults[.showTitle]),
+      "appIcons": String(Defaults[.showApplicationIcons]),
+      "hexSwatch": String(Defaults[.showHexColorSwatch]),
+      "showFooter": String(Defaults[.showFooter]),
+      "sortBy": Defaults[.sortBy].rawValue,
+      "popupShortcut": shortcut(.popup),
+      "pinShortcut": shortcut(.pin),
+      "deleteShortcut": shortcut(.delete),
+      "previewShortcut": shortcut(.togglePreview),
+      "ruleShortcut": String(KeyboardShortcuts.Name.runDefaultAction.shortcut != nil),
+      "rulesOn": UsageData.bucket(rules.filter(\.enabled).count),
+      "rulesAutoRun": UsageData.bucket(rules.filter(\.autoRunDefault).count),
+      "actionShortcuts": UsageData.bucket(rules.flatMap(\.actions).filter { $0.shortcut != nil }.count),
+      "pluginsOff": UsageData.bucket(Defaults[.disabledPlugins].count),
+      "checkInterval": Defaults[.clipboardCheckInterval] == 0.5 ? "default" : "custom",
     ]
   }
 

@@ -190,6 +190,7 @@ class AppState: Sendable {
     }
     // MaccyPlus: forceful, every caller is a user action; Settings' own activate() on macOS 14+ is a request the front app can refuse.
     NSApp.activate(ignoringOtherApps: true)
+    if settingsWindowController?.window?.isVisible != true { UsageData.count("settingsOpened") }  // not a re-focus
     settingsWindowController?.show()
     settingsWindowController?.window?.orderFrontRegardless()
   }

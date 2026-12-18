@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Usage data (when on) also says how the app was installed (Homebrew or download), Sparkle's update settings, launches and whether the last run quit normally, how often Settings, the Guide and What's New are opened, and the rest of your settings as on/off, choices or counts (never what you copied, shortcut keys, rule or plugin names). README › Usage data lists every field.
+
 ## [2.13.2] - 2026-12-15
 
 ### Changed
