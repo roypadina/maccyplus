@@ -152,6 +152,7 @@ final class ActionEngine {
   // TransformAction did. `.sideEffect` / `.none` write nothing.
   private func runProvider(_ providerID: String, params: JSONValue, input: PluginInput) {
     guard let provider = ProviderRegistry.shared.action(providerID) else {
+      SupportPrompt.dropPending()
       NSSound.beep()
       return
     }
@@ -177,12 +178,14 @@ final class ActionEngine {
   // The default action is the first action of the first matching (enabled) rule.
   func runDefaultActionForCurrent() {
     guard let item = History.shared.unpinnedItems.first?.item ?? History.shared.all.first?.item else {
+      SupportPrompt.dropPending()
       NSSound.beep()
       return
     }
     let input = makeInput(from: item)
     guard let rule = matchingRules(for: item).first,
           let config = rule.actions.first else {
+      SupportPrompt.dropPending()
       NSSound.beep()
       return
     }
@@ -254,6 +257,7 @@ final class ActionEngine {
   func runSpecificActionForCurrent(actionID: UUID) {
     guard let config = Defaults[.actionRules].flatMap(\.actions).first(where: { $0.id == actionID }),
           let item = History.shared.unpinnedItems.first?.item ?? History.shared.all.first?.item else {
+      SupportPrompt.dropPending()
       NSSound.beep()
       return
     }

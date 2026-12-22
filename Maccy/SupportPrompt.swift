@@ -103,6 +103,9 @@ enum SupportPrompt {
   /// A rule action failed (beep): no card right after it.
   static func noteFailure() { UsageData.count("ruleActionFailed"); pending?.cancel() }
 
+  /// A shortcut or rule beeped without running anything: no card right after it.
+  static func dropPending() { pending?.cancel() }
+
   /// Counts the event, then gives the card one try ~20 s later; a newer event restarts the wait.
   private static func count(_ key: String) {
     guard !AppDelegate.isTesting else { return }
@@ -129,6 +132,7 @@ enum SupportPrompt {
           RunLoop.main.currentMode != .eventTracking, NSEvent.pressedMouseButtons == 0, !SupportPanel.menuOpen(),
           SupportPanel.idleSeconds() < 10, SupportPanel.idleSeconds(.keyDown) >= 2,
           !SupportPanel.screenLocked, !SupportPanel.micInUse(),
+          Accessibility.allowed || !Defaults[.pasteByDefault],  // a paste that could not happen is no success moment
           let installDate = d.object(forKey: installDateKey) as? Date
     else { return }
     // The feedback card goes first (it asks for words, not money); the two cards stay ≥ 14 days apart.
