@@ -6,6 +6,22 @@
     <description>Most recent changes with links to updates.</description>
     <language>en</language>
     <item>
+      <title>2.13.3</title>
+      <description>
+        <![CDATA[
+          <ul>
+            <li>The Ko-fi card no longer appears right after an action shortcut that only beeped (for example, no rule matched).</li>
+            <li>The Ko-fi and feedback cards stay away while "Paste automatically" is on but MaccyPlus has no Accessibility permission.</li>
+            <li>Usage data (when on) also covers how the app was installed, its update settings, launches and more settings as on/off, choices or counts. The README lists every field.</li>
+          </ul>
+        ]]>
+      </description>
+      <pubDate>Tue, 22 Dec 2026 10:22:00 +0200</pubDate>
+      <releaseNotesLink>https://github.com/roypadina/maccyplus/releases/tag/v2.13.3</releaseNotesLink>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/roypadina/maccyplus/releases/download/v2.13.3/MaccyPlus.zip" length="9749510" type="application/octet-stream" sparkle:version="93" sparkle:shortVersionString="2.13.3" sparkle:edSignature="ZaXGEBep96AUDoupKj6nF+Zm0najEnYUVMs4PZtMq8Y+rYY9uFgENV0+uEMIZNLU4fsIBSDlCo4np/4EiH45Dw=="/>
+    </item>
+    <item>
       <title>2.13.2</title>
       <description>
         <![CDATA[
