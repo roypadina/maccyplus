@@ -7,8 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.13.3] - 2026-12-22
+
 ### Changed
 - Usage data (when on) also says how the app was installed (Homebrew or download), Sparkle's update settings, launches and whether the last run quit normally, how often Settings, the Guide and What's New are opened, and the rest of your settings as on/off, choices or counts (never what you copied, shortcut keys, rule or plugin names). README › Usage data lists every field.
+
+### Fixed
+- The Ko-fi card no longer appears right after an action shortcut that only beeped (for example, no rule matched).
+- The Ko-fi and feedback cards stay away while "Paste automatically" is on but MaccyPlus has no Accessibility permission, so a paste that did not happen is never followed by a card.
 
 ## [2.13.2] - 2026-12-15
 
