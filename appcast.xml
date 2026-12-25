@@ -6,6 +6,20 @@
     <description>Most recent changes with links to updates.</description>
     <language>en</language>
     <item>
+      <title>2.13.4</title>
+      <description>
+        <![CDATA[
+          <ul>
+            <li>If MaccyPlus quits or your Mac shuts down while the Ko-fi card is open, the card waits two weeks before it can come back. It could return after the next paste from history.</li>
+          </ul>
+        ]]>
+      </description>
+      <pubDate>Fri, 25 Dec 2026 21:05:38 +0200</pubDate>
+      <releaseNotesLink>https://github.com/roypadina/maccyplus/releases/tag/v2.13.4</releaseNotesLink>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/roypadina/maccyplus/releases/download/v2.13.4/MaccyPlus.zip" length="9749918" type="application/octet-stream" sparkle:version="94" sparkle:shortVersionString="2.13.4" sparkle:edSignature="f9sMxESJe099oXLJJoVVoK+G7S7PLQG+/a8hnA0dTGUwhtOI/ZCwqqisErp9NKJOb/gqp+fRPj2mvDM5OLvjAA=="/>
+    </item>
+    <item>
       <title>2.13.3</title>
       <description>
         <![CDATA[
