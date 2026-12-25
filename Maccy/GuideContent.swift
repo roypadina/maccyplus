@@ -59,9 +59,9 @@ enum GuideApp {
               title: "New: the MaccyPlus Guide",
               text: "A short guide walks through the history, actions, rules and shortcuts. Open it any time from the bottom of the history, the right-click menu or About.",
               picture: "The first page of the MaccyPlus Guide.", art: .history, guide: "history"),
-    GuidePage(news: "fixes", introduced: "2.13.2",
+    GuidePage(news: "fixes", introduced: "2.13.2", updated: "2.13.4", changed: "Lists the fixes in this update",
               title: "Fixes in this update",
-              text: "Any window you open from the history popup, such as Settings, About, the Guide or an update, now closes the popup right away.",
+              text: "If MaccyPlus quits or your Mac shuts down while the Ko-fi card is open, the card now waits two weeks before it comes back.",
               picture: "The history popup with a search and a few copied items.", art: .history)
   ]
 }
