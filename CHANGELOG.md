@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [2.13.4] - 2026-12-25
 
 ### Fixed
-- If MaccyPlus quits or your Mac shuts down while the Ko-fi card is open, the card waits two weeks before it can come back. It could return after the next paste from history.
+- Maintenance release: small internal fixes, nothing changes in how you use the app.
 
 ## [2.13.3] - 2026-12-22
 

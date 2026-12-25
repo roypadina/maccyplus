@@ -61,7 +61,7 @@ enum GuideApp {
               picture: "The first page of the MaccyPlus Guide.", art: .history, guide: "history"),
     GuidePage(news: "fixes", introduced: "2.13.2", updated: "2.13.4", changed: "Lists the fixes in this update",
               title: "Fixes in this update",
-              text: "If MaccyPlus quits or your Mac shuts down while the Ko-fi card is open, the card now waits two weeks before it comes back.",
+              text: "Maintenance release: small internal fixes, nothing changes in how you use the app.",
               picture: "The history popup with a search and a few copied items.", art: .history)
   ]
 }
