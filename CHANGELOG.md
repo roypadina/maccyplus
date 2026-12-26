@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Settings is one window with a sidebar: every page keeps its settings and values, Ignore shows its three lists on one page, and the window's height is yours to change. The permission sheet of a plugin shows every sentence in full.
 
 ### Fixed
+- The Guide and What's New windows use the app's own colours again, and the example text in the feedback form's title field is light again.
 - Settings › Ignore: pressing Return in a row you did not change keeps its text. Before, it was replaced with an empty or earlier text.
 - Settings › Advanced: the Terminal commands that turn MaccyPlus off now change MaccyPlus's own settings, and the one for only the next copy works by itself. Before, they named another app's settings.
 

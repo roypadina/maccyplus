@@ -6,6 +6,8 @@ import SwiftUI
 /// describes it, and the CHANGELOG.
 enum GuideApp {
   static let name = "MaccyPlus"
+  /// The shared look with the app's accent: the guide window's colours.
+  static let theme = Look.theme
   static let releaseNotes = URL(string: "https://github.com/roypadina/maccyplus/releases")!
   static var version: String { SupportPrompt.appVersion }
   /// Other windows the guide waits for: the history popup, Welcome, the Ko-fi and feedback cards.
