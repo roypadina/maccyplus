@@ -36,4 +36,29 @@ struct SettingsPagesTests {
       #expect(Set(titles).count == titles.count, "\(language): \(titles)")
     }
   }
+
+  // Return in a row of the Ignore lists.
+  @Test func onlyAChangedRowIsReplaced() {
+    #expect(RowEdit(row: "a", text: "b").replacement(for: "a") == "b")
+    #expect(RowEdit(row: "a", text: "a").replacement(for: "a") == nil)
+    #expect(RowEdit(row: "a", text: "").replacement(for: "a") == nil)
+    #expect(RowEdit(row: "a", text: "b").replacement(for: "c") == nil) // typed in another row
+  }
+
+  @Test func turnOffCommandsAreForThisAppInEveryLanguage() throws {
+    let app = try #require(Bundle.main.bundleIdentifier)
+    for language in Bundle.main.localizations where language != "Base" {
+      let bundle = try #require(Bundle.main.path(forResource: language, ofType: "lproj").flatMap(Bundle.init(path:)))
+      func commands(_ key: String) -> [String] {
+        TurnOffCommand.text(key, in: bundle).components(separatedBy: "\n")
+          .map { $0.trimmingCharacters(in: .whitespaces) }.filter { $0.hasPrefix("defaults") }
+      }
+      #expect(commands("TurnOffShellScript") == [
+        "defaults write \(app) ignoreEvents true", "defaults write \(app) ignoreEvents false"
+      ], "\(language)")
+      #expect(commands("TurnOffNextShellScript") == [
+        "defaults write \(app) ignoreOnlyNextEvent true", "defaults write \(app) ignoreEvents true"
+      ], "\(language)")
+    }
+  }
 }

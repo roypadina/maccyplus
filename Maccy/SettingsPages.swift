@@ -560,6 +560,17 @@ private struct IgnoredRegexps: View {
   }
 }
 
+/// What is typed in a row and not kept yet.
+struct RowEdit {
+  let row: String
+  let text: String
+
+  /// What Return puts in the place of `row`; nil keeps it: nothing was typed in this row, or it is the same or empty.
+  func replacement(for row: String) -> String? {
+    self.row == row && text != row && !text.isEmpty ? text : nil
+  }
+}
+
 /// A list whose rows are typed in: Return keeps the change. + adds `new` and starts typing in it.
 private struct EditableRows<More: View>: View {
   let rows: [String]
@@ -569,7 +580,7 @@ private struct EditableRows<More: View>: View {
   @ViewBuilder var more: () -> More
 
   @FocusState private var focus: String?
-  @State private var edit = ""
+  @State private var edit: RowEdit?
   @State private var selection: String?
 
   var body: some View {
@@ -577,23 +588,26 @@ private struct EditableRows<More: View>: View {
       List(selection: $selection) {
         ForEach(rows) { row in
           TextField("", text: Binding(
-            get: { row },
-            set: {
-              guard !$0.isEmpty, row != $0 else { return }
-              edit = $0
-            })
-          )
-          .textFieldStyle(.plain)
-          .onSubmit {
-            remove(row)
-            add(edit)
-          }
-          .focused($focus, equals: row)
-          .pdItem(selected: selection == row, rowHeight: 28)
+            get: { edit?.row == row ? edit?.text ?? row : row },
+            set: { edit = RowEdit(row: row, text: $0) }
+          ))
+            .textFieldStyle(.plain)
+            .onSubmit {
+              if let text = edit?.replacement(for: row) {
+                remove(row)
+                add(text)
+              }
+              edit = nil
+            }
+            .focused($focus, equals: row)
+            .pdItem(selected: selection == row, rowHeight: 28)
         }
       }
       .pdItems(count: rows.count, rowHeight: 28, most: 10)
       .onDeleteCommand { removeSelected() }
+      .onChange(of: focus) { _, row in
+        if row != edit?.row { edit = nil } // left without Return: not kept
+      }
 
       addRemove(add: {
         add(new)
@@ -613,6 +627,20 @@ private struct EditableRows<More: View>: View {
 
 // MARK: - Advanced
 
+/// Upstream's Terminal commands, for MaccyPlus's own settings.
+enum TurnOffCommand {
+  static func text(_ key: String, in bundle: Bundle = .main) -> String {
+    let app = Bundle.main.bundleIdentifier ?? ""
+    var lines = bundle.localizedString(forKey: key, value: nil, table: "AdvancedSettings")
+      .replacingOccurrences(of: "org.p0deje.Maccy", with: app)
+      .components(separatedBy: "\n")
+    if key == "TurnOffNextShellScript" { // by itself it does nothing: Clipboard looks at it only while ignoreEvents is on
+      lines.insert("defaults write \(app) ignoreEvents true", at: 1)
+    }
+    return lines.joined(separator: "\n")
+  }
+}
+
 private struct AdvancedPage: View {
   private let table = "AdvancedSettings"
 
@@ -623,9 +651,9 @@ private struct AdvancedPage: View {
         PDBlock {
           VStack(alignment: .leading, spacing: 8) {
             Note(words("TurnOffDescription", table))
-            Note(words("TurnOffShellScript", table), code: true)
+            Note(TurnOffCommand.text("TurnOffShellScript"), code: true)
             Note(words("TurnOffViaMenuIconDescription", table))
-            Note(words("TurnOffNextShellScript", table), code: true)
+            Note(TurnOffCommand.text("TurnOffNextShellScript"), code: true)
           }
         }
       }
