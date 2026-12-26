@@ -9,8 +9,7 @@ struct SearchFieldView: View {
   var body: some View {
     ZStack {
       RoundedRectangle(cornerRadius: Popup.cornerRadius, style: .continuous)
-        .fill(Color.secondary)
-        .opacity(0.1)
+        .fill(Look.theme.window)
         .frame(height: 23)
 
       HStack {

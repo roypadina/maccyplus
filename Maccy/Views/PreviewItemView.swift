@@ -60,6 +60,8 @@ struct PreviewItemView: View {
           ScrollView {
             Text(item.previewText.string)
               .font(.body)
+              .fontDesign(nil) // a copied text is shown in the system's own letters
+              .foregroundStyle(Look.theme.ink)
               .frame(maxWidth: .infinity, alignment: .leading)
           }
           .frame(maxWidth: .infinity)
@@ -74,12 +76,13 @@ struct PreviewItemView: View {
       if let label = item.item.label {
         HStack(spacing: 3) {
           Text(verbatim: "Label")
-          Text(label).bold()
+          Text(label).bold().foregroundStyle(Look.theme.ink)
         }
       }
 
       if let note = item.item.note {
         Text(note)
+          .foregroundStyle(Look.theme.ink)
           .textSelection(.enabled)
           .padding(.bottom, 4)
       }
@@ -127,5 +130,6 @@ struct PreviewItemView: View {
       }
     }
     .controlSize(.small)
+    .foregroundStyle(Look.theme.secondaryInk)
   }
 }

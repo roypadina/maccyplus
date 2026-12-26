@@ -1,5 +1,5 @@
 // MaccyPlus demo. The history popup is the REAL app UI: DemoLayers.swift renders HeaderView / HistoryListView / FooterView (as ContentView
-// composes them, minus the glass the kit draws) over fake history to $MACCYPLUS_LAYERS/panel.png, and writes layers.json with the real
+// composes them, on its background) over fake history to $MACCYPLUS_LAYERS/panel.png, and writes layers.json with the real
 // frames (bolt badge, search field) and the real action titles ActionEngine resolves for the top row. Everything else is the kit.
 // Source facts are cited as File.swift:line from Maccy/.
 import AppKit

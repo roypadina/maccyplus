@@ -89,23 +89,24 @@ struct GuidePicture: View {
   private func card<C: View>(width: CGFloat = 300, @ViewBuilder _ content: () -> C) -> some View {
     VStack(alignment: .leading, spacing: 0, content: content)
       .frame(width: width)
-      .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-      .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(.separator, lineWidth: 0.5))
+      .fontDesign(.rounded)
+      .background(Look.theme.window, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+      .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(Look.theme.stroke))
       .shadow(color: .black.opacity(0.15), radius: 6, y: 2)
   }
 
   private func row(_ icon: String?, _ text: String, key: String? = nil, selected: Bool = false, pinned: Bool = false) -> some View {
     HStack(spacing: 8) {
-      if let icon { Image(systemName: icon).frame(width: 16).foregroundStyle(selected ? .white : .secondary) }
+      if let icon { Image(systemName: icon).frame(width: 16).foregroundStyle(Look.quietInk(selected)) }
       Text(text).lineLimit(1)
       Spacer(minLength: 4)
-      if pinned { Image(systemName: "pin.fill").font(.caption).foregroundStyle(selected ? .white : .secondary) }
-      if let key { Text(key).font(.callout.monospaced()).foregroundStyle(selected ? .white : .secondary) }
+      if pinned { Image(systemName: "pin.fill").font(.caption).foregroundStyle(Look.quietInk(selected)) }
+      if let key { Text(key).font(.callout.monospaced()).foregroundStyle(Look.quietInk(selected)) }
     }
     .font(.callout)
-    .foregroundStyle(selected ? .white : .primary)
+    .foregroundStyle(Look.ink(selected))
     .padding(.horizontal, 8).padding(.vertical, 5)
-    .background(selected ? AnyShapeStyle(.tint) : AnyShapeStyle(.clear), in: RoundedRectangle(cornerRadius: 5))
+    .background(selected ? Look.theme.accent : .clear, in: RoundedRectangle(cornerRadius: 5))
   }
 
   private func search(_ text: String) -> some View {

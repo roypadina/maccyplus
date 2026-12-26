@@ -272,7 +272,7 @@ enum FeedbackPrompt {
   /// `record: false` = the ⌥ menu preview: the real card, but the ask bookkeeping stays untouched.
   static func present(record: Bool = true) {
     guard !FeedbackCardPanel.isShowing, !SupportPanel.isShowing else { return }
-    FeedbackCardPanel.show(appName: "MaccyPlus", accent: Theme.feedback, onAccent: Theme.onSignal,
+    FeedbackCardPanel.show(appName: "MaccyPlus", accent: Look.theme.accent, onAccent: Look.theme.onAccent,
                            hasRelay: !FeedbackWindow.app.endpoint.isEmpty,
                            giveUp: { SupportPanel.idleSeconds() > 120 || SupportPanel.micInUse() },
                            onAnswer: { answer in answered(answer, record: record) },
@@ -302,18 +302,12 @@ private func dyn(light: NSColor, dark: NSColor, hcLight: NSColor? = nil, hcDark:
   })
 }
 
-/// The card's colours (MeetAlert's Theme values; MaccyPlus has no theme file).
+/// The Ko-fi card's own red; everything else comes from the shared look (Look.swift).
 private enum Theme {
-  /// Card base tint over .regularMaterial. Navy-ink, not neutral black.
-  static let ink = dyn(light: NSColor(red: 1.00, green: 1.00, blue: 1.00, alpha: 0.45),
-                       dark: NSColor(red: 0.05, green: 0.07, blue: 0.13, alpha: 0.55))
   static let kofi = dyn(light: NSColor(red: 0.78, green: 0.19, blue: 0.18, alpha: 1),   // #C8302D
                         dark: NSColor(red: 1.00, green: 0.37, blue: 0.36, alpha: 1),    // #FF5E5B
                         hcLight: NSColor(red: 0.64, green: 0.14, blue: 0.13, alpha: 1), // #A32320
                         hcDark: NSColor(red: 1.00, green: 0.53, blue: 0.51, alpha: 1))  // #FF8783
-  /// The feedback card's buttons: deep blue in light, bright blue in dark; `onSignal` text is ≥ 4.5:1 on both.
-  static let feedback = dyn(light: NSColor(red: 0.12, green: 0.37, blue: 0.80, alpha: 1),  // #1F5FCC
-                            dark: NSColor(red: 0.37, green: 0.63, blue: 1.00, alpha: 1))   // #5FA0FF
   /// Ink text on the bright dark-mode fill, white on the deep light-mode fill.
   static let onSignal = dyn(light: .white, dark: NSColor(red: 0.05, green: 0.07, blue: 0.13, alpha: 1))
 }
@@ -498,17 +492,10 @@ struct SupportPromptView: View {
     .padding(14)
     .frame(width: Self.width)
     .background {
-      ZStack {
-        if contrast == .increased {
-          shape.fill(Color(nsColor: .windowBackgroundColor))
-        } else {
-          shape.fill(.regularMaterial)
-          shape.fill(Theme.ink)
-        }
-      }
+      shape.fill(Look.theme.accentPale)  // tinted, so the paper's torn edge shows on it
       .shadow(color: .black.opacity(0.3), radius: 16, y: 8)
     }
-    .overlay(shape.strokeBorder(contrast == .increased ? AnyShapeStyle(.primary) : AnyShapeStyle(Color.primary.opacity(0.12)),
+    .overlay(shape.strokeBorder(contrast == .increased ? AnyShapeStyle(.primary) : AnyShapeStyle(Look.theme.stroke),
                                 lineWidth: contrast == .increased ? 2 : 1))
     .overlay { if bursting { CoffeeBurst() } }
   }
@@ -592,6 +579,7 @@ struct SupportPromptView: View {
         .padding(.top, 3)
     }
     .padding(.top, 4)
+    .fontDesign(.rounded)
     .disabled(answered)
   }
 
@@ -612,6 +600,7 @@ struct SupportPromptView: View {
       Text("Thank you!").font(.system(size: 16, weight: .semibold))
       Text("Opening Ko-fi…").font(.system(size: 12.5)).foregroundStyle(.secondary)
     }
+    .fontDesign(.rounded)
     .transition(.opacity)
     .accessibilityElement(children: .combine)
   }

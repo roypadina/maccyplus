@@ -34,7 +34,7 @@ struct ActionsSettingsPane: View {
           HStack {
             Image(systemName: rule.enabled ? "circle.fill" : "circle")
               .font(.caption)
-              .foregroundStyle(rule.enabled ? Color.accentColor : Color.secondary)
+              .foregroundStyle(rule.enabled ? Look.theme.accent : Color.secondary)
               .accessibilityLabel(rule.enabled ? "Enabled" : "Disabled")
             Text(rule.name).lineLimit(1)
           }
@@ -55,7 +55,7 @@ struct ActionsSettingsPane: View {
         Button("Terminal apps…") { showingTerminalApps = true }
           .font(.caption)
       }
-      .buttonStyle(.borderless)
+      .quietButtons()
       .padding(6)
     }
     .frame(width: 220)
@@ -171,7 +171,7 @@ private struct RuleEditor: View {
         } label: {
           Label("Add Condition", systemImage: "plus")
         }
-        .buttonStyle(.borderless)
+        .quietButtons()
       }
       .padding(6)
     } label: {
@@ -207,7 +207,7 @@ private struct RuleEditor: View {
         } label: {
           Label("Add Action", systemImage: "plus")
         }
-        .buttonStyle(.borderless)
+        .quietButtons()
       }
       .padding(6)
     } label: {
@@ -261,7 +261,7 @@ private struct ConditionRow: View {
         } label: {
           Image(systemName: "info.circle")
         }
-        .buttonStyle(.borderless)
+        .quietButtons()
         .accessibilityLabel("Show Help")
         .popover(isPresented: $showingLongHelp) {
           Text(longHelp)
@@ -281,7 +281,7 @@ private struct ConditionRow: View {
       Spacer(minLength: 0)
 
       Button(action: onDelete) { Image(systemName: "trash") }
-        .buttonStyle(.borderless)
+        .quietButtons()
         .accessibilityLabel("Remove Condition")
         .help("Remove Condition")
     }
@@ -372,7 +372,7 @@ private struct ActionRow: View {
           Text("Default")
             .font(.caption2).bold()
             .padding(.horizontal, 5).padding(.vertical, 1)
-            .background(Color.accentColor.opacity(0.2), in: Capsule())
+            .background(Look.theme.accent.opacity(0.2), in: Capsule())
         }
         Picker("Action", selection: $action.provider) {
           ForEach(descriptors) { d in
@@ -392,7 +392,7 @@ private struct ActionRow: View {
           } label: {
             Image(systemName: "info.circle")
           }
-          .buttonStyle(.borderless)
+          .quietButtons()
           .accessibilityLabel("Show Help")
           .popover(isPresented: $showingLongHelp) {
             Text(longHelp)
@@ -405,11 +405,11 @@ private struct ActionRow: View {
 
         if !isDefault {
           Button("Make Default", action: onMakeDefault)
-            .buttonStyle(.borderless)
+            .quietButtons()
             .font(.caption)
         }
         Button(action: onDelete) { Image(systemName: "trash") }
-          .buttonStyle(.borderless)
+          .quietButtons()
           .accessibilityLabel("Remove Action")
           .help("Remove Action")
       }
@@ -550,7 +550,7 @@ private struct TerminalAppsEditor: View {
             Button(action: { bundleIDs.removeAll { $0 == bundleID } }) {
               Image(systemName: "trash")
             }
-            .buttonStyle(.borderless)
+            .quietButtons()
             .accessibilityLabel("Remove App")
             .help("Remove App")
           }

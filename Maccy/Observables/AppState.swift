@@ -135,7 +135,7 @@ class AppState: Sendable {
             toolbarIcon: NSImage.gearshape!
           ) {
             GeneralSettingsPane()
-              .frame(minWidth: minimumWidth)
+              .settingsLook().frame(minWidth: minimumWidth)
           },
           Settings.Pane(
             identifier: Settings.PaneIdentifier.storage,
@@ -143,7 +143,7 @@ class AppState: Sendable {
             toolbarIcon: NSImage.externaldrive!
           ) {
             StorageSettingsPane()
-              .frame(minWidth: minimumWidth)
+              .settingsLook().frame(minWidth: minimumWidth)
           },
           Settings.Pane(
             identifier: Settings.PaneIdentifier.appearance,
@@ -151,7 +151,7 @@ class AppState: Sendable {
             toolbarIcon: NSImage.paintpalette!
           ) {
             AppearanceSettingsPane()
-              .frame(minWidth: minimumWidth)
+              .settingsLook().frame(minWidth: minimumWidth)
           },
           Settings.Pane(
             identifier: Settings.PaneIdentifier.ignore,
@@ -159,7 +159,7 @@ class AppState: Sendable {
             toolbarIcon: NSImage.nosign!
           ) {
             IgnoreSettingsPane()
-              .frame(minWidth: minimumWidth)
+              .settingsLook().frame(minWidth: minimumWidth)
           },
           Settings.Pane(
             identifier: Settings.PaneIdentifier.advanced,
@@ -167,7 +167,7 @@ class AppState: Sendable {
             toolbarIcon: NSImage.gearshape2!
           ) {
             AdvancedSettingsPane()
-              .frame(minWidth: minimumWidth)
+              .settingsLook().frame(minWidth: minimumWidth)
           },
           Settings.Pane(
             identifier: Settings.PaneIdentifier.actions,
@@ -175,7 +175,7 @@ class AppState: Sendable {
             toolbarIcon: NSImage(systemSymbolName: "bolt", accessibilityDescription: nil) ?? NSImage()
           ) {
             ActionsSettingsPane()
-              .frame(minWidth: minimumWidth)
+              .settingsLook().frame(minWidth: minimumWidth)
           },
           Settings.Pane(
             identifier: Settings.PaneIdentifier.plugins,
@@ -183,7 +183,7 @@ class AppState: Sendable {
             toolbarIcon: NSImage(systemSymbolName: "puzzlepiece.extension", accessibilityDescription: nil) ?? NSImage()
           ) {
             PluginsSettingsPane()
-              .frame(minWidth: minimumWidth)
+              .settingsLook().frame(minWidth: minimumWidth)
           }
         ]
       )

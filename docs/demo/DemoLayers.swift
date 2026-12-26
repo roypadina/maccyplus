@@ -1,7 +1,7 @@
 // Demo layer renderer. render.sh copies the repo to a temp dir, drops this file over MaccyTests/ScreenshotRenderTests.swift (already
 // in the test target, so the pbxproj is untouched) and runs it app-hosted with PRODUCT_BUNDLE_IDENTIFIER=com.royp.MaccyPlusShots,
 // so the user's prefs and history are never read or written. It renders the REAL popup views (HeaderView / HistoryListView / FooterView,
-// exactly as ContentView composes them, minus the glass backdrop the demo kit draws) over fake history as a transparent PNG at the
+// exactly as ContentView composes them, on its PopupBackground) over fake history as a transparent PNG at the
 // kit's 8/3 px per pt, plus layers.json with the frames the scene needs (bolt badge, search field). Dev-only; skipped unless
 // RENDER_DEMO_LAYERS=1. It never touches the pasteboard.
 import AppKit
@@ -11,7 +11,7 @@ import SwiftUI
 import XCTest
 @testable import Maccy
 
-// ContentView.body without the GlassEffectView ZStack layer (the kit draws the glass).
+// ContentView.body without the history loading and window observers; the corners are FloatingPanel's.
 private struct DemoPopup: View {
   @State private var appState = AppState.shared
   @FocusState private var searchFocused: Bool
@@ -34,6 +34,9 @@ private struct DemoPopup: View {
       }
     }
     .frame(maxWidth: .infinity, alignment: .leading)
+    .background(PopupBackground(header: appState.popup.headerHeight))
+    .clipShape(.rect(cornerRadius: Popup.cornerRadius + Popup.horizontalPadding, style: .continuous))
+    .popupLook()
     .environment(appState)
     .environment(ModifierFlags())
     .environment(\.scenePhase, .active)

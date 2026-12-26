@@ -10,11 +10,7 @@ struct ContentView: View {
 
   var body: some View {
     ZStack {
-      if #available(macOS 26.0, *) {
-        GlassEffectView()
-      } else {
-        VisualEffectView()
-      }
+      PopupBackground(header: appState.searchVisible ? appState.popup.headerHeight : 0)
 
       KeyHandlingView(searchQuery: $appState.history.searchQuery, searchFocused: $searchFocused) {
         VStack(spacing: 0) {
@@ -56,6 +52,7 @@ struct ContentView: View {
         try? await appState.history.load()
       }
     }
+    .popupLook()
     .animation(.easeInOut(duration: 0.2), value: appState.searchVisible)
     .environment(appState)
     .environment(modifierFlags)

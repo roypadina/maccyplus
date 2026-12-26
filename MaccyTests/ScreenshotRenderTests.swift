@@ -145,7 +145,7 @@ final class ScreenshotRenderTests: XCTestCase {
     }
     defer { shortcutNames.forEach { KeyboardShortcuts.reset($0) } }
 
-    try render(ActionsSettingsPane(initialSelection: jira.id, height: 640), size: CGSize(width: 760, height: 640), name: "actions-rules")
-    try render(PluginsSettingsPane(height: 1480), size: CGSize(width: 760, height: 1480), name: "plugins", wait: 3)
+    try render(ActionsSettingsPane(initialSelection: jira.id, height: 640).settingsLook(), size: CGSize(width: 760, height: 640), name: "actions-rules")
+    try render(PluginsSettingsPane(height: 1480).settingsLook(), size: CGSize(width: 760, height: 1480), name: "plugins", wait: 3)
   }
 }

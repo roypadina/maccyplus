@@ -73,7 +73,7 @@ struct PluginsSettingsPane: View {
           Image(systemName: "xmark.circle.fill")
             .foregroundStyle(.secondary)
         }
-        .buttonStyle(.borderless)
+        .quietButtons()
         .accessibilityLabel("Clear Filter")
         .help("Clear Filter")
       }
@@ -265,7 +265,7 @@ struct PluginsSettingsPane: View {
               Image(systemName: "trash")
                 .foregroundStyle(.secondary)
             }
-            .buttonStyle(.borderless)
+            .quietButtons()
             .accessibilityLabel("Stop Loading Folder")
             .help("Stop loading plugins from this folder")
           }
@@ -676,7 +676,7 @@ private struct ProviderRowView: View {
               Image(systemName: "info.circle")
                 .foregroundStyle(.secondary)
             }
-            .buttonStyle(.borderless)
+            .quietButtons()
             .accessibilityLabel("Show Help")
             .popover(isPresented: $showingLongHelp) {
               LongHelpPopover(descriptor: descriptor)
@@ -745,7 +745,7 @@ private struct PackageGroupView: View {
             Label("Uninstall", systemImage: "trash")
               .font(.caption)
           }
-          .buttonStyle(.borderless)
+          .quietButtons()
         }
       }
 
@@ -784,7 +784,7 @@ private struct PackageGroupView: View {
       .fontWeight(.semibold)
       .padding(.horizontal, 6)
       .padding(.vertical, 1)
-      .background(Color.accentColor.opacity(0.18), in: Capsule())
+      .background(Look.theme.accent.opacity(0.18), in: Capsule())
       .foregroundStyle(.primary)
   }
 

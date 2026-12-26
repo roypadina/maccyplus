@@ -1,4 +1,5 @@
 import AppKit
+import PadinaDesignSystem
 import SwiftUI
 
 struct ItemEditorView: View {
@@ -108,14 +109,17 @@ struct ItemEditorView: View {
           dismiss()
         }
         .keyboardShortcut(.cancelAction)
+        .buttonStyle(PDButtonStyle())
 
         Button(Self.doneButtonTitle, action: saveChanges)
           .keyboardShortcut(.return, modifiers: .command)
+          .buttonStyle(PDButtonStyle(hasChangesToApply ? .filled : .quiet))
           .disabled(!hasChangesToApply)
       }
     }
     .padding(16)
     .frame(minWidth: 540, minHeight: 360)
+    .windowLook()
     .accessibilityElement(children: .contain)
     .accessibilityLabel(Text("EditItem", tableName: "PreviewItemView"))
     .onAppear {
@@ -168,7 +172,7 @@ struct ItemEditorView: View {
     .frame(maxWidth: .infinity, minHeight: 180)
     .background {
       RoundedRectangle(cornerRadius: 6, style: .continuous)
-        .fill(Color(nsColor: .textBackgroundColor))
+        .fill(Look.theme.surface)
     }
     .overlay {
       RoundedRectangle(cornerRadius: 6, style: .continuous)

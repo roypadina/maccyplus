@@ -1,3 +1,4 @@
+import PadinaDesignSystem
 import SwiftUI
 
 struct SlideoutContentView: View {
@@ -39,7 +40,7 @@ struct ActionsListView: View {
           .padding(.vertical, 4)
 
         Text("Actions")
-          .font(.headline)
+          .font(PDType.heading)
 
         ForEach(Array(actions.enumerated()), id: \.element.id) { index, action in
           Button {
@@ -49,13 +50,14 @@ struct ActionsListView: View {
             HStack(spacing: 6) {
               Image(systemName: action.systemImage)
                 .frame(width: 16)
+                .foregroundStyle(Look.theme.accent)
               Text(index == 0 ? "\(action.title)  •  default" : action.title)
                 .lineLimit(1)
               Spacer(minLength: 4)
               if index < 9 {
                 Text("⌥⌘\(index + 1)")
-                  .font(.caption)
-                  .foregroundStyle(.secondary)
+                  .font(PDType.small)
+                  .foregroundStyle(Look.theme.secondaryInk)
               }
             }
             .contentShape(Rectangle())

@@ -93,7 +93,8 @@ struct ListItemView<Title: View, ID: Hashable>: View {
           .lineLimit(1)
           .padding(.horizontal, 5)
           .padding(.vertical, 1)
-          .background(Color.accentColor.opacity(isSelected ? 0.6 : 0.2), in: Capsule())
+          .foregroundStyle(Look.theme.accent)
+          .background(Look.pill(isSelected), in: Capsule())
           .fixedSize()
           .accessibilityHidden(true)
           .padding(.trailing, 5)
@@ -131,7 +132,7 @@ struct ListItemView<Title: View, ID: Hashable>: View {
           .menuStyle(.borderlessButton)
           .menuIndicator(.hidden)
           .fixedSize()
-          .foregroundStyle(isSelected ? Color.white : Color.secondary)
+          .tint(Look.quietInk(isSelected)) // a borderless menu draws in the tint, not the foreground style
           .help("Actions")
         }
 
@@ -141,10 +142,10 @@ struct ListItemView<Title: View, ID: Hashable>: View {
             .frame(minWidth: 10, alignment: .center)
             .padding(3)
             .background(
-              Color.secondary.opacity(isSelected ? 0.5 : 0.8),
+              Look.badge(isSelected),
               in: Capsule()
             )
-            .foregroundStyle(Color.white)
+            .foregroundStyle(Look.badgeInk(isSelected))
             .accessibilityHidden(true)
         }
 
@@ -165,11 +166,11 @@ struct ListItemView<Title: View, ID: Hashable>: View {
     .frame(minHeight: Popup.itemHeight)
     .id(id)
     .frame(maxWidth: .infinity, alignment: .leading)
-    .foregroundStyle(isSelected ? Color.white : .primary)
+    .foregroundStyle(Look.ink(isSelected))
     // macOS 26 broke hovering if no background is present.
     // The slight opacity white background is a workaround
     .background(
-      isSelected ? Color.accentColor.opacity(0.8) : .white.opacity(0.001),
+      isSelected ? Look.theme.accent : .white.opacity(0.001),
       in: selectionAppearance.rect(cornerRadius: Popup.cornerRadius)
     )
     .accessibilityElement(children: .ignore)

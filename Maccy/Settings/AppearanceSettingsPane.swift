@@ -74,7 +74,7 @@ struct AppearanceSettingsPane: View {
               Image(systemName: "arrow.uturn.backward.circle.fill")
                 .imageScale(.large)
             }
-            .buttonStyle(.borderless)
+            .quietButtons()
             .help(Text("PopupAtLastLocationReset", tableName: "AppearanceSettings"))
             .disabled(windowPosition == _windowPosition.defaultValue)
           }

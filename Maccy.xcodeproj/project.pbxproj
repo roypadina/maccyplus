@@ -150,6 +150,8 @@
 		9AA69BB132DB4C9FA4E1E398 /* BuiltinProviders.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1AEB61E332E4F2BBC3E4915 /* BuiltinProviders.swift */; };
 		DA6D98E22AEABE03008A77CE /* Accessibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA6D98E12AEABE03008A77CE /* Accessibility.swift */; };
 		25DB35111D070B2030B50C96 /* SupportPrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = B39BDD8515CBAC51B93219A9 /* SupportPrompt.swift */; };
+		178A7B2ECBE2385EBAED9B25 /* Look.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDB7DB45F7E8FBFBFAA41A66 /* Look.swift */; };
+		3C88B6157C907AE964B6C881 /* PadinaDesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = B868B1B70529B0469DB4D1A3 /* PadinaDesignSystem */; };
 		49F3A66EC4428A6CBDEB9B72 /* UsageData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 054784E88DEF34ED573C6580 /* UsageData.swift */; };
 		B5EA61180B279CA17842D82F /* FeedbackCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B61097FDF687D12BB5348F2B /* FeedbackCard.swift */; };
 		ED9993BB6219558C2EAD81CD /* FeedbackKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F071F12BF8E19DF19EE19A8 /* FeedbackKit.swift */; };
@@ -551,6 +553,7 @@
 		29F892DE26D74479963E5C1D /* DeclarativeEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeclarativeEngineTests.swift; sourceTree = "<group>"; };
 		DA6D98E12AEABE03008A77CE /* Accessibility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Accessibility.swift; sourceTree = "<group>"; };
 		B39BDD8515CBAC51B93219A9 /* SupportPrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupportPrompt.swift; sourceTree = "<group>"; };
+		CDB7DB45F7E8FBFBFAA41A66 /* Look.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Look.swift; sourceTree = "<group>"; };
 		054784E88DEF34ED573C6580 /* UsageData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageData.swift; sourceTree = "<group>"; };
 		B61097FDF687D12BB5348F2B /* FeedbackCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackCard.swift; sourceTree = "<group>"; };
 		2F071F12BF8E19DF19EE19A8 /* FeedbackKit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackKit.swift; sourceTree = "<group>"; };
@@ -753,6 +756,7 @@
 				DA5154D82564102900C01004 /* Sauce in Frameworks */,
 				2F39CB0A2AD9AE1F00B749FD /* Settings in Frameworks */,
 				DA13D7CA2C19F52B00FA9E23 /* LaunchAtLogin in Frameworks */,
+				3C88B6157C907AE964B6C881 /* PadinaDesignSystem in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1018,6 +1022,7 @@
 				DAAEB195219694AE00A7883C /* About.swift */,
 				DA6D98E12AEABE03008A77CE /* Accessibility.swift */,
 				B39BDD8515CBAC51B93219A9 /* SupportPrompt.swift */,
+				CDB7DB45F7E8FBFBFAA41A66 /* Look.swift */,
 				054784E88DEF34ED573C6580 /* UsageData.swift */,
 				B61097FDF687D12BB5348F2B /* FeedbackCard.swift */,
 				2F071F12BF8E19DF19EE19A8 /* FeedbackKit.swift */,
@@ -1145,6 +1150,7 @@
 				2F39CB032AD9A93C00B749FD /* Sparkle */,
 				2F39CB092AD9AE1F00B749FD /* Settings */,
 				DA13D7C92C19F52B00FA9E23 /* LaunchAtLogin */,
+				B868B1B70529B0469DB4D1A3 /* PadinaDesignSystem */,
 				DA13D7CF2C19F8C300FA9E23 /* Defaults */,
 				DAC0CA3D2C88E7A4003BF498 /* Fuse */,
 				2F12271D2E5C932200A1592A /* Logging */,
@@ -1232,6 +1238,7 @@
 				2F39CB022AD9A93C00B749FD /* XCRemoteSwiftPackageReference "Sparkle" */,
 				2F39CB082AD9AE1F00B749FD /* XCRemoteSwiftPackageReference "Settings" */,
 				DA13D7C82C19F43E00FA9E23 /* XCRemoteSwiftPackageReference "LaunchAtLogin-Modern" */,
+				D60E3DA00856157605A2601A /* XCRemoteSwiftPackageReference "PadinaDesignSystem" */,
 				DA13D7CE2C19F8C300FA9E23 /* XCRemoteSwiftPackageReference "Defaults" */,
 				DAC0CA3C2C88E7A4003BF498 /* XCRemoteSwiftPackageReference "fuse-swift" */,
 				2F12271C2E5C932200A1592A /* XCRemoteSwiftPackageReference "swift-log" */,
@@ -1410,6 +1417,7 @@
 				DAAEB196219694AE00A7883C /* About.swift in Sources */,
 				DA6D98E22AEABE03008A77CE /* Accessibility.swift in Sources */,
 				25DB35111D070B2030B50C96 /* SupportPrompt.swift in Sources */,
+				178A7B2ECBE2385EBAED9B25 /* Look.swift in Sources */,
 				49F3A66EC4428A6CBDEB9B72 /* UsageData.swift in Sources */,
 				B5EA61180B279CA17842D82F /* FeedbackCard.swift in Sources */,
 				ED9993BB6219558C2EAD81CD /* FeedbackKit.swift in Sources */,
@@ -2188,6 +2196,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		D60E3DA00856157605A2601A /* XCRemoteSwiftPackageReference "PadinaDesignSystem" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/roypadina/PadinaDesignSystem";
+			requirement = {
+				kind = exactVersion;
+				version = 0.1.5;
+			};
+		};
 		2F12271C2E5C932200A1592A /* XCRemoteSwiftPackageReference "swift-log" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/apple/swift-log";
@@ -2263,6 +2279,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		B868B1B70529B0469DB4D1A3 /* PadinaDesignSystem */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D60E3DA00856157605A2601A /* XCRemoteSwiftPackageReference "PadinaDesignSystem" */;
+			productName = PadinaDesignSystem;
+		};
 		2F12271D2E5C932200A1592A /* Logging */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 2F12271C2E5C932200A1592A /* XCRemoteSwiftPackageReference "swift-log" */;

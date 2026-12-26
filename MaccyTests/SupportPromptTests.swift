@@ -1,4 +1,6 @@
 import Foundation
+import PadinaDesignSystem
+import SwiftUI
 import Testing
 @testable import Maccy
 
@@ -75,5 +77,25 @@ struct SupportPromptTests {
     let decoded = try JSONDecoder().decode(SupportPromptState.self,
                                            from: JSONSerialization.data(withJSONObject: json))
     #expect(decoded == saved, "an unknown key must not wipe the known ones")
+  }
+}
+
+/// Look.swift: every pair of colours the popup draws words with, in light, dark and Increase Contrast.
+@MainActor
+struct LookTests {
+  @Test("Words are readable on every row, selected or not")
+  func contrast() {
+    let theme = Look.theme
+    #expect(theme.contrastProblems() == [])
+    for appearance in PDContrast.appearances {
+      for selected in [false, true] {
+        let row = selected ? theme.accent : theme.window
+        #expect(PDContrast.ratio(Look.ink(selected), row, appearance) >= 4.5)
+        #expect(PDContrast.ratio(Look.quietInk(selected), row, appearance) >= 4.5)
+        #expect(PDContrast.ratio(theme.accent, Look.pill(selected), appearance) >= 4.5)
+        #expect(PDContrast.ratio(Look.badgeInk(selected), Look.badge(selected), appearance) >= 4.5)
+      }
+      #expect(PDContrast.ratio(.white, Look.controls, appearance) >= 4)
+    }
   }
 }
