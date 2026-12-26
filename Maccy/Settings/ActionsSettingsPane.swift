@@ -1,64 +1,51 @@
 import Defaults
 import KeyboardShortcuts
+import PadinaDesignSystem
 import SwiftUI
 import UniformTypeIdentifiers
 
 struct ActionsSettingsPane: View {
   @Default(.actionRules) private var rules
-  @State private var selection: ActionRule.ID?
+  @Binding var selection: ActionRule.ID?
   @State private var showingTerminalApps = false
-
-  private var height: CGFloat
-
-  init(initialSelection: ActionRule.ID? = nil, height: CGFloat = 520) {
-    _selection = State(initialValue: initialSelection)
-    self.height = height
-  }
 
   var body: some View {
     HStack(spacing: 0) {
-      sidebar
-      Divider()
+      list
       detail
     }
-    .frame(width: 760, height: height)
     .sheet(isPresented: $showingTerminalApps) {
       TerminalAppsEditor()
     }
   }
 
-  private var sidebar: some View {
+  private var list: some View {
     VStack(spacing: 0) {
       List(selection: $selection) {
         ForEach(rules) { rule in
-          HStack {
+          HStack(spacing: 8) {
             Image(systemName: rule.enabled ? "circle.fill" : "circle")
-              .font(.caption)
-              .foregroundStyle(rule.enabled ? Look.theme.accent : Color.secondary)
+              .font(.system(size: 9))
+              .foregroundStyle(rule.enabled ? Look.theme.accent : Look.theme.secondaryInk)
               .accessibilityLabel(rule.enabled ? "Enabled" : "Disabled")
-            Text(rule.name).lineLimit(1)
+            Text(rule.name).font(PDType.font(13)).foregroundStyle(Look.theme.ink).lineLimit(1).help(rule.name)
           }
+          .pdItem(selected: selection == rule.id)
           .tag(rule.id)
         }
         .onMove { from, to in rules.move(fromOffsets: from, toOffset: to) }
       }
-      Divider()
-      HStack(spacing: 4) {
-        Button(action: addRule) { Image(systemName: "plus") }
-          .accessibilityLabel("Add Rule")
-          .help("Add Rule")
-        Button(action: removeSelected) { Image(systemName: "minus") }
-          .disabled(selection == nil)
-          .accessibilityLabel("Remove Rule")
-          .help("Remove Rule")
-        Spacer()
+      .listStyle(.plain).scrollContentBackground(.hidden).contentMargins(.vertical, 5, for: .scrollContent)
+      PDAddRemove(addTip: "Add Rule", removeTip: "Remove Rule", add: addRule, remove: selection == nil ? nil : { removeSelected() })
+      PDBlock {
         Button("Terminal apps…") { showingTerminalApps = true }
-          .font(.caption)
+          .pdButton(small: true, tip: "")
       }
-      .quietButtons()
-      .padding(6)
     }
+    .background(Look.theme.soft)
+    .clipShape(RoundedRectangle(cornerRadius: PDRadius.inner, style: .continuous))
     .frame(width: 220)
+    .padding(.leading, 20).padding(.top, 4).padding(.bottom, 18)
   }
 
   @ViewBuilder
@@ -67,22 +54,13 @@ struct ActionsSettingsPane: View {
       RuleEditor(rule: binding)
         .id(binding.wrappedValue.id)
     } else {
-      VStack(spacing: 8) {
-        Image(systemName: "bolt.badge.clock")
-          .font(.largeTitle)
-          .foregroundStyle(.secondary)
-          .accessibilityHidden(true)
-        Text("Select a rule, or add one.")
-          .foregroundStyle(.secondary)
-        Text("""
-        Actions run on clipboard values that match a rule — from the popup's \
-        right-click menu, a global shortcut, or automatically on copy.
-        """)
-        .font(.caption)
-        .foregroundStyle(.secondary)
-        .multilineTextAlignment(.center)
-        .frame(maxWidth: 320)
-      }
+      PDEmpty(
+        "Select a rule, or add one.",
+        text: "Actions run on clipboard values that match a rule — from the popup's right-click menu, a global shortcut, or automatically on copy.",
+        icon: "bolt.badge.clock",
+        role: .news
+      )
+      .padding(.horizontal)
       .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
   }
@@ -118,100 +96,85 @@ private struct RuleEditor: View {
   @Binding var rule: ActionRule
 
   var body: some View {
-    ScrollView {
-      VStack(alignment: .leading, spacing: 16) {
-        HStack {
-          TextField("Rule name", text: $rule.name)
-            .textFieldStyle(.roundedBorder)
-          Toggle("Enabled", isOn: $rule.enabled)
-        }
+    PDPane {
+      PDGroup {
+        PDField("Rule name", text: $rule.name)
+        PDToggle("Enabled", isOn: $rule.enabled)
+      }
 
-        conditionsBox
-        actionsBox
+      conditions
+      actions
 
-        Toggle(
+      PDGroup {
+        PDToggle(
           "Run the default action automatically when a matching value is copied",
           isOn: $rule.autoRunDefault
         )
+      }
 
-        Divider()
-
-        VStack(alignment: .leading, spacing: 4) {
-          HStack {
-            Text("Global shortcut for default action:")
-            KeyboardShortcuts.Recorder(for: .runDefaultAction)
-            Spacer()
-          }
-          Text("Runs the first matching rule's default action on the most recently copied item.")
-            .font(.caption)
-            .foregroundStyle(.secondary)
+      PDGroup {
+        PDLine(
+          "Global shortcut for default action",
+          caption: "Runs the first matching rule's default action on the most recently copied item."
+        ) {
+          KeyboardShortcuts.Recorder(for: .runDefaultAction)
+            .accessibilityLabel("Global shortcut for default action")
         }
       }
-      .padding(20)
     }
   }
 
-  private var conditionsBox: some View {
-    GroupBox {
-      VStack(alignment: .leading, spacing: 8) {
+  private var conditions: some View {
+    PDGroup("Conditions") {
+      PDBlock {
         Picker("Match Mode", selection: $rule.matchMode) {
           ForEach(MatchMode.allCases) { Text($0.label).tag($0) }
         }
         .pickerStyle(.segmented)
         .labelsHidden()
+        .fixedSize()
+      }
 
-        ForEach($rule.conditions) { $condition in
-          ConditionRow(condition: $condition) {
-            rule.conditions.removeAll { $0.id == condition.id }
-          }
+      ForEach($rule.conditions) { $condition in
+        ConditionRow(condition: $condition) {
+          rule.conditions.removeAll { $0.id == condition.id }
         }
+      }
 
+      PDBlock {
         Button {
           rule.conditions.append(RuleCondition(provider: "builtin.kind"))
         } label: {
           Label("Add Condition", systemImage: "plus")
         }
-        .quietButtons()
+        .pdButton(small: true, tip: "")
       }
-      .padding(6)
-    } label: {
-      Text("Conditions").font(.headline)
     }
   }
 
-  private var actionsBox: some View {
-    GroupBox {
-      VStack(alignment: .leading, spacing: 8) {
-        if rule.actions.isEmpty {
-          Text("No actions yet.").foregroundStyle(.secondary)
-        }
+  private var actions: some View {
+    PDGroup("Actions", caption: "The top action is the default.") {
+      if rule.actions.isEmpty {
+        PDNothing("No actions yet.")
+      }
 
-        ForEach(rule.actions.indices, id: \.self) { index in
-          ActionRow(
-            action: $rule.actions[index],
-            isDefault: index == 0,
-            onMakeDefault: { moveActionToFront(rule.actions[index].id) },
-            onDelete: { deleteAction(rule.actions[index].id) }
-          )
-          if index < rule.actions.count - 1 {
-            Divider()
-          }
-        }
+      ForEach(rule.actions.indices, id: \.self) { index in
+        ActionRow(
+          action: $rule.actions[index],
+          isDefault: index == 0,
+          onMakeDefault: { moveActionToFront(rule.actions[index].id) },
+          onDelete: { deleteAction(rule.actions[index].id) }
+        )
+      }
 
-        Text("The top action is the default.")
-          .font(.caption)
-          .foregroundStyle(.secondary)
-
+      PDBlock {
         Button {
           rule.actions.append(ActionConfig(provider: "builtin.openURL"))
         } label: {
           Label("Add Action", systemImage: "plus")
         }
-        .quietButtons()
+        .pdButton(small: true, tip: "")
       }
-      .padding(6)
-    } label: {
-      Text("Actions").font(.headline)
     }
   }
 
@@ -231,7 +194,6 @@ private struct RuleEditor: View {
 private struct ConditionRow: View {
   @Binding var condition: RuleCondition
   var onDelete: () -> Void
-  @State private var showingLongHelp = false
 
   private var descriptors: [ProviderDescriptor] {
     ProviderRegistry.shared.descriptors(kind: .condition)
@@ -242,48 +204,32 @@ private struct ConditionRow: View {
   }
 
   var body: some View {
-    HStack(alignment: .top) {
-      Picker("Condition", selection: $condition.provider) {
-        ForEach(descriptors) { d in
-          Text(d.name).tag(d.id)
-        }
-      }
-      .labelsHidden()
-      .frame(width: 160)
-      .help(selectedDescriptor?.description ?? "")
-      .onChange(of: condition.provider) { _, _ in
-        condition.params = .object([:])
-      }
-
-      if let d = selectedDescriptor, let longHelp = d.longHelp {
-        Button {
-          showingLongHelp.toggle()
-        } label: {
-          Image(systemName: "info.circle")
-        }
-        .quietButtons()
-        .accessibilityLabel("Show Help")
-        .popover(isPresented: $showingLongHelp) {
-          Text(longHelp)
-            .padding()
-            .frame(maxWidth: 320)
-        }
-      }
-
-      if let d = selectedDescriptor {
-        VStack(alignment: .leading, spacing: 4) {
-          ForEach(d.params) { spec in
-            paramEditor(spec)
+    PDBlock {
+      HStack(spacing: 8) {
+        Picker("Condition", selection: $condition.provider) {
+          ForEach(descriptors) { d in
+            Text(d.name).tag(d.id)
           }
         }
+        .labelsHidden()
+        .frame(width: 200, alignment: .leading)
+        .help(selectedDescriptor?.description ?? "")
+        .onChange(of: condition.provider) { _, _ in
+          condition.params = .object([:])
+        }
+
+        HelpButton(text: selectedDescriptor?.longHelp)
+
+        Spacer(minLength: 0)
+
+        TrashButton(tip: "Remove Condition", action: onDelete)
       }
+    }
 
-      Spacer(minLength: 0)
-
-      Button(action: onDelete) { Image(systemName: "trash") }
-        .quietButtons()
-        .accessibilityLabel("Remove Condition")
-        .help("Remove Condition")
+    if let d = selectedDescriptor {
+      ForEach(d.params) { spec in
+        paramEditor(spec).padding(.leading, 16)
+      }
     }
   }
 
@@ -291,28 +237,17 @@ private struct ConditionRow: View {
   private func paramEditor(_ spec: ParamSpec) -> some View {
     switch spec.kind {
     case .text, .secret:
-      TextField(spec.placeholder ?? spec.label, text: stringParam($condition.params, spec.key))
-        .textFieldStyle(.roundedBorder)
+      PDField(spec.label, text: stringParam($condition.params, spec.key), prompt: spec.placeholder ?? "")
     case .valueKind:
-      Picker(spec.label, selection: valueKindParam($condition.params, spec.key)) {
+      PDPicker(spec.label, selection: valueKindParam($condition.params, spec.key)) {
         ForEach(ValueKind.allCases) { Text($0.label).tag($0) }
       }
-      .labelsHidden()
     case .pathType:
-      Picker(spec.label, selection: stringParam($condition.params, spec.key)) {
+      PDPicker(spec.label, selection: stringParam($condition.params, spec.key)) {
         ForEach(PathType.allCases) { Text($0.label).tag($0.rawValue) }
       }
-      .labelsHidden()
     case .bundleID:
-      HStack {
-        TextField(spec.placeholder ?? spec.label, text: stringParam($condition.params, spec.key))
-          .textFieldStyle(.roundedBorder)
-        Button("Choose…") {
-          if let id = AppPicker.choose() {
-            stringParam($condition.params, spec.key).wrappedValue = id
-          }
-        }
-      }
+      BundleIDField(title: spec.label, prompt: spec.placeholder, text: stringParam($condition.params, spec.key))
     }
   }
 
@@ -351,7 +286,6 @@ private struct ActionRow: View {
   var isDefault: Bool
   var onMakeDefault: () -> Void
   var onDelete: () -> Void
-  @State private var showingLongHelp = false
 
   private var shortcutName: KeyboardShortcuts.Name {
     KeyboardShortcuts.Name("action_\(action.id.uuidString)")
@@ -366,78 +300,49 @@ private struct ActionRow: View {
   }
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 6) {
-      HStack {
-        if isDefault {
-          Text("Default")
-            .font(.caption2).bold()
-            .padding(.horizontal, 5).padding(.vertical, 1)
-            .background(Look.theme.accent.opacity(0.2), in: Capsule())
-        }
+    PDBlock {
+      HStack(spacing: 8) {
         Picker("Action", selection: $action.provider) {
           ForEach(descriptors) { d in
             Text(d.name).tag(d.id)
           }
         }
         .labelsHidden()
-        .frame(width: 200)
+        .frame(width: 200, alignment: .leading)
         .help(selectedDescriptor?.description ?? "")
         .onChange(of: action.provider) { _, _ in
           action.params = .object([:])
         }
 
-        if let d = selectedDescriptor, let longHelp = d.longHelp {
-          Button {
-            showingLongHelp.toggle()
-          } label: {
-            Image(systemName: "info.circle")
-          }
-          .quietButtons()
-          .accessibilityLabel("Show Help")
-          .popover(isPresented: $showingLongHelp) {
-            Text(longHelp)
-              .padding()
-              .frame(maxWidth: 320)
-          }
-        }
+        HelpButton(text: selectedDescriptor?.longHelp)
 
-        Spacer()
+        Spacer(minLength: 0)
 
-        if !isDefault {
+        if isDefault {
+          PDPill("Default", symbol: "star.fill", role: .news)
+        } else {
           Button("Make Default", action: onMakeDefault)
-            .quietButtons()
-            .font(.caption)
+            .pdButton(small: true, tip: "")
         }
-        Button(action: onDelete) { Image(systemName: "trash") }
-          .quietButtons()
-          .accessibilityLabel("Remove Action")
-          .help("Remove Action")
+        TrashButton(tip: "Remove Action", action: onDelete)
       }
-
-      if let d = selectedDescriptor {
-        ForEach(d.params) { spec in
-          paramEditor(spec)
-        }
-      }
-
-      shortcutRow
     }
     .onAppear { syncRecorder() }
-  }
 
-  private var shortcutRow: some View {
-    VStack(alignment: .leading, spacing: 2) {
-      HStack {
-        Text("Shortcut:")
-        KeyboardShortcuts.Recorder(for: shortcutName) { newShortcut in
-          action.shortcut = newShortcut.flatMap(ShortcutSpec.format)
-          ActionEngine.shared.registerShortcuts()
-        }
+    if let d = selectedDescriptor {
+      ForEach(d.params) { spec in
+        paramEditor(spec).padding(.leading, 16)
       }
-      Text("Runs this action on the current clip, regardless of rules.")
-        .font(.caption)
-        .foregroundStyle(.secondary)
     }
+
+    PDLine("Shortcut", caption: "Runs this action on the current clip, regardless of rules.") {
+      KeyboardShortcuts.Recorder(for: shortcutName) { newShortcut in
+        action.shortcut = newShortcut.flatMap(ShortcutSpec.format)
+        ActionEngine.shared.registerShortcuts()
+      }
+      .accessibilityLabel("Shortcut")
+    }
+    .padding(.leading, 16)
   }
 
   // Push the stored spec into the KeyboardShortcuts store so a freshly opened
@@ -455,31 +360,19 @@ private struct ActionRow: View {
   private func paramEditor(_ spec: ParamSpec) -> some View {
     switch spec.kind {
     case .text:
-      TextField(spec.placeholder ?? spec.label, text: stringParam($action.params, spec.key))
-        .textFieldStyle(.roundedBorder)
+      PDField(spec.label, text: stringParam($action.params, spec.key), prompt: spec.placeholder ?? "", width: 300)
     case .secret:
-      SecureField(spec.placeholder ?? spec.label, text: secretParam($action.params, spec.key))
-        .textFieldStyle(.roundedBorder)
+      PDField(spec.label, text: secretParam($action.params, spec.key), prompt: spec.placeholder ?? "", secret: true, width: 300)
     case .valueKind:
-      Picker(spec.label, selection: valueKindParam($action.params, spec.key)) {
+      PDPicker(spec.label, selection: valueKindParam($action.params, spec.key)) {
         ForEach(ValueKind.allCases) { Text($0.label).tag($0) }
       }
-      .labelsHidden()
     case .pathType:
-      Picker(spec.label, selection: stringParam($action.params, spec.key)) {
+      PDPicker(spec.label, selection: stringParam($action.params, spec.key)) {
         ForEach(PathType.allCases) { Text($0.label).tag($0.rawValue) }
       }
-      .labelsHidden()
     case .bundleID:
-      HStack {
-        TextField(spec.placeholder ?? spec.label, text: stringParam($action.params, spec.key))
-          .textFieldStyle(.roundedBorder)
-        Button("Choose…") {
-          if let id = AppPicker.choose() {
-            stringParam($action.params, spec.key).wrappedValue = id
-          }
-        }
-      }
+      BundleIDField(title: spec.label, prompt: spec.placeholder, text: stringParam($action.params, spec.key))
     }
   }
 
@@ -526,54 +419,99 @@ private struct ActionRow: View {
   }
 }
 
+// MARK: - Parts of a row
+
+/// ⓘ with what a provider does, in full.
+private struct HelpButton: View {
+  let text: String?
+  @State private var isOpen = false
+
+  var body: some View {
+    if let text {
+      Button {
+        isOpen.toggle()
+      } label: {
+        Image(systemName: "info.circle")
+      }
+      .quietButtons()
+      .accessibilityLabel("Show Help")
+      .popover(isPresented: $isOpen) {
+        Text(text)
+          .padding()
+          .frame(maxWidth: 320)
+      }
+    }
+  }
+}
+
+private struct TrashButton: View {
+  let tip: String
+  let action: () -> Void
+
+  var body: some View {
+    Button(action: action) { Image(systemName: "trash") }
+      .quietButtons()
+      .accessibilityLabel(tip)
+      .help(tip)
+  }
+}
+
+private struct BundleIDField: View {
+  let title: String
+  let prompt: String?
+  @Binding var text: String
+
+  var body: some View {
+    PDField(title, text: $text, prompt: prompt ?? "", width: 200) {
+      Button("Choose…") {
+        if let id = AppPicker.choose() {
+          text = id
+        }
+      }
+      .pdButton(small: true, tip: "")
+    }
+  }
+}
+
 // MARK: - Terminal apps editor
 
-private struct TerminalAppsEditor: View {
+struct TerminalAppsEditor: View {
   @Default(.terminalAppBundleIDs) private var bundleIDs
   @Environment(\.dismiss) private var dismiss
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 12) {
-      Text("Terminal apps").font(.headline)
-      Text("Copies from these apps count as coming from a terminal (the “From terminal” condition).")
-        .font(.caption)
-        .foregroundStyle(.secondary)
-
-      List {
+    PDSetupSheet(
+      "Terminal apps",
+      text: "Copies from these apps count as coming from a terminal (the “From terminal” condition).",
+      scrolls: true
+    ) {
+      PDGroup {
         if bundleIDs.isEmpty {
-          Text("No terminal apps configured.").foregroundStyle(.secondary)
+          PDNothing("No terminal apps configured.")
         }
         ForEach(bundleIDs, id: \.self) { bundleID in
-          HStack {
-            Text(ActionConfig.appName(for: bundleID))
-            Spacer()
-            Button(action: { bundleIDs.removeAll { $0 == bundleID } }) {
-              Image(systemName: "trash")
-            }
-            .quietButtons()
-            .accessibilityLabel("Remove App")
-            .help("Remove App")
+          PDLine(ActionConfig.appName(for: bundleID)) {
+            TrashButton(tip: "Remove App") { bundleIDs.removeAll { $0 == bundleID } }
           }
         }
       }
-      .frame(height: 220)
-
-      HStack {
-        Button {
-          if let id = AppPicker.choose(), !bundleIDs.contains(id) {
-            bundleIDs.append(id)
-          }
-        } label: {
-          Label("Add…", systemImage: "plus")
+    } leading: {
+      Button {
+        if let id = AppPicker.choose(), !bundleIDs.contains(id) {
+          bundleIDs.append(id)
         }
-        Button("Reset to Defaults") { bundleIDs = TerminalApps.defaults }
-        Spacer()
-        Button("Done") { dismiss() }
-          .keyboardShortcut(.defaultAction)
+      } label: {
+        Label("Add…", systemImage: "plus")
       }
+      .pdButton(tip: "")
+      Button("Reset to Defaults") { bundleIDs = TerminalApps.defaults }
+        .pdButton(tip: "")
+    } buttons: {
+      Button("Done") { dismiss() }
+        .keyboardShortcut(.defaultAction)
+        .pdButton(.filled, tip: "")
     }
-    .padding(20)
-    .frame(width: 420)
+    .frame(width: 440, height: 440)
   }
 }
 

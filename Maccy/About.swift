@@ -167,7 +167,11 @@ private struct WelcomeView: View {
       row("questionmark.circle", "Icon missing?",
           "Press ⌥⌘C, or open MaccyPlus again from Applications. Turn the icon back on in Settings > Appearance > Show menu icon.")
 
-      LaunchAtLogin.Toggle("Open at Login")
+      PDGroup {
+        PDLine("Open at Login") {
+          LaunchAtLogin.Toggle("Open at Login").labelsHidden().toggleStyle(.switch).controlSize(.mini)
+        }
+      }
 
       SupportBox()
 

@@ -1,5 +1,6 @@
 import Defaults
 import KeyboardShortcuts
+import PadinaDesignSystem
 import SwiftUI
 import XCTest
 @testable import Maccy
@@ -10,22 +11,30 @@ import XCTest
 @MainActor
 final class ScreenshotRenderTests: XCTestCase {
   // Renders a light and a "-dark" variant so the README can serve the one matching the GitHub theme.
-  private func render<V: View>(_ view: V, size: CGSize, name: String, wait: TimeInterval = 0.5, dir: URL? = nil) throws {
+  // `settings`: in the real Settings window, drawn with its frame.
+  private func render<V: View>(
+    _ view: V, size: CGSize, name: String, wait: TimeInterval = 0.5, dir: URL? = nil, settings: Bool = false
+  ) throws {
     for dark in [false, true] {
-      try render(view, size: size, name: dark ? "\(name)-dark" : name, dark: dark, wait: wait, dir: dir)
+      try render(view, size: size, name: dark ? "\(name)-dark" : name, dark: dark, wait: wait, dir: dir, settings: settings)
     }
   }
 
-  private func render<V: View>(_ view: V, size: CGSize, name: String, dark: Bool, wait: TimeInterval, dir: URL? = nil) throws {
-    let host = NSHostingView(rootView: view.environment(\.colorScheme, dark ? .dark : .light))
-    let window = NSWindow(
+  private func render<V: View>(
+    _ view: V, size: CGSize, name: String, dark: Bool, wait: TimeInterval, dir: URL? = nil, settings: Bool
+  ) throws {
+    let themed = view.environment(\.colorScheme, dark ? .dark : .light)
+    let window = settings ? PDSettingsWindow.make(themed, width: size.width, height: size.height) : NSWindow(
       contentRect: CGRect(origin: .zero, size: size),
       styleMask: [.titled], backing: .buffered, defer: false
     )
+    let host = settings ? try XCTUnwrap(window.contentView?.superview) : NSHostingView(rootView: themed)
     let appearance = try XCTUnwrap(NSAppearance(named: dark ? .darkAqua : .aqua))
     window.appearance = appearance
-    window.contentView = host
-    host.frame = CGRect(origin: .zero, size: size)
+    if !settings {
+      window.contentView = host
+      host.frame = CGRect(origin: .zero, size: size)
+    }
     RunLoop.current.run(until: Date().addingTimeInterval(wait))
     host.layoutSubtreeIfNeeded()
     // macOS 27 draws a shortcut recorder's text twice offscreen (the AppKit cell, gray and offset, plus the
@@ -145,7 +154,7 @@ final class ScreenshotRenderTests: XCTestCase {
     }
     defer { shortcutNames.forEach { KeyboardShortcuts.reset($0) } }
 
-    try render(ActionsSettingsPane(initialSelection: jira.id, height: 640).settingsLook(), size: CGSize(width: 760, height: 640), name: "actions-rules")
-    try render(PluginsSettingsPane(height: 1480).settingsLook(), size: CGSize(width: 760, height: 1480), name: "plugins", wait: 3)
+    try render(SettingsRoot(page: "Actions", rule: jira.id), size: CGSize(width: 1010, height: 830), name: "actions-rules", settings: true)
+    try render(SettingsRoot(page: "Plugins"), size: CGSize(width: 1010, height: 1880), name: "plugins", wait: 3, settings: true)
   }
 }

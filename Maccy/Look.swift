@@ -15,13 +15,6 @@ enum Look {
   /// The number of a row in a multiple selection.
   static func badge(_ selected: Bool) -> Color { selected ? theme.onAccent : theme.secondaryInk }
   static func badgeInk(_ selected: Bool) -> Color { selected ? theme.accent : theme.window }
-
-  /// Switches and prominent buttons in Settings: the system writes white on them, too weak on the pale dark-mode accent.
-  static let controls = Color(nsColor: NSColor(name: nil) {
-    $0.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
-      ? NSColor(srgbRed: 0.27, green: 0.49, blue: 0.75, alpha: 1)  // #457DBF
-      : NSColor(srgbRed: 0.18, green: 0.40, blue: 0.66, alpha: 1)  // #2F66A8, the accent
-  })
 }
 
 /// Behind the history popup: the shared header's colours at the search field, melting into the window colour under it.
@@ -53,12 +46,7 @@ extension View {
     popupLook().background(Look.theme.window).environment(\.pdFloats, .system)
   }
 
-  /// A Settings pane: type and accent, the rest is the system's.
-  func settingsLook() -> some View {
-    fontDesign(.rounded).tint(Look.controls)
-  }
-
-  /// Borderless buttons in Settings stay grey: they would take the pane's tint, too dark for words in dark mode.
+  /// Borderless buttons in Settings stay grey: they would take the page's tint.
   func quietButtons() -> some View {
     buttonStyle(.borderless).tint(.secondary)
   }

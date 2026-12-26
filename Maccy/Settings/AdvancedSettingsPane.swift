@@ -15,7 +15,6 @@ struct AdvancedSettingsPane: View {
         .fixedSize(horizontal: false, vertical: true)
         .foregroundStyle(.gray)
         .font(.system(size: 11, design: .monospaced))
-        .fontDesign(nil) // MaccyPlus: the pane is rounded, a command is not
         .controlSize(.small)
         .padding(.vertical, 2)
       Text("TurnOffViaMenuIconDescription", tableName: "AdvancedSettings")
@@ -26,7 +25,6 @@ struct AdvancedSettingsPane: View {
         .fixedSize(horizontal: false, vertical: true)
         .foregroundStyle(.gray)
         .font(.system(size: 11, design: .monospaced))
-        .fontDesign(nil) // MaccyPlus: the pane is rounded, a command is not
         .controlSize(.small)
         .padding(.vertical, 2)
 

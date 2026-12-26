@@ -1,7 +1,6 @@
 import AppKit
 import Defaults
 import Foundation
-import Settings
 import SwiftUI
 
 @Observable
@@ -38,7 +37,6 @@ class AppState: Sendable {
   }
 
   private let about = About()
-  private var settingsWindowController: SettingsWindowController?
 
   init(history: History, footer: Footer) {
     self.history = history
@@ -110,89 +108,9 @@ class AppState: Sendable {
     about.openAbout(nil)
   }
 
-  @MainActor
-  func openPreferences() { // swiftlint:disable:this function_body_length
-    if settingsWindowController == nil {
-      let generalTitle = NSLocalizedString("Title", tableName: "GeneralSettings", comment: "")
-      let storageTitle = NSLocalizedString("Title", tableName: "StorageSettings", comment: "")
-      let appearanceTitle = NSLocalizedString("Title", tableName: "AppearanceSettings", comment: "")
-      let ignoreTitle = NSLocalizedString("Title", tableName: "IgnoreSettings", comment: "")
-      let advancedTitle = NSLocalizedString("Title", tableName: "AdvancedSettings", comment: "")
-      let toolbarTitles = [generalTitle, storageTitle, appearanceTitle, ignoreTitle, advancedTitle]
-      let titleAttributes: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: NSFont.systemFontSize)]
-      let titleWidth = toolbarTitles.reduce(CGFloat.zero) {
-        $0 + ($1 as NSString).size(withAttributes: titleAttributes).width
-      }
-      let toolbarItemSpacing: CGFloat = 24
-      let toolbarEdgeSpacing: CGFloat = 40
-      let toolbarWidth = titleWidth + CGFloat(toolbarTitles.count) * toolbarItemSpacing + toolbarEdgeSpacing
-      let minimumWidth = max(500, ceil(toolbarWidth))
-      settingsWindowController = SettingsWindowController(
-        panes: [
-          Settings.Pane(
-            identifier: Settings.PaneIdentifier.general,
-            title: generalTitle,
-            toolbarIcon: NSImage.gearshape!
-          ) {
-            GeneralSettingsPane()
-              .settingsLook().frame(minWidth: minimumWidth)
-          },
-          Settings.Pane(
-            identifier: Settings.PaneIdentifier.storage,
-            title: storageTitle,
-            toolbarIcon: NSImage.externaldrive!
-          ) {
-            StorageSettingsPane()
-              .settingsLook().frame(minWidth: minimumWidth)
-          },
-          Settings.Pane(
-            identifier: Settings.PaneIdentifier.appearance,
-            title: appearanceTitle,
-            toolbarIcon: NSImage.paintpalette!
-          ) {
-            AppearanceSettingsPane()
-              .settingsLook().frame(minWidth: minimumWidth)
-          },
-          Settings.Pane(
-            identifier: Settings.PaneIdentifier.ignore,
-            title: ignoreTitle,
-            toolbarIcon: NSImage.nosign!
-          ) {
-            IgnoreSettingsPane()
-              .settingsLook().frame(minWidth: minimumWidth)
-          },
-          Settings.Pane(
-            identifier: Settings.PaneIdentifier.advanced,
-            title: advancedTitle,
-            toolbarIcon: NSImage.gearshape2!
-          ) {
-            AdvancedSettingsPane()
-              .settingsLook().frame(minWidth: minimumWidth)
-          },
-          Settings.Pane(
-            identifier: Settings.PaneIdentifier.actions,
-            title: "Actions",
-            toolbarIcon: NSImage(systemSymbolName: "bolt", accessibilityDescription: nil) ?? NSImage()
-          ) {
-            ActionsSettingsPane()
-              .settingsLook().frame(minWidth: minimumWidth)
-          },
-          Settings.Pane(
-            identifier: Settings.PaneIdentifier.plugins,
-            title: "Plugins",
-            toolbarIcon: NSImage(systemSymbolName: "puzzlepiece.extension", accessibilityDescription: nil) ?? NSImage()
-          ) {
-            PluginsSettingsPane()
-              .settingsLook().frame(minWidth: minimumWidth)
-          }
-        ]
-      )
-    }
-    // MaccyPlus: forceful, every caller is a user action; Settings' own activate() on macOS 14+ is a request the front app can refuse.
-    NSApp.activate(ignoringOtherApps: true)
-    if settingsWindowController?.window?.isVisible != true { UsageData.count("settingsOpened") }  // not a re-focus
-    settingsWindowController?.show()
-    settingsWindowController?.window?.orderFrontRegardless()
+  // MaccyPlus: the window and its pages are in SettingsPages.swift.
+  func openPreferences() {
+    SettingsWindow.show()
   }
 
   func quit() {

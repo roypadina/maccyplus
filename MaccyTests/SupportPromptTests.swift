@@ -95,7 +95,6 @@ struct LookTests {
         #expect(PDContrast.ratio(theme.accent, Look.pill(selected), appearance) >= 4.5)
         #expect(PDContrast.ratio(Look.badgeInk(selected), Look.badge(selected), appearance) >= 4.5)
       }
-      #expect(PDContrast.ratio(.white, Look.controls, appearance) >= 4)
     }
   }
 }

@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - A new look, shared with the author's other menu-bar apps: the history popup, the preview, About, Welcome and the item editor have new colours, rounded letters and a clearer selection, in light and dark. The popup is no longer see-through. Row height, the number of visible items, search and every shortcut are the same, and the preview still shows short copied text in the system's own letters.
+- Settings is one window with a sidebar: every page keeps its settings and values, Ignore shows its three lists on one page, and the window's height is yours to change. The permission sheet of a plugin shows every sentence in full.
 
 ## [2.13.4] - 2026-12-25
 

@@ -1,25 +1,28 @@
 import Defaults
+import PadinaDesignSystem
 import SwiftUI
 import UniformTypeIdentifiers
 
+/// What the page shows. It outlives a look at another page, so a failed install is still told and the filter stays.
+@Observable
+final class PluginsPageState {
+  var allDescriptors: [ProviderDescriptor] = []
+  var marketplaces: [Marketplace] = []
+  var failedMarketplaces: [(url: URL, message: String)] = []
+  var isRefreshing = false
+  var searchText = ""
+  var installError: String?
+}
+
 struct PluginsSettingsPane: View {
-  var height: CGFloat = 600
+  @Bindable var state: PluginsPageState
 
   // Persisted local-folder marketplace paths (read for display; mutated via the store).
   @Default(.localMarketplaceFolders) private var localFolderPaths
 
-  // Transient UI state.
-  @State private var allDescriptors: [ProviderDescriptor] = []
-  @State private var marketplaces: [Marketplace] = []
-  @State private var failedMarketplaces: [(url: URL, message: String)] = []
-  @State private var isRefreshing = false
-  @State private var searchText = ""
-
   @State private var showingAddMarketplace = false
   @State private var newMarketplaceURL = ""
   @State private var addMarketplaceError: String?
-
-  @State private var installError: String?
 
   @State private var consentEntry: MarketplaceEntry?
   @State private var consentMarketplaceID: String?
@@ -32,28 +35,33 @@ struct PluginsSettingsPane: View {
   // MARK: Body
 
   var body: some View {
-    ScrollView {
-      VStack(alignment: .leading, spacing: 16) {
-        searchField
-        builtinBox
-        pluginsBox
-        marketplacesBox
-        availableBox
-        localFoldersBox
+    VStack(spacing: 0) {
+      searchField
+      PDPane {
+        builtinGroup
+        pluginsGroup
+        marketplacesGroup
+        availableGroup
+        localFoldersGroup
       }
-      .padding(20)
     }
-    .frame(width: 760, height: height)
     .task { await reloadEverything() }
     .sheet(isPresented: $showingAddMarketplace) { addMarketplaceSheet }
-    .sheet(item: $consentEntry) { entry in consentSheet(for: entry) }
+    .sheet(item: $consentEntry) { entry in
+      PluginConsentSheet(
+        name: entry.name,
+        capabilities: consentCapabilities,
+        onCancel: { consentEntry = nil },
+        onInstall: confirmConsentAndInstall
+      )
+    }
     .alert("Install failed", isPresented: Binding(
-      get: { installError != nil },
-      set: { if !$0 { installError = nil } }
+      get: { state.installError != nil },
+      set: { if !$0 { state.installError = nil } }
     )) {
-      Button("OK") { installError = nil }
+      Button("OK") { state.installError = nil }
     } message: {
-      Text(installError ?? "")
+      Text(state.installError ?? "")
     }
   }
 
@@ -62,96 +70,87 @@ struct PluginsSettingsPane: View {
   private var searchField: some View {
     HStack(spacing: 6) {
       Image(systemName: "magnifyingglass")
-        .foregroundStyle(.secondary)
+        .foregroundStyle(Look.theme.secondaryInk)
         .accessibilityHidden(true)
-      TextField("Filter providers by name or description", text: $searchText)
-        .textFieldStyle(.plain)
-      if !searchText.isEmpty {
+      TextField(
+        "Filter providers by name or description",
+        text: $state.searchText,
+        prompt: Look.theme.example("Filter providers by name or description")
+      )
+      .pdField()
+      if !state.searchText.isEmpty {
         Button {
-          searchText = ""
+          state.searchText = ""
         } label: {
           Image(systemName: "xmark.circle.fill")
-            .foregroundStyle(.secondary)
         }
         .quietButtons()
         .accessibilityLabel("Clear Filter")
         .help("Clear Filter")
       }
     }
-    .padding(8)
-    .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 8))
+    .padding(.horizontal, 24).padding(.top, 4).padding(.bottom, 10)
   }
 
   // MARK: Built-in section
 
-  private var builtinBox: some View {
-    GroupBox {
-      VStack(alignment: .leading, spacing: 8) {
-        let providers = filtered(Self.builtins(allDescriptors))
-        if providers.isEmpty {
-          emptyHint("No built-in providers match your search.")
-        }
-        ForEach(providers) { descriptor in
-          ProviderRowView(descriptor: descriptor)
-          if descriptor.id != providers.last?.id {
-            Divider()
-          }
-        }
+  private var builtinGroup: some View {
+    PDGroup("Built-in", caption: "Core conditions and actions that ship with MaccyPlus. Always available.") {
+      let providers = filtered(Self.builtins(state.allDescriptors))
+      if providers.isEmpty {
+        PDNothing("No built-in providers match your search.")
       }
-      .padding(6)
-    } label: {
-      sectionHeader("Built-in", count: Self.builtins(allDescriptors).count,
-                    help: "Core conditions and actions that ship with MaccyPlus. Always available.")
+      ForEach(providers) { descriptor in
+        PDBlock { ProviderRowView(descriptor: descriptor) }
+      }
+    } trailing: {
+      count(Self.builtins(state.allDescriptors).count)
     }
   }
 
   // MARK: Plugins section (grouped by package)
 
-  private var pluginsBox: some View {
-    GroupBox {
-      VStack(alignment: .leading, spacing: 12) {
-        let groups = filteredGroups(Self.groupedPlugins(allDescriptors))
-        if groups.isEmpty {
-          emptyHint("No plugins installed yet. Browse a marketplace below to add some.")
-        }
-        ForEach(groups, id: \.package.id) { group in
-          PackageGroupView(group: group) {
-            uninstall(package: group.package)
-          }
+  private var pluginsGroup: some View {
+    PDGroup("Plugins", caption: "Providers supplied by installed plugin packages, grouped by package.") {
+      let groups = filteredGroups(Self.groupedPlugins(state.allDescriptors))
+      if groups.isEmpty {
+        PDNothing("No plugins installed yet. Browse a marketplace below to add some.")
+      }
+      ForEach(groups, id: \.package.id) { group in
+        PackageGroupView(group: group) {
+          uninstall(package: group.package)
         }
       }
-      .padding(6)
-    } label: {
-      sectionHeader("Plugins", count: Self.groupedPlugins(allDescriptors).count,
-                    help: "Providers supplied by installed plugin packages, grouped by package.")
+    } trailing: {
+      count(Self.groupedPlugins(state.allDescriptors).count)
     }
   }
 
   // MARK: Marketplaces section
 
-  private var marketplacesBox: some View {
-    GroupBox {
-      VStack(alignment: .leading, spacing: 8) {
-        ForEach(store.registeredMarketplaceURLs(), id: \.absoluteString) { url in
-          marketplaceRow(url)
-        }
-        if store.registeredMarketplaceURLs().isEmpty {
-          emptyHint("No marketplaces yet. Add one to browse plugins.")
-        }
+  private var marketplacesGroup: some View {
+    PDGroup("Marketplaces") {
+      ForEach(store.registeredMarketplaceURLs(), id: \.absoluteString) { url in
+        // A genuinely failing marketplace gets a compact inline warning.
+        PDLine(
+          url.absoluteString,
+          problem: state.failedMarketplaces.first { $0.url == url }?.message ?? "",
+          symbol: "globe"
+        ) {}
+      }
+      if store.registeredMarketplaceURLs().isEmpty {
+        PDNothing("No marketplaces yet. Add one to browse plugins.")
+      }
 
-        Divider()
-
+      PDBlock {
         HStack(spacing: 8) {
           Button {
             Task { await refresh() }
           } label: {
-            if isRefreshing {
-              ProgressView().controlSize(.small)
-            } else {
-              Label("Refresh", systemImage: "arrow.clockwise")
-            }
+            Label("Refresh", systemImage: "arrow.clockwise")
           }
-          .disabled(isRefreshing)
+          .pdButton(small: true, tip: "")
+          .disabled(state.isRefreshing)
 
           Button {
             newMarketplaceURL = ""
@@ -160,62 +159,40 @@ struct PluginsSettingsPane: View {
           } label: {
             Label("Add marketplace…", systemImage: "plus")
           }
+          .pdButton(small: true, tip: "")
 
-          Spacer()
+          if state.isRefreshing {
+            ProgressView().controlSize(.small)
+          }
         }
-      }
-      .padding(6)
-    } label: {
-      Text("Marketplaces").font(.headline)
-    }
-  }
-
-  private func marketplaceRow(_ url: URL) -> some View {
-    VStack(alignment: .leading, spacing: 2) {
-      HStack(spacing: 6) {
-        Image(systemName: "globe")
-          .foregroundStyle(.secondary)
-          .accessibilityHidden(true)
-        Text(url.absoluteString)
-          .lineLimit(1)
-          .truncationMode(.middle)
-        Spacer()
-      }
-      // A genuinely failing marketplace gets a compact inline warning.
-      if let failure = failedMarketplaces.first(where: { $0.url == url }) {
-        Label {
-          Text(failure.message)
-        } icon: {
-          Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
-        }
-        .font(.caption)
-        .lineLimit(2)
       }
     }
   }
 
   // MARK: Available plugins section
 
-  private var availableBox: some View {
-    GroupBox {
-      VStack(alignment: .leading, spacing: 8) {
-        let entries = filteredAvailable(availableEntries)
-        if entries.isEmpty {
-          emptyHint("Refresh a marketplace to see available plugins.")
-        }
-        ForEach(entries, id: \.entry.id) { row in
+  private var availableGroup: some View {
+    PDGroup("Available plugins") {
+      let entries = filteredAvailable(availableEntries)
+      if entries.isEmpty {
+        PDNothing("Refresh a marketplace to see available plugins.")
+      }
+      ForEach(entries, id: \.entry.id) { row in
+        PDBlock {
           HStack(spacing: 8) {
             VStack(alignment: .leading, spacing: 2) {
               HStack(spacing: 6) {
                 Text(row.entry.name)
-                  .fontWeight(.medium)
+                  .font(PDType.rowTitle)
                 if !row.source.isVerified {
-                  unverifiedBadge
+                  UnverifiedPill(
+                    help: "This plugin comes from a source MaccyPlus can't verify. Review its requested capabilities before installing."
+                  )
                 }
               }
               Text(row.entry.description)
-                .font(.caption)
-                .foregroundStyle(.secondary)
+                .font(PDType.font(11.5))
+                .foregroundStyle(Look.theme.secondaryInk)
                 .lineLimit(2)
             }
             .help(row.entry.description)
@@ -223,180 +200,65 @@ struct PluginsSettingsPane: View {
             Spacer()
 
             if isInstalled(row.entry.id) {
-              Text("Installed")
-                .font(.caption)
-                .fontWeight(.semibold)
-                .padding(.horizontal, 8)
-                .padding(.vertical, 3)
-                .background(Color.secondary.opacity(0.15), in: Capsule())
-                .foregroundStyle(.secondary)
+              PDPill("Installed", symbol: "checkmark", role: .done)
             } else {
               Button("Install") {
                 install(entry: row.entry, marketplaceID: row.marketplaceID, source: row.source)
               }
+              .pdButton(small: true, tip: "")
             }
           }
-          .padding(.vertical, 2)
         }
       }
-      .padding(6)
-    } label: {
-      Text("Available plugins").font(.headline)
     }
   }
 
   // MARK: Local folders section
 
-  private var localFoldersBox: some View {
-    GroupBox {
-      VStack(alignment: .leading, spacing: 8) {
-        ForEach(localFolderPaths, id: \.self) { path in
-          HStack {
-            Image(systemName: "folder")
-              .foregroundStyle(.secondary)
-              .accessibilityHidden(true)
-            Text(path)
-              .lineLimit(1)
-              .truncationMode(.middle)
-            Spacer()
-            Button(role: .destructive) {
-              removeLocalFolder(path)
-            } label: {
-              Image(systemName: "trash")
-                .foregroundStyle(.secondary)
-            }
-            .quietButtons()
-            .accessibilityLabel("Stop Loading Folder")
-            .help("Stop loading plugins from this folder")
+  private var localFoldersGroup: some View {
+    PDGroup("Local folders (dev)") {
+      ForEach(localFolderPaths, id: \.self) { path in
+        PDLine(path, symbol: "folder") {
+          Button(role: .destructive) {
+            removeLocalFolder(path)
+          } label: {
+            Image(systemName: "trash")
           }
+          .quietButtons()
+          .accessibilityLabel("Stop Loading Folder")
+          .help("Stop loading plugins from this folder")
         }
-        if localFolderPaths.isEmpty {
-          emptyHint("Add a folder to load plugins from disk during development.")
-        }
+      }
+      if localFolderPaths.isEmpty {
+        PDNothing("Add a folder to load plugins from disk during development.")
+      }
 
-        Divider()
-
+      PDBlock {
         Button {
           addLocalFolder()
         } label: {
           Label("Add folder…", systemImage: "plus")
         }
+        .pdButton(small: true, tip: "")
       }
-      .padding(6)
-    } label: {
-      Text("Local folders (dev)").font(.headline)
     }
   }
 
-  // MARK: Shared row chrome
-
-  private func sectionHeader(_ title: String, count: Int, help: String) -> some View {
-    HStack(spacing: 6) {
-      Text(title).font(.headline)
-      Text("\(count)")
-        .font(.caption)
-        .fontWeight(.semibold)
-        .padding(.horizontal, 6)
-        .padding(.vertical, 1)
-        .background(Color.secondary.opacity(0.18), in: Capsule())
-        .foregroundStyle(.secondary)
-    }
-    .help(help)
-  }
-
-  private func emptyHint(_ text: String) -> some View {
-    Text(text)
-      .font(.caption)
-      .foregroundStyle(.secondary)
-  }
-
-  private var unverifiedBadge: some View {
-    Label {
-      Text("Unverified source")
-    } icon: {
-      Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
-    }
-    .font(.caption2)
-    .fontWeight(.semibold)
-    .padding(.horizontal, 6)
-    .padding(.vertical, 2)
-    .background(Color.orange.opacity(0.2), in: Capsule())
-    .foregroundStyle(.primary)
-    .help("This plugin comes from a source MaccyPlus can't verify. Review its requested capabilities before installing.")
+  private func count(_ count: Int) -> some View {
+    Text(verbatim: "\(count)")
+      .font(PDType.pill)
+      .foregroundStyle(Look.theme.secondaryInk)
   }
 
   // MARK: - Add-marketplace sheet
 
   private var addMarketplaceSheet: some View {
-    VStack(alignment: .leading, spacing: 16) {
-      Text("Add marketplace")
-        .font(.headline)
-      Text("Enter the URL of a marketplace.json index.")
-        .font(.caption)
-        .foregroundStyle(.secondary)
-      TextField("https://example.com/marketplace.json", text: $newMarketplaceURL)
-        .textFieldStyle(.roundedBorder)
-        .frame(width: 380)
-      if let addMarketplaceError {
-        Label {
-          Text(addMarketplaceError)
-        } icon: {
-          Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.red)
-        }
-        .font(.caption)
-      }
-      HStack {
-        Spacer()
-        Button("Cancel") { showingAddMarketplace = false }
-        Button("Add") { addMarketplace() }
-          .keyboardShortcut(.defaultAction)
-          .disabled(newMarketplaceURL.trimmingCharacters(in: .whitespaces).isEmpty)
-      }
-    }
-    .padding(20)
-    .frame(width: 440)
-  }
-
-  // MARK: - Consent sheet
-
-  private func consentSheet(for entry: MarketplaceEntry) -> some View {
-    VStack(alignment: .leading, spacing: 16) {
-      HStack(spacing: 8) {
-        Image(systemName: "exclamationmark.shield.fill")
-          .font(.title2)
-          .foregroundStyle(.orange)
-          .accessibilityHidden(true)
-        Text("\"\(entry.name)\" requests permissions")
-          .font(.headline)
-      }
-      Text("If you install this plugin, it will be able to:")
-        .font(.callout)
-      VStack(alignment: .leading, spacing: 6) {
-        // Sorted by rawValue: grants store capabilities in unstable Set order (C3),
-        // so sorting here keeps the displayed list deterministic.
-        ForEach(consentCapabilities.sorted { $0.rawValue < $1.rawValue }, id: \.self) { capability in
-          HStack(alignment: .top, spacing: 6) {
-            Image(systemName: "checkmark.circle")
-              .foregroundStyle(.orange)
-              .accessibilityHidden(true)
-            Text(capability.consentSentence)
-          }
-        }
-      }
-      Divider()
-      HStack {
-        Spacer()
-        Button("Cancel") {
-          consentEntry = nil
-        }
-        Button("Install anyway") {
-          confirmConsentAndInstall()
-        }
-        .keyboardShortcut(.defaultAction)
-      }
-    }
-    .padding(20)
-    .frame(width: 460)
+    AddMarketplaceSheet(
+      url: $newMarketplaceURL,
+      problem: addMarketplaceError ?? "",
+      onCancel: { showingAddMarketplace = false },
+      onAdd: addMarketplace
+    )
   }
 
   // MARK: - Testable logic
@@ -466,7 +328,7 @@ struct PluginsSettingsPane: View {
   }
 
   private var availableEntries: [AvailableRow] {
-    marketplaces.flatMap { marketplace in
+    state.marketplaces.flatMap { marketplace in
       marketplace.plugins.map { entry in
         AvailableRow(
           entry: entry,
@@ -478,13 +340,13 @@ struct PluginsSettingsPane: View {
   }
 
   private func isInstalled(_ pluginID: String) -> Bool {
-    allDescriptors.contains { $0.pluginID == pluginID }
+    state.allDescriptors.contains { $0.pluginID == pluginID }
   }
 
   // MARK: - Search filtering
 
   private func matches(_ descriptor: ProviderDescriptor) -> Bool {
-    let query = searchText.trimmingCharacters(in: .whitespaces).lowercased()
+    let query = state.searchText.trimmingCharacters(in: .whitespaces).lowercased()
     guard !query.isEmpty else { return true }
     return descriptor.name.lowercased().contains(query)
       || descriptor.description.lowercased().contains(query)
@@ -495,7 +357,7 @@ struct PluginsSettingsPane: View {
   }
 
   private func filteredGroups(_ groups: [PluginGroup]) -> [PluginGroup] {
-    let query = searchText.trimmingCharacters(in: .whitespaces).lowercased()
+    let query = state.searchText.trimmingCharacters(in: .whitespaces).lowercased()
     guard !query.isEmpty else { return groups }
     return groups.compactMap { group in
       // Keep a package if its name matches, or any provider matches.
@@ -506,7 +368,7 @@ struct PluginsSettingsPane: View {
   }
 
   private func filteredAvailable(_ rows: [AvailableRow]) -> [AvailableRow] {
-    let query = searchText.trimmingCharacters(in: .whitespaces).lowercased()
+    let query = state.searchText.trimmingCharacters(in: .whitespaces).lowercased()
     guard !query.isEmpty else { return rows }
     return rows.filter {
       $0.entry.name.lowercased().contains(query)
@@ -522,13 +384,13 @@ struct PluginsSettingsPane: View {
   }
 
   private func reloadDescriptors() {
-    allDescriptors = registry.descriptors()
+    state.allDescriptors = registry.descriptors()
   }
 
   private func refresh() async {
-    isRefreshing = true
-    failedMarketplaces = []
-    defer { isRefreshing = false }
+    state.isRefreshing = true
+    state.failedMarketplaces = []
+    defer { state.isRefreshing = false }
     await store.refreshAll()
     var loaded: [Marketplace] = []
     var failures: [(url: URL, message: String)] = []
@@ -539,8 +401,9 @@ struct PluginsSettingsPane: View {
         failures.append((url, "Couldn't load this marketplace: \(error.localizedDescription)"))
       }
     }
-    marketplaces = loaded
-    failedMarketplaces = failures
+    guard !Task.isCancelled else { return } // the page was left: keep what it showed
+    state.marketplaces = loaded
+    state.failedMarketplaces = failures
   }
 
   private func addMarketplace() {
@@ -599,9 +462,9 @@ struct PluginsSettingsPane: View {
         // store.install reloads providers (with the disabled set applied).
         try await store.install(entry, marketplaceID: marketplaceID)
         reloadDescriptors()
-        installError = nil
+        state.installError = nil
       } catch {
-        installError = "Install failed: \(error.localizedDescription)"
+        state.installError = "Install failed: \(error.localizedDescription)"
       }
     }
   }
@@ -649,71 +512,107 @@ struct PluginsSettingsPane: View {
     // sheet fires pre-download — even for a network/FS plugin from the verified
     // marketplace). Fall back to the registered descriptor for already-installed plugins.
     if let caps = entry.capabilities { return caps }
-    return allDescriptors.first { $0.id == entry.id }?.capabilities ?? []
+    return state.allDescriptors.first { $0.id == entry.id }?.capabilities ?? []
   }
 }
 
-// MARK: - Provider row
+// MARK: - Sheets
 
-/// One provider line: name, Condition/Action chip, engine chip, secondary
-/// description, and an ⓘ popover for longHelp when present.
-private struct ProviderRowView: View {
-  let descriptor: ProviderDescriptor
-  @State private var showingLongHelp = false
+struct AddMarketplaceSheet: View {
+  @Binding var url: String
+  let problem: String
+  let onCancel: () -> Void
+  let onAdd: () -> Void
 
   var body: some View {
-    HStack(alignment: .top, spacing: 8) {
-      VStack(alignment: .leading, spacing: 3) {
-        HStack(spacing: 6) {
-          Text(descriptor.name)
-            .fontWeight(.medium)
-          kindChip
-          engineChip
-          if descriptor.longHelp != nil {
-            Button {
-              showingLongHelp.toggle()
-            } label: {
-              Image(systemName: "info.circle")
-                .foregroundStyle(.secondary)
-            }
-            .quietButtons()
-            .accessibilityLabel("Show Help")
-            .popover(isPresented: $showingLongHelp) {
-              LongHelpPopover(descriptor: descriptor)
-            }
+    PDSheet("Add marketplace", text: "Enter the URL of a marketplace.json index.", icon: "globe") {
+      VStack(alignment: .leading, spacing: 6) {
+        TextField("URL", text: $url, prompt: Look.theme.example("https://example.com/marketplace.json"))
+          .labelsHidden()
+          .pdField()
+        if !problem.isEmpty {
+          PDProblem(problem)
+        }
+      }
+    } buttons: {
+      Button("Cancel", action: onCancel)
+        .keyboardShortcut(.cancelAction)
+        .pdButton(tip: "")
+      Button("Add", action: onAdd)
+        .keyboardShortcut(.defaultAction)
+        .pdButton(.filled, tip: "")
+        .disabled(url.trimmingCharacters(in: .whitespaces).isEmpty)
+    }
+    .frame(width: 440)
+    .environment(\.pdFloats, .system)
+  }
+}
+
+struct PluginConsentSheet: View {
+  let name: String
+  let capabilities: [Capability]
+  let onCancel: () -> Void
+  let onInstall: () -> Void
+
+  var body: some View {
+    PDSheet(
+      "\"\(name)\" requests permissions",
+      text: "If you install this plugin, it will be able to:",
+      icon: "exclamationmark.shield.fill",
+      role: .turn
+    ) {
+      VStack(alignment: .leading, spacing: 6) {
+        // Sorted by rawValue: grants store capabilities in unstable Set order (C3),
+        // so sorting here keeps the displayed list deterministic.
+        ForEach(capabilities.sorted { $0.rawValue < $1.rawValue }, id: \.self) { capability in
+          HStack(alignment: .firstTextBaseline, spacing: 6) {
+            Image(systemName: "checkmark.circle")
+              .foregroundStyle(Look.theme.tone(.turn).ink)
+              .accessibilityHidden(true)
+            Text(capability.consentSentence)
+              .fixedSize(horizontal: false, vertical: true) // whole: it says what the plugin may do
           }
         }
-        Text(descriptor.description)
-          .font(.caption)
-          .foregroundStyle(.secondary)
-          .lineLimit(2)
       }
-      Spacer(minLength: 0)
+    } buttons: {
+      Button("Cancel", action: onCancel)
+        .keyboardShortcut(.cancelAction)
+        .pdButton(tip: "")
+      Button("Install anyway", action: onInstall)
+        .keyboardShortcut(.defaultAction)
+        .pdButton(.filled, tip: "")
     }
-    .padding(.vertical, 2)
+    .frame(width: 460)
+    .environment(\.pdFloats, .system)
+  }
+}
+
+// MARK: - Pills
+
+private struct UnverifiedPill: View {
+  let help: String
+
+  var body: some View {
+    PDPill("Unverified source", symbol: "exclamationmark.triangle.fill", role: .turn).help(help)
+  }
+}
+
+/// Condition or action, and what runs it.
+private struct ProviderPills: View {
+  let descriptor: ProviderDescriptor
+
+  var body: some View {
+    if descriptor.kind == .condition {
+      PDPill("Condition", symbol: "line.3.horizontal.decrease", role: .quiet)
+    } else {
+      PDPill("Action", symbol: "bolt.fill", role: .news)
+    }
+    Text(engine)
+      .font(PDType.small)
+      .foregroundStyle(Look.theme.secondaryInk)
   }
 
-  private var kindChip: some View {
-    let isCondition = descriptor.kind == .condition
-    return Text(isCondition ? "Condition" : "Action")
-      .font(.caption2)
-      .fontWeight(.semibold)
-      .padding(.horizontal, 6)
-      .padding(.vertical, 1)
-      .background((isCondition ? Color.blue : Color.green).opacity(0.18), in: Capsule())
-      .foregroundStyle(.primary)
-  }
-
-  private var engineChip: some View {
-    Text(engineLabel)
-      .font(.caption2)
-      .padding(.horizontal, 6)
-      .padding(.vertical, 1)
-      .background(Color.secondary.opacity(0.15), in: Capsule())
-      .foregroundStyle(.secondary)
-  }
-
-  private var engineLabel: String {
+  private var engine: String {
     switch descriptor.engine {
     case .native:      return "Native"
     case .declarative: return "Declarative"
@@ -722,42 +621,72 @@ private struct ProviderRowView: View {
   }
 }
 
+// MARK: - Provider row
+
+/// One provider line: name, Condition/Action pill, engine, secondary
+/// description, and an ⓘ popover for longHelp when present.
+private struct ProviderRowView: View {
+  let descriptor: ProviderDescriptor
+  @State private var showingLongHelp = false
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 3) {
+      HStack(spacing: 6) {
+        Text(descriptor.name)
+          .font(PDType.rowTitle)
+        ProviderPills(descriptor: descriptor)
+        if descriptor.longHelp != nil {
+          Button {
+            showingLongHelp.toggle()
+          } label: {
+            Image(systemName: "info.circle")
+          }
+          .quietButtons()
+          .accessibilityLabel("Show Help")
+          .popover(isPresented: $showingLongHelp) {
+            LongHelpPopover(descriptor: descriptor)
+          }
+        }
+      }
+      Text(descriptor.description)
+        .font(PDType.font(11.5))
+        .foregroundStyle(Look.theme.secondaryInk)
+        .lineLimit(2)
+    }
+  }
+}
+
 // MARK: - Package group
 
-/// A plugin package header (name + source badge + unverified badge) with its
-/// providers listed beneath, plus a Remove button for removable sources.
+/// A plugin package header (name + source pill + unverified pill) with its
+/// providers listed beneath, plus an Uninstall button for removable sources.
 private struct PackageGroupView: View {
   let group: PluginsSettingsPane.PluginGroup
   let onUninstall: () -> Void
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 6) {
+    PDBlock {
       HStack(spacing: 6) {
         Text(group.package.name)
-          .fontWeight(.semibold)
-        sourceBadge
+          .font(PDType.title)
+        PDPill(sourceLabel, symbol: "shippingbox", role: .quiet)
         if !group.package.isVerified {
-          unverifiedBadge
+          UnverifiedPill(help: "This plugin comes from a source MaccyPlus can't verify.")
         }
         Spacer()
         if showsUninstall {
           Button(role: .destructive, action: onUninstall) {
             Label("Uninstall", systemImage: "trash")
-              .font(.caption)
           }
-          .quietButtons()
+          .pdButton(small: true, tip: "")
         }
       }
-
-      VStack(alignment: .leading, spacing: 4) {
-        ForEach(group.providers) { descriptor in
-          ProviderRowView(descriptor: descriptor)
-        }
-      }
-      .padding(.leading, 10)
     }
-    .padding(8)
-    .background(Color.secondary.opacity(0.06), in: RoundedRectangle(cornerRadius: 8))
+
+    ForEach(group.providers) { descriptor in
+      PDBlock { ProviderRowView(descriptor: descriptor) }
+        .padding(.leading, 16)
+    }
   }
 
   // Bundled packages disable in place; marketplace packages delete. Local
@@ -769,7 +698,7 @@ private struct PackageGroupView: View {
     }
   }
 
-  private var sourceBadgeLabel: String {
+  private var sourceLabel: String {
     switch group.package.source {
     case .bundled:     return "Bundled"
     case .marketplace: return "Installed"
@@ -777,37 +706,12 @@ private struct PackageGroupView: View {
     case .builtin:     return "Built-in"
     }
   }
-
-  private var sourceBadge: some View {
-    Text(sourceBadgeLabel)
-      .font(.caption2)
-      .fontWeight(.semibold)
-      .padding(.horizontal, 6)
-      .padding(.vertical, 1)
-      .background(Look.theme.accent.opacity(0.18), in: Capsule())
-      .foregroundStyle(.primary)
-  }
-
-  private var unverifiedBadge: some View {
-    Label {
-      Text("Unverified source")
-    } icon: {
-      Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
-    }
-    .font(.caption2)
-    .fontWeight(.semibold)
-    .padding(.horizontal, 6)
-    .padding(.vertical, 2)
-    .background(Color.orange.opacity(0.2), in: Capsule())
-    .foregroundStyle(.primary)
-    .help("This plugin comes from a source MaccyPlus can't verify.")
-  }
 }
 
 // MARK: - Long-help popover
 
 /// Structured popover shown when the user taps ⓘ on a provider row.
-/// Renders name, kind/engine chips, short description, a divider, the full
+/// Renders name, kind/engine, short description, a divider, the full
 /// longHelp text, and (if present) a capabilities line — all wrapping naturally.
 private struct LongHelpPopover: View {
   let descriptor: ProviderDescriptor
@@ -815,62 +719,35 @@ private struct LongHelpPopover: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 8) {
       Text(descriptor.name)
-        .font(.headline)
+        .font(PDType.title)
 
       HStack(spacing: 6) {
-        kindChip
-        engineChip
+        ProviderPills(descriptor: descriptor)
       }
 
       Text(descriptor.description)
-        .font(.callout)
-        .foregroundStyle(.secondary)
+        .foregroundStyle(Look.theme.secondaryInk)
         .fixedSize(horizontal: false, vertical: true)
 
       Divider()
 
       Text(descriptor.longHelp ?? "")
-        .font(.body)
         .fixedSize(horizontal: false, vertical: true)
 
       if !descriptor.capabilities.isEmpty {
         let names = descriptor.capabilities.map(\.rawValue).sorted().joined(separator: ", ")
         Text("Requires: \(names)")
-          .font(.caption)
-          .foregroundStyle(.secondary)
+          .font(PDType.small)
+          .foregroundStyle(Look.theme.secondaryInk)
       }
     }
+    .font(PDType.font(13))
+    .foregroundStyle(Look.theme.ink)
     .frame(width: 340, alignment: .leading)
     .padding(14)
-  }
-
-  private var kindChip: some View {
-    let isCondition = descriptor.kind == .condition
-    return Text(isCondition ? "Condition" : "Action")
-      .font(.caption2)
-      .fontWeight(.semibold)
-      .padding(.horizontal, 6)
-      .padding(.vertical, 1)
-      .background((isCondition ? Color.blue : Color.green).opacity(0.18), in: Capsule())
-      .foregroundStyle(.primary)
-  }
-
-  private var engineChip: some View {
-    let label: String
-    switch descriptor.engine {
-    case .native:      label = "Native"
-    case .declarative: label = "Declarative"
-    case .javascript:  label = "JavaScript"
-    }
-    return Text(label)
-      .font(.caption2)
-      .padding(.horizontal, 6)
-      .padding(.vertical, 1)
-      .background(Color.secondary.opacity(0.15), in: Capsule())
-      .foregroundStyle(.secondary)
   }
 }
 
 #Preview {
-  PluginsSettingsPane()
+  PluginsSettingsPane(state: PluginsPageState())
 }

@@ -1,11 +1,9 @@
 import Settings
 
 extension Settings.PaneIdentifier {
-  static let actions = Self("actions")
   static let advanced = Self("advanced")
   static let appearance = Self("appearance")
   static let general = Self("general")
   static let ignore = Self("ignore")
-  static let plugins = Self("plugins")
   static let storage = Self("storage")
 }
