@@ -60,8 +60,8 @@ If you want to use a keyboard shortcut that is used by the system (and produces 
    }
    ```
 
-4. **Update Maccy Settings**
-   - Open Maccy preferences
+4. **Update MaccyPlus Settings**
+   - Open MaccyPlus Settings
    - Set the keyboard shortcut to match your Karabiner remapping (in this example: `Cmd+Shift+C`)
    - Test the shortcut in various contexts, including password fields
 

@@ -61,15 +61,19 @@ enum GuideApp {
               title: "New: the MaccyPlus Guide",
               text: "A short guide walks through the history, actions, rules and shortcuts. Open it any time from the bottom of the history, the right-click menu or About.",
               picture: "The first page of the MaccyPlus Guide.", art: .history, guide: "history"),
-    GuidePage(news: "fixes", introduced: "2.13.2", updated: "2.13.4", changed: "Lists the fixes in this update",
+    GuidePage(news: "look", introduced: "2.14.0",
+              title: "A new look",
+              text: "The history, its preview and every window have new colours and rounded letters, in light and dark. Settings has its pages in a sidebar, and every option is still there. Search and all shortcuts work as before.",
+              picture: "The history popup in light and in dark, side by side.", art: .look, guide: "history"),
+    GuidePage(news: "fixes", introduced: "2.13.2", updated: "2.14.0", changed: "Lists the fixes in this update",
               title: "Fixes in this update",
-              text: "Maintenance release: small internal fixes, nothing changes in how you use the app.",
+              text: "In Settings › Ignore, Return keeps the text of a row you did not change. The Terminal commands in Settings › Advanced now turn off MaccyPlus itself. The Guide and What's New use the app's own colours.",
               picture: "The history popup with a search and a few copied items.", art: .history)
   ]
 }
 
 /// One picture per page; a What's New page adds its case here and its view in `GuidePicture`.
-enum GuideArt: CaseIterable { case history, actions, rules, shortcuts, plugins, agents, menu }
+enum GuideArt: CaseIterable { case history, actions, rules, shortcuts, plugins, agents, menu, look }
 
 /// One page's picture. Drawn mocks with made-up, fixed data: the app's real panes read the user's own history and
 /// rules, which must never show in a picture.
@@ -85,6 +89,7 @@ struct GuidePicture: View {
     case .plugins: plugins
     case .agents: agents
     case .menu: menu
+    case .look: look
     }
   }
 
@@ -137,6 +142,30 @@ struct GuidePicture: View {
     card(width: 320) {
       search("rep")
       historyList
+    }
+  }
+
+  /// The popup on its real background, once per appearance.
+  private var look: some View {
+    HStack(spacing: 14) {
+      ForEach([ColorScheme.light, .dark], id: \.self) { scheme in
+        VStack(spacing: 0) {
+          search("type to search…")
+          VStack(spacing: 2) {
+            row("doc.text", "Meeting notes", key: "⌘1", pinned: true)
+            row("link", "example.com", key: "⌘2", selected: true)
+            row("terminal", "git status", key: "⌘3")
+            row("doc.text", "ABC-123", key: "⌘4")
+          }
+          .padding([.horizontal, .bottom], 6)
+        }
+        .frame(width: 215)
+        .background(PopupBackground(header: 44))
+        .clipShape(.rect(cornerRadius: Popup.cornerRadius + Popup.horizontalPadding, style: .continuous))
+        .popupLook()
+        .environment(\.colorScheme, scheme)
+        .shadow(color: .black.opacity(0.15), radius: 6, y: 2)
+      }
     }
   }
 
@@ -257,5 +286,6 @@ struct GuidePicture: View {
         .padding(6)
       }
     }
+    .scaleEffect(0.85) // the whole menu fits the picture
   }
 }

@@ -11,11 +11,14 @@ case "${FEEDBACK_ENDPOINT:-}" in
 esac
 echo "FeedbackEndpoint: ${FEEDBACK_ENDPOINT:-none (reports open GitHub in the browser, no usage data)}"
 xcodebuild build -project Maccy.xcodeproj -scheme Maccy -configuration Release \
-  -derivedDataPath build ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO FEEDBACK_ENDPOINT="${FEEDBACK_ENDPOINT:-}"
+  -derivedDataPath build ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO FEEDBACK_ENDPOINT="${FEEDBACK_ENDPOINT:-}" \
+  ENABLE_CODE_COVERAGE=NO CLANG_COVERAGE_MAPPING=NO # coverage maps carry the build folder's paths
 APP=build/Build/Products/Release/MaccyPlus.app
 if [ -n "${MACCYPLUS_SIGN_IDENTITY:-}" ]; then
   ENT=$(mktemp)
   codesign -d --entitlements :- "$APP" > "$ENT" 2>/dev/null
+  # Debug and local symbols carry the build folder's paths too. Breaks the signature, so only where one follows.
+  strip -S -x "$APP/Contents/MacOS/MaccyPlus"
   # Inside-out: Sparkle's helpers, then the framework, then the app.
   for f in "$APP"/Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/*.xpc \
            "$APP"/Contents/Frameworks/Sparkle.framework/Versions/B/Updater.app \

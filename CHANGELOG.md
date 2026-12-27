@@ -7,14 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.14.0] - 2026-12-27
+
 ### Changed
-- A new look, shared with the author's other menu-bar apps: the history popup, the preview, About, Welcome and the item editor have new colours, rounded letters and a clearer selection, in light and dark. The popup is no longer see-through. Row height, the number of visible items, search and every shortcut are the same, and the preview still shows short copied text in the system's own letters.
-- Settings is one window with a sidebar: every page keeps its settings and values, Ignore shows its three lists on one page, and the window's height is yours to change. The permission sheet of a plugin shows every sentence in full.
+- **A new look** for the history popup, preview and windows, in light and dark. The popup is no longer see-through. Row height, search and every shortcut are the same.
+- Settings is one window with a sidebar. Every setting and value stays.
 
 ### Fixed
-- The Guide and What's New windows use the app's own colours again, and the example text in the feedback form's title field is light again.
 - Settings › Ignore: pressing Return in a row you did not change keeps its text. Before, it was replaced with an empty or earlier text.
 - Settings › Advanced: the Terminal commands that turn MaccyPlus off now change MaccyPlus's own settings, and the one for only the next copy works by itself. Before, they named another app's settings.
+- The Guide and What's New windows use the app's colours again, and the example text in the feedback form's title field is light again.
 
 ## [2.13.4] - 2026-12-25
 

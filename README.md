@@ -127,7 +127,7 @@ Ad-hoc builds get a new code identity each time, so macOS asks again for Accessi
 10. To disable MaccyPlus and ignore new copies, click on the menu icon with <kbd>OPTION (⌥)</kbd> pressed.
 11. To ignore only the next copy, click on the menu icon with <kbd>OPTION (⌥)</kbd> + <kbd>SHIFT (⇧)</kbd> pressed.
 12. To run one of the item's [actions](#actions) from the keyboard, press <kbd>OPTION (⌥)</kbd> + <kbd>COMMAND (⌘)</kbd> + `n` (1–9) for the nth action in the Actions list (it used to be <kbd>CONTROL (⌃)</kbd> + `n`, which macOS reserves for switching Desktops). VoiceOver lists the same actions on each row.
-13. To customize the behavior, check "Preferences…" window, or press <kbd>COMMAND (⌘)</kbd> + <kbd>,</kbd>.
+13. To customize the behavior, open Settings: choose "Preferences…" at the bottom of the popup or "Settings…" in the menu bar icon's right-click menu, or press <kbd>COMMAND (⌘)</kbd> + <kbd>,</kbd>.
 14. New to MaccyPlus? **MaccyPlus Guide** at the bottom of the popup (or in the menu bar icon's right-click menu) opens a short tour. After an update with new features, a short What's New window shows them once.
 
 ## Actions
@@ -136,7 +136,7 @@ Actions let MaccyPlus *do something* with a copied value instead of just storing
 **action rule** has **conditions** (when it applies) and one or more ordered **actions**
 (what it does). A rule can run from the popup's right-click menu, from a global shortcut,
 from a per-action shortcut, or automatically the moment a matching value is copied.
-Rules are edited under Preferences → Actions.
+Rules are edited under Settings → Actions.
 
 **Conditions** — kind (URL, email, phone, file path, color hex, image, text), **path type
 (file or folder)**, regex,
@@ -237,7 +237,7 @@ of rule matching and of the global default-action shortcut. Specs look like `cmd
 
 The **from a terminal** condition matches copies whose source app is in a configurable
 list (Terminal.app, iTerm2, Warp, kitty, Alacritty, WezTerm, Ghostty, VS Code by default).
-Edit the list under Preferences → Actions → "Terminal apps…", or from the command line.
+Edit the list under Settings → Actions → "Terminal apps…", or from the command line.
 
 ### Configure actions from the command line
 
@@ -369,7 +369,7 @@ defaults write com.royp.MaccyPlus clipboardCheckInterval 0.1 # 100 ms
 
 ### Why doesn't it paste when I select an item in history?
 
-1. Make sure you have "Paste automatically" enabled in Preferences.
+1. Make sure you have "Paste automatically" enabled in Settings → General.
 2. Make sure "MaccyPlus" is added to System Settings -> Privacy & Security -> Accessibility.
 
 ### When assigning a hotkey to open Maccy, it says that this hotkey is already used in some system setting.
@@ -383,8 +383,8 @@ defaults write com.royp.MaccyPlus clipboardCheckInterval 0.1 # 100 ms
 ### How to restore hidden footer?
 
 1. Open MaccyPlus window.
-2. Press <kbd>COMMAND (⌘)</kbd> + <kbd>,</kbd> to open preferences.
-3. Enable footer in Appearance section.
+2. Press <kbd>COMMAND (⌘)</kbd> + <kbd>,</kbd> to open Settings.
+3. Turn on "Show footer" under Appearance.
 
 If for some reason it doesn't work, run the following command in Terminal.app:
 
@@ -394,7 +394,7 @@ defaults write com.royp.MaccyPlus showFooter 1
 
 ### How to ignore copies from [Universal Clipboard](https://support.apple.com/en-us/102430)?
 
-1. Open Preferences -> Ignore -> Pasteboard Types.
+1. Open Settings -> Ignore -> Pasteboard types.
 2. Add `com.apple.is-remote-clipboard`.
 
 ### My keyboard shortcut stopped working in password fields. How do I fix this?
