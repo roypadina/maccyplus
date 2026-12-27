@@ -12,7 +12,7 @@ mkdir -p "$(dirname "$GIF")"
 ffmpeg -y -v error -framerate 30 -i "$FR/%04d.png" \
   -vf "fps=15,scale=880:-1:flags=lanczos,palettegen=max_colors=256:stats_mode=full" "$TMP/pal.png"
 ffmpeg -y -v error -framerate 30 -i "$FR/%04d.png" -i "$TMP/pal.png" \
-  -lavfi "fps=15,scale=880:-1:flags=lanczos[x];[x][1:v]paletteuse=dither=sierra2_4a:diff_mode=rectangle" -loop 0 "$GIF"
+  -lavfi "fps=15,scale=880:-1:flags=lanczos[x];[x][1:v]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle" -loop 0 "$GIF"
 
 if [ -n "$MP4" ]; then
   mkdir -p "$(dirname "$MP4")"

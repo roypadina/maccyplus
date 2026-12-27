@@ -85,9 +85,10 @@ final class DemoLayerTests: XCTestCase {
       conditions: [RuleCondition(provider: "builtin.regex", params: .object(["pattern": .string("^[A-Z]{2,5}-\\d+$")]))],
       actions: [ActionConfig(provider: "builtin.webSearch", params: .object(["template": .string("https://example.atlassian.net/browse/{query}")]))]
     )
-    let saved = (Defaults[.actionRules], Defaults[.showSearch], Defaults[.showFooter], Defaults[.pinTo])
+    let saved = (Defaults[.actionRules], Defaults[.showSearch], Defaults[.showFooter], Defaults[.pinTo], Defaults[.showApplicationIcons])
     Defaults[.actionRules] = [jira] + ActionRule.presets
-    defer { (Defaults[.actionRules], Defaults[.showSearch], Defaults[.showFooter], Defaults[.pinTo]) = saved }
+    Defaults[.showApplicationIcons] = false // the default; made-up items have no source app to show
+    defer { (Defaults[.actionRules], Defaults[.showSearch], Defaults[.showFooter], Defaults[.pinTo], Defaults[.showApplicationIcons]) = saved }
 
     let appState = AppState.shared
     History.shared.clearAll()
