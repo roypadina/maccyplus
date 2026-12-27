@@ -6,6 +6,24 @@
     <description>Most recent changes with links to updates.</description>
     <language>en</language>
     <item>
+      <title>2.14.0</title>
+      <description>
+        <![CDATA[
+          <ul>
+            <li>A new look for the history popup, preview and windows, in light and dark. The popup is no longer see-through. Row height, search and every shortcut are the same.</li>
+            <li>Settings is one window with a sidebar. Every setting and value stays.</li>
+            <li>Settings › Ignore: pressing Return in a row you did not change keeps its text. Before, it was replaced with an empty or earlier text.</li>
+            <li>Settings › Advanced: the Terminal commands that turn MaccyPlus off now change MaccyPlus's own settings, and the one for only the next copy works by itself. Before, they named another app's settings.</li>
+            <li>The Guide and What's New windows use the app's colours again, and the example text in the feedback form's title field is light again.</li>
+          </ul>
+        ]]>
+      </description>
+      <pubDate>Sun, 27 Dec 2026 10:56:24 +0200</pubDate>
+      <releaseNotesLink>https://github.com/roypadina/maccyplus/releases/tag/v2.14.0</releaseNotesLink>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/roypadina/maccyplus/releases/download/v2.14.0/MaccyPlus.zip" sparkle:edSignature="EYaSlrgjF0tC1mElLm2BFnebBN9vGXv4BWEIgFa6t88GhDXaYV4SGC6R58PyJGldZve6fG21d9GaMvc14pe/CQ==" length="7969844" type="application/octet-stream" sparkle:version="95" sparkle:shortVersionString="2.14.0"/>
+    </item>
+    <item>
       <title>2.13.4</title>
       <description>
         <![CDATA[
