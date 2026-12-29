@@ -133,3 +133,48 @@ struct UsageDataTests {
     #expect(UsageData.bucket(50) == "11+")
   }
 }
+
+@MainActor
+struct FeedbackDraftTests {
+  @Test func typedReportComesBackUntilItIsSentOrCleared() throws {
+    let suite = "FeedbackDraftTests"
+    let defaults = try #require(UserDefaults(suiteName: suite))
+    defaults.removePersistentDomain(forName: suite)
+    FeedbackDraft.defaults = defaults
+    defer {
+      FeedbackDraft.defaults = .standard
+      defaults.removePersistentDomain(forName: suite)
+    }
+    let app = FeedbackApp(name: "Test", slug: "test", repo: "roypadina/Test")
+    func openedForm() -> FeedbackFormModel {  // what the window does; nothing but the preferences links two of them
+      let form = FeedbackFormModel(app: app, kind: .bug)
+      form.keepDraft()
+      return form
+    }
+
+    let typed = openedForm()
+    typed.title = "Title"
+    typed.details = "שלום 👋\nsecond line"
+    typed.includeDiagnostics = false
+    typed.includeLog = true
+    let back = openedForm()
+    #expect([back.title, back.details] == ["Title", "שלום 👋\nsecond line"])
+    #expect([back.includeDiagnostics, back.includeLog] == [false, true])
+
+    FeedbackFormModel(app: app, kind: .bug).title = "Picture"
+    #expect(FeedbackDraft.stored?.title == "Title", "a form without the window leaves the draft alone")
+
+    back.title = "Newer"
+    typed.dropSentDraft()
+    #expect(FeedbackDraft.stored?.title == "Newer", "the older report was sent: the newer text stays")
+    back.dropSentDraft()
+    #expect(FeedbackDraft.stored == nil, "sent")
+
+    back.title = "Again"
+    #expect(FeedbackDraft.stored != nil)
+    back.title = ""
+    back.details = ""
+    #expect(FeedbackDraft.stored == nil, "cleared by the user")
+    #expect(openedForm().title == "")
+  }
+}
