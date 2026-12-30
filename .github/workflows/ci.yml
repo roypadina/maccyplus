@@ -20,8 +20,22 @@ jobs:
         run: lipo -archs build/Build/Products/Release/MaccyPlus.app/Contents/MacOS/MaccyPlus | grep -q "x86_64" 
       - name: Test
         # ClipboardTests need a live pasteboard and are flaky on CI runners.
+        env:
+          TEST_RUNNER_RENDER_WELCOME: ${{ runner.temp }}/welcome
         run: |
           xcodebuild test -project Maccy.xcodeproj -scheme Maccy -destination 'platform=macOS' \
             -only-testing:MaccyTests -skip-testing:MaccyTests/ClipboardTests \
             -skip-testing:MaccyTests/SharedStateTests/ClipboardTests \
             CODE_SIGN_IDENTITY=- CODE_SIGNING_ALLOWED=NO
+      - name: Welcome picture without the usage switch, to compare
+        env:
+          TEST_RUNNER_RENDER_WELCOME: ${{ runner.temp }}/welcome
+          TEST_RUNNER_WELCOME_STAGE: before
+        run: |
+          xcodebuild test -project Maccy.xcodeproj -scheme Maccy -destination 'platform=macOS' \
+            -only-testing:MaccyTests/ScreenshotRenderTests/testRenderWelcome \
+            CODE_SIGN_IDENTITY=- CODE_SIGNING_ALLOWED=NO
+      - uses: actions/upload-artifact@v4
+        with:
+          name: welcome-pictures
+          path: ${{ runner.temp }}/welcome
