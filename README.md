@@ -25,7 +25,7 @@ Rules that match what you copy, actions that do something with it, per-action ho
 brew install --cask roypadina/tap/maccyplus
 ```
 
-**MaccyPlus** is a fork of [Maccy](https://maccy.app), the fast, keyboard-first, private clipboard manager. It keeps everything Maccy does and adds an automation layer on top. Copy a Jira key, a URL, a file path or a wrapped terminal command and MaccyPlus can act on it with one keystroke, or on its own.
+**MaccyPlus** is an independent fork of [Maccy](https://maccy.app), the fast, keyboard-first, private clipboard manager by Alex Rodionov. It is not affiliated with or endorsed by Maccy or its author. It keeps everything Maccy does and adds an automation layer on top. Copy a Jira key, a URL, a file path or a wrapped terminal command and MaccyPlus can act on it with one keystroke, or on its own.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/actions-rules-dark.png">
@@ -70,7 +70,7 @@ brew install --cask roypadina/tap/maccyplus
 
 ...or download the `.zip` from the [latest release](https://github.com/roypadina/maccyplus/releases/latest).
 
-MaccyPlus is self-signed (not notarized), so macOS blocks it on first launch. Open it once, then go to **System Settings → Privacy & Security** and click **Open Anyway** (macOS 15 and later; right-click → Open no longer works there). Or clear the quarantine flag instead:
+MaccyPlus is signed with my own certificate, not notarized by Apple, so macOS blocks it on first launch. Open it once, then go to **System Settings → Privacy & Security** and click **Open Anyway** (macOS 15 and later; right-click → Open no longer works there). Or clear the quarantine flag instead:
 
 ```sh
 xattr -dr com.apple.quarantine "/Applications/MaccyPlus.app"
