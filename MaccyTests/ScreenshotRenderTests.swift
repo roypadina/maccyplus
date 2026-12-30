@@ -133,6 +133,7 @@ final class ScreenshotRenderTests: XCTestCase {
 
       var body: some View {
         HeaderView(controller: controller, searchFocused: $searchFocused)
+          .environment(AppState.shared)
       }
     }
 
