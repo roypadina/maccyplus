@@ -219,7 +219,7 @@ private struct GeneralPage: View {
       KeyboardShortcuts.Recorder(for: shortcut, onChange: onChange)
         .accessibilityLabel(name(key, table))
     }
-    .help(words("\(key)Tooltip", table))
+    .help(ShortcutWords.ownDefault(words("\(key)Tooltip", table)))
   }
 }
 

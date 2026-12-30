@@ -1,3 +1,6 @@
+import Combine
+import Defaults
+import KeyboardShortcuts
 import SwiftUI
 
 /// MaccyPlus's side of the guide kit (GuideState.swift + GuideWindow.swift are vendored and identical in every app):
@@ -17,6 +20,7 @@ enum GuideApp {
   static func present(_ window: NSWindow) {
     NSApp.activate(ignoringOtherApps: true)
     window.makeKeyAndOrderFront(nil)
+    if let guide = window as? GuideWindow, !guide.model.isNews { LiveTour.follow(guide) }
   }
 
   /// A release with Added/Changed entries that deliberately gets no What's New page: set to that version.
@@ -24,10 +28,11 @@ enum GuideApp {
   /// A release whose fixes nobody would notice (no line on the `fixes` page): set to that version.
   static let fixesReviewedFor = "2.13.3"
 
-  static let tour: [GuidePage] = [
+  /// Made anew at every opening: the first page names the shortcuts that are set.
+  @MainActor static var tour: [GuidePage] { [
     GuidePage(tour: "history", introduced: "2.12.0",
               title: "Your clipboard, one key away",
-              text: "Press ⌥⌘C or click the menu-bar icon, then type to search. Return copies the item, ⌥Return pastes it, and ⌥P pins it to the top.",
+              text: ShortcutWords.history,
               picture: "The history popup with a search and a few copied items.", art: .history),
     GuidePage(tour: "actions", introduced: "2.12.0",
               title: "Act on what you copied",
@@ -53,7 +58,7 @@ enum GuideApp {
               title: "Right-click for the rest",
               text: "Right-click the menu-bar icon for Check for Updates, Settings, About, Report a Bug, Request a Feature and this guide. ⌥-click the icon to pause recording copies.",
               picture: "The menu-bar icon's right-click menu.", art: .menu)
-  ]
+  ] }
 
   /// What's New pages, one per feature worth showing after an update.
   static let news: [GuidePage] = [
@@ -65,11 +70,80 @@ enum GuideApp {
               title: "A new look",
               text: "The history, its preview and every window have new colours and rounded letters, in light and dark. Settings has its pages in a sidebar, and every option is still there. Search and all shortcuts work as before.",
               picture: "The history popup in light and in dark, side by side.", art: .look, guide: "history"),
-    GuidePage(news: "fixes", introduced: "2.13.2", updated: "2.14.0", changed: "Lists the fixes in this update",
+    GuidePage(news: "fixes", introduced: "2.13.2", updated: "NEXT", changed: "Lists the fixes in this update",
               title: "Fixes in this update",
-              text: "In Settings › Ignore, Return keeps the text of a row you did not change. The Terminal commands in Settings › Advanced now turn off MaccyPlus itself. The Guide and What's New use the app's own colours.",
+              text: "The Guide and Welcome name the shortcuts you have set. A report you typed but did not send is back after a quit, an update or a crash.",
               picture: "The history popup with a search and a few copied items.", art: .history)
   ]
+}
+
+/// The sentences that name a shortcut: always the one that is set now, and whole without one.
+@MainActor
+enum ShortcutWords {
+  static var history: String {
+    let open = key(.popup).map { "Press \($0) or click" } ?? "Click"
+    let (plain, option) = Defaults[.pasteByDefault] ? ("pastes", "copies") : ("copies", "pastes")
+    let rest = key(.pin).map { "Return \(plain) the item, ⌥Return \(option) it, and \($0) pins it to the top." }
+      ?? "Return \(plain) the item, and ⌥Return \(option) it."
+    return "\(open) the menu-bar icon, then type to search. \(rest)"
+  }
+
+  static var welcome: String {
+    let open = key(.popup).map { " or press \($0)" } ?? ""
+    return "Click its icon\(open) to open your history. Type to search, then press Return to \(Defaults[.pasteByDefault] ? "paste" : "copy") an item."
+  }
+
+  static var iconMissing: String {
+    let open = key(.popup).map { "Press \($0), or open" } ?? "Open"
+    return "\(open) MaccyPlus again from Applications. Turn the icon back on in Settings > Appearance > Show menu icon."
+  }
+
+  /// Upstream's tooltip names upstream's default, in every language; ours is another one.
+  static func ownDefault(_ tooltip: String) -> String {
+    tooltip.replacingOccurrences(of: "⇧⌘C", with: KeyboardShortcuts.Name.popup.initialShortcut?.description ?? "")
+  }
+
+  /// A setting changed; shortcuts and "Paste automatically" are both kept in the user defaults.
+  static var changes: some Publisher<Notification, Never> {
+    NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification).receive(on: DispatchQueue.main)
+  }
+
+  private static func key(_ name: KeyboardShortcuts.Name) -> String? { KeyboardShortcuts.Shortcut(name: name)?.description }
+}
+
+/// Gives an open tour the shortcuts of now. The kit's pages are fixed once made, so the window gets a new model. Its
+/// page stays in step with the window's own model, which the arrow keys turn.
+@MainActor
+final class LiveTour {
+  private static var current: LiveTour?
+  static func follow(_ window: GuideWindow) { current = LiveTour(window) }
+
+  private weak var window: GuideWindow?
+  private var pages: [GuidePage]
+  private var changes: AnyCancellable?
+  private var links: [AnyCancellable] = []
+
+  init(_ window: GuideWindow) {
+    (self.window, pages) = (window, window.model.pages)
+    changes = ShortcutWords.changes.sink { [weak self] _ in self?.refresh() }
+  }
+
+  private func refresh() {
+    let now = GuideApp.tour
+    guard let window, now != pages, let host = window.contentViewController as? NSHostingController<GuideView> else { return }
+    pages = now
+    let keys = window.model, live = GuideModel(pages: now, labels: keys.labels)
+    live.page = keys.page
+    links = [link(keys, to: live), link(live, to: keys)]
+    host.rootView = GuideView(model: live) { [weak window] in window?.closeByUser() }
+  }
+
+  /// One turn later: a published value is told before it is stored.
+  private func link(_ from: GuideModel, to other: GuideModel) -> AnyCancellable {
+    from.$page.receive(on: DispatchQueue.main).sink { _ in
+      if other.page != from.page { other.go(to: from.page) }
+    }
+  }
 }
 
 /// One picture per page; a What's New page adds its case here and its view in `GuidePicture`.

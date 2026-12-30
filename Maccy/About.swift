@@ -145,6 +145,8 @@ private struct WelcomeView: View {
   let onDone: () -> Void
 
   @State private var accessibilityAllowed = Accessibility.allowed
+  @State private var welcome = ShortcutWords.welcome
+  @State private var iconMissing = ShortcutWords.iconMissing
 
   var body: some View {
     VStack(alignment: .leading, spacing: 16) {
@@ -158,14 +160,12 @@ private struct WelcomeView: View {
         }
       }
 
-      row("clipboard", "MaccyPlus lives in the menu bar.",
-          "Click its icon or press ⌥⌘C to open your history. Type to search, then press Return to copy an item.")
+      row("clipboard", "MaccyPlus lives in the menu bar.", welcome)
       row("bolt", "Actions work on what you copy.",
           "Right-click an item to open a Jira key, search a link or unwrap a copied command. Rules and per-action shortcuts live in Settings > Actions.")
       row("hand.raised", "Pasting needs Accessibility.",
           "To paste into the app you are using, allow MaccyPlus in System Settings > Privacy & Security > Accessibility. Copying works without it.")
-      row("questionmark.circle", "Icon missing?",
-          "Press ⌥⌘C, or open MaccyPlus again from Applications. Turn the icon back on in Settings > Appearance > Show menu icon.")
+      row("questionmark.circle", "Icon missing?", iconMissing)
 
       PDGroup {
         PDLine("Open at Login") {
@@ -190,6 +190,7 @@ private struct WelcomeView: View {
     .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
       accessibilityAllowed = Accessibility.allowed  // the user may have granted it in System Settings
     }
+    .onReceive(ShortcutWords.changes) { _ in (welcome, iconMissing) = (ShortcutWords.welcome, ShortcutWords.iconMissing) }
   }
 
   private func row(_ symbol: String, _ title: String, _ detail: String) -> some View {

@@ -1,4 +1,6 @@
 import AppKit
+import Defaults
+import KeyboardShortcuts
 import SwiftUI
 import XCTest
 @testable import Maccy
@@ -65,6 +67,81 @@ final class GuideContentTests: XCTestCase {
         let view = NSHostingView(rootView: GuideText(page: long, label: GuidePageLabel(badge: "New in 0.1.0"), isNews: true)
             .frame(width: GuideText.area.width, alignment: .leading))
         XCTAssertGreaterThan(view.fittingSize.height, GuideText.area.height)
+    }
+
+    /// Runs with these shortcuts, then puts back what was set.
+    private func with(popup: KeyboardShortcuts.Shortcut?, pin: KeyboardShortcuts.Shortcut?, paste: Bool = false, _ body: () throws -> Void) rethrows {
+        let old = (KeyboardShortcuts.getShortcut(for: .popup), KeyboardShortcuts.getShortcut(for: .pin), Defaults[.pasteByDefault])
+        defer {
+            KeyboardShortcuts.setShortcut(old.0, for: .popup)
+            KeyboardShortcuts.setShortcut(old.1, for: .pin)
+            Defaults[.pasteByDefault] = old.2
+        }
+        KeyboardShortcuts.setShortcut(popup, for: .popup)
+        KeyboardShortcuts.setShortcut(pin, for: .pin)
+        Defaults[.pasteByDefault] = paste
+        try body()
+    }
+
+    func test_guideAndWelcomeNameTheShortcutsThatAreSet() {
+        with(popup: .init(.f5, modifiers: [.control, .shift]), pin: .init(.f6, modifiers: [.command]), paste: true) {
+            XCTAssertEqual(GuideApp.tour[0].text, "Press ⌃⇧F5 or click the menu-bar icon, then type to search. Return pastes the item, ⌥Return copies it, and ⌘F6 pins it to the top.")
+            XCTAssertEqual(ShortcutWords.welcome, "Click its icon or press ⌃⇧F5 to open your history. Type to search, then press Return to paste an item.")
+            XCTAssertTrue(ShortcutWords.iconMissing.hasPrefix("Press ⌃⇧F5, or open MaccyPlus again"))
+            test_stampsAndCopy()
+            test_textFits()
+        }
+        with(popup: nil, pin: nil) {
+            XCTAssertEqual(GuideApp.tour[0].text, "Click the menu-bar icon, then type to search. Return copies the item, and ⌥Return pastes it.")
+            XCTAssertEqual(ShortcutWords.welcome, "Click its icon to open your history. Type to search, then press Return to copy an item.")
+            XCTAssertTrue(ShortcutWords.iconMissing.hasPrefix("Open MaccyPlus again"))
+        }
+    }
+
+    /// An open tour takes the new shortcut, stays on its page, and the arrow keys and buttons still turn the same page.
+    func test_anOpenTourFollowsAChangedShortcut() throws {
+        func turn(_ window: GuideWindow, _ code: UInt16) {
+            window.keyDown(with: NSEvent.keyEvent(with: .keyDown, location: .zero, modifierFlags: [], timestamp: 0, windowNumber: 0, context: nil,
+                                                  characters: "", charactersIgnoringModifiers: "", isARepeat: false, keyCode: code)!)
+        }
+        func settle() { RunLoop.main.run(until: Date().addingTimeInterval(0.3)) }
+        func shown(_ window: GuideWindow) throws -> GuideModel {
+            try XCTUnwrap(window.contentViewController as? NSHostingController<GuideView>).rootView.model
+        }
+        try with(popup: .init(.f5, modifiers: [.control]), pin: nil) {
+            let window = GuideWindow.make(pages: GuideApp.tour)
+            LiveTour.follow(window)
+            window.model.go(to: 1)
+            KeyboardShortcuts.setShortcut(.init(.f7, modifiers: [.control]), for: .popup)
+            settle()
+            XCTAssertTrue(try shown(window).pages[0].text.hasPrefix("Press ⌃F7 or click"))
+            XCTAssertEqual(try shown(window).page, 1)
+            turn(window, 124)
+            turn(window, 124)
+            settle()
+            XCTAssertEqual(try shown(window).page, 3)
+            try shown(window).back()
+            settle()
+            turn(window, 123)
+            settle()
+            XCTAssertEqual(try shown(window).page, 1)
+            KeyboardShortcuts.setShortcut(nil, for: .popup)
+            settle()
+            XCTAssertTrue(try shown(window).pages[0].text.hasPrefix("Click the menu-bar icon"))
+            XCTAssertEqual(try shown(window).page, 1)
+        }
+    }
+
+    /// Settings › General: the Open tooltip names MaccyPlus's own default in every language.
+    func test_openTooltipNamesOurDefault() throws {
+        var languages = 0
+        for language in Bundle.main.localizations {
+            guard let folder = Bundle.main.path(forResource: language, ofType: "lproj"), let bundle = Bundle(path: folder) else { continue }
+            let text = ShortcutWords.ownDefault(bundle.localizedString(forKey: "OpenTooltip", value: "", table: "GeneralSettings"))
+            XCTAssertFalse(text.contains("⇧⌘C"), language)
+            languages += text.contains("⌥⌘C") ? 1 : 0
+        }
+        XCTAssertGreaterThan(languages, 30)
     }
 
     private func store(seen: String? = nil) -> GuideStore {

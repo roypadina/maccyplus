@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - A bug report or feature request you have typed but not sent is back when you open the window again after a quit, an update or a crash. It is kept only on this Mac.
+- The Guide and Welcome name the shortcuts you have set, also while they are open. Before, they always said ⌥⌘C and ⌥P. The tooltip of the Open shortcut in Settings › General names the right default.
 
 ## [2.14.0] - 2026-12-27
 
