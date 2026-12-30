@@ -372,7 +372,7 @@ defaults write com.royp.MaccyPlus clipboardCheckInterval 0.1 # 100 ms
 1. Make sure you have "Paste automatically" enabled in Settings → General.
 2. Make sure "MaccyPlus" is added to System Settings -> Privacy & Security -> Accessibility.
 
-### When assigning a hotkey to open Maccy, it says that this hotkey is already used in some system setting.
+### When assigning a hotkey to open MaccyPlus, it says that this hotkey is already used in some system setting.
 
 1. Open System settings -> Keyboard -> Keyboard Shortcuts.
 2. Find where that hotkey is used. For example, "Convert text to simplified Chinese" is under Services -> Text.
@@ -431,7 +431,7 @@ Tipped on [Ko-fi](https://ko-fi.com/roypadina)? Add your Ko-fi name to the reque
 
 The complete list of fields is one function: `UsageData.report` in [UsageData.swift](Maccy/UsageData.swift). The report goes through a small relay I run on Cloudflare, which stores it (one row per install per day) and forwards it to [TelemetryDeck](https://telemetrydeck.com) (EU-hosted, built for privacy). Neither stores your IP address. The first report waits at least 24 hours after you install or update to a version that has the switch.
 
-**Turn it off:** Settings › General › Share anonymous usage data, or `defaults write com.royp.MaccyPlus usageDataEnabled -bool false`. Off deletes the random ID and any counts not yet sent, and nothing more is sent.
+**Turn it off:** In Welcome, in Settings › General › Share anonymous usage data, or `defaults write com.royp.MaccyPlus usageDataEnabled -bool false`. Off deletes the random ID and any counts not yet sent, and nothing more is sent.
 
 **Bug reports and feature requests** you send from the app go through the same relay and become public GitHub issues. They hold what you type, how long the form was open (a spam check) and the app and Mac details shown under the checkbox (app version and build, macOS version, Apple Silicon or Intel, whether Accessibility is granted, whether Paste automatically is on, and how many rules you have; ticked by default, untick to leave them out). Source builds (without the release relay) open GitHub in your browser instead and send nothing.
 

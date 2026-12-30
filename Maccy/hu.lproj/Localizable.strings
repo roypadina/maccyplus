@@ -13,14 +13,14 @@
 "clear_alert_comment" = "Ezt a műveletet nem lehet visszavonni.";
 "clear_all_tooltip" = "Minden elem törlése.";
 "copy_modifiers_config" = "• Válassz a(z) %@ lenyomásával az elem másolásához.";
-"accessibility_alert_message" = "A “Maccy” irányítani szeretné ezt a számítógépet akadálymentesítési funkciók használatával.";
+"accessibility_alert_message" = "A “MaccyPlus” irányítani szeretné ezt a számítógépet akadálymentesítési funkciók használatával.";
 "accessibility_alert_open" = "Rendszerbeállítások megnyitása";
-"accessibility_alert_comment" = "Adj engedélyt az alkalmazásnak a {pane} részben, amely a {settings} beállításoknál található.\n\nKattints a + gombra, válaszd a Maccy-t, majd kapcsold be a mellette lévő jelölőnégyzetet.";
+"accessibility_alert_comment" = "Adj engedélyt az alkalmazásnak a {pane} részben, amely a {settings} beállításoknál található.\n\nKattints a + gombra, válaszd a MaccyPlus-t, majd kapcsold be a mellette lévő jelölőnégyzetet.";
 "system_settings_name" = "Rendszerbeállítások";
 "screen" = "Képernyő";
 "system_settings_pane" = "Adatvédelem és biztonság";
 "system_preferences_name" = "Rendszerbeállítások";
-"status_item_accessibility_label" = "Maccy — vágólapelőzmények";
+"status_item_accessibility_label" = "MaccyPlus — vágólapelőzmények";
 "status_item_disabled_accessibility_suffix" = "szüneteltetve";
 "search_clear_accessibility_label" = "Keresés törlése";
 "history_item_pin_action" = "Kitűzés";

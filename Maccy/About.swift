@@ -135,13 +135,14 @@ enum WelcomeWindow {
         Self.window = nil
       }
     }
+    if let window { UsageData.holdUntilClosed(window) }
     // MaccyPlus: forceful, a user action or the user's first launch; on macOS 14+ activate() can be refused (window behind).
     NSApp.activate(ignoringOtherApps: true)
     window?.makeKeyAndOrderFront(nil)
   }
 }
 
-private struct WelcomeView: View {
+struct WelcomeView: View {
   let onDone: () -> Void
 
   @State private var accessibilityAllowed = Accessibility.allowed
@@ -173,6 +174,7 @@ private struct WelcomeView: View {
         }
       }
 
+      UsageDataWelcomeToggle()
       SupportBox()
 
       HStack {
@@ -185,7 +187,7 @@ private struct WelcomeView: View {
       }
     }
     .padding(24)
-    .frame(width: 440)
+    .frame(width: UsageData.endpoint().isEmpty ? 440 : 510)
     .windowLook()
     .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
       accessibilityAllowed = Accessibility.allowed  // the user may have granted it in System Settings
@@ -218,5 +220,29 @@ private struct SupportBox: View {
     }
     .padding(12)
     .pdCard()
+  }
+}
+
+/// The switch with one short line, for the Welcome window. The same in every app.
+private struct UsageDataWelcomeToggle: View {
+  @State private var on = UsageData.enabled
+
+  private var binding: Binding<Bool> {
+    Binding(get: { on }, set: { value in
+      on = value
+      UsageData.enabled = value
+    })
+  }
+
+  var body: some View {
+    if !UsageData.endpoint().isEmpty {
+      PDGroup {
+        PDToggle(
+          "Share anonymous usage data",
+          caption: "Once a day, with a random ID: app and macOS versions, settings, use counts and which of my other apps are installed. Change it later in Settings › General › Share anonymous usage data.",
+          isOn: binding
+        )
+      }
+    }
   }
 }

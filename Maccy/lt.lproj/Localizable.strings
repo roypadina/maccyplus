@@ -12,7 +12,7 @@
 "clear_tooltip" = "Išvalyti neprisegtus elementus.\nPasirinkite su ⇧, kad išvalytumėte visus.";
 "quit_tooltip" = "Uždaryti programą.";
 "clear_alert_confirm" = "Išvalyti";
-"status_item_accessibility_label" = "Maccy — iškarpinės istorija";
+"status_item_accessibility_label" = "MaccyPlus — iškarpinės istorija";
 "status_item_disabled_accessibility_suffix" = "pristabdyta";
 "search_clear_accessibility_label" = "Išvalyti paiešką";
 "history_item_pin_action" = "Prisegti";

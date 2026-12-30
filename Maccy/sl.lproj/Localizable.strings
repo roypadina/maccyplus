@@ -15,8 +15,8 @@
 "paste_modifiers_config" = "• Izberite s pritisnjenim %@, da kopirate in prilepite element.";
 "preferences_advanced" = "Napredno";
 "format_modifiers_config" = "• Izberite s pritisnjenim %@, da kopirate, počistite oblikovanje in prilepite element.";
-"accessibility_alert_comment" = "Odobrite dostop do te aplikacije v {pane}, ki se nahaja v {settings}.\n\nKliknite gumb +, izberite Maccy in vklopite potrditveno polje poleg njega.";
-"status_item_accessibility_label" = "Maccy — zgodovina odložišča";
+"accessibility_alert_comment" = "Odobrite dostop do te aplikacije v {pane}, ki se nahaja v {settings}.\n\nKliknite gumb +, izberite MaccyPlus in vklopite potrditveno polje poleg njega.";
+"status_item_accessibility_label" = "MaccyPlus — zgodovina odložišča";
 "status_item_disabled_accessibility_suffix" = "začasno ustavljeno";
 "search_clear_accessibility_label" = "Počisti iskanje";
 "history_item_pin_action" = "Pripni";

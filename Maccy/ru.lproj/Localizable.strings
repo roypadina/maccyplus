@@ -19,7 +19,7 @@
 "system_settings_pane" = "«Конфиденциальность и безопасность»";
 "system_preferences_name" = "Системных настройках";
 "system_preferences_pane" = "«Защита и безопасность»";
-"status_item_accessibility_label" = "Maccy — история буфера обмена";
+"status_item_accessibility_label" = "MaccyPlus — история буфера обмена";
 "status_item_disabled_accessibility_suffix" = "приостановлено";
 "search_clear_accessibility_label" = "Очистить поиск";
 "history_item_pin_action" = "Прикрепить";

@@ -200,7 +200,6 @@ enum FeedbackPrompt {
       supporterNote: "Tipped on Ko-fi? Add your Ko-fi name and your request goes to the front of my queue.",
       onBugSent: { state.recordBugSent(now: Date(), appVersion: SupportPrompt.appVersion) })
     UsageData.slug = relay
-    UsageData.endpoint = { FeedbackWindow.app.endpoint }
     UsageData.start()
     // The app runs for weeks: check twice an hour whether today's report is due (it sends at most one a day).
     Timer.scheduledTimer(withTimeInterval: 1800, repeats: true) { _ in MainActor.assumeIsolated { sendUsageIfDue() } }

@@ -19,7 +19,7 @@
 "system_settings_pane" = "“隐私与安全性“";
 "system_preferences_name" = "“系统偏好设置”";
 "system_preferences_pane" = "“安全性和隐私”";
-"status_item_accessibility_label" = "Maccy — 剪贴板历史记录";
+"status_item_accessibility_label" = "MaccyPlus — 剪贴板历史记录";
 "status_item_disabled_accessibility_suffix" = "已暂停";
 "search_clear_accessibility_label" = "清除搜索";
 "history_item_pin_action" = "固定";

@@ -144,6 +144,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
       }
     }
 
+    // Welcome needs the relay before feedback reporting is set up.
+    if !AppDelegate.isTesting { UsageData.endpoint = { FeedbackWindow.app.endpoint } }
+
     // MaccyPlus: first-launch Welcome window; its button asks for Accessibility, so no prompt at launch.
     if !AppDelegate.isTesting, !UserDefaults.standard.bool(forKey: "didShowWelcome") {
       UserDefaults.standard.set(true, forKey: "didShowWelcome")

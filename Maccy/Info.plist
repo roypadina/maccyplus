@@ -52,7 +52,7 @@
 		<key>UTTypeTagSpecification</key>
 		<dict/>
 		<key>UTTypeDescription</key>
-		<string>Maccy Pin Reorder Type</string>
+		<string>MaccyPlus Pin Reorder Type</string>
 		<key>UTTypeConformsTo</key>
 		<array>
 		<string>public.data</string>

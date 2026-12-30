@@ -10,6 +10,13 @@ import XCTest
 // test host's temp dir ($TMPDIR/maccyplus-shots) into docs/screenshots/.
 @MainActor
 final class ScreenshotRenderTests: XCTestCase {
+  /// Match the active switch appearance without ordering the window onscreen.
+  private final class ActiveWindow: NSWindow {
+    override var isKeyWindow: Bool { true }
+    @objc(_hasActiveAppearance) var active: Bool { true }
+    @objc(hasKeyAppearance) var keyAppearance: Bool { true }
+  }
+
   // Renders a light and a "-dark" variant so the README can serve the one matching the GitHub theme.
   // `settings`: in the real Settings window, drawn with its frame.
   private func render<V: View>(
@@ -21,13 +28,18 @@ final class ScreenshotRenderTests: XCTestCase {
   }
 
   private func render<V: View>(
-    _ view: V, size: CGSize, name: String, dark: Bool, wait: TimeInterval, dir: URL? = nil, settings: Bool
+    _ view: V, size: CGSize, name: String, dark: Bool, wait: TimeInterval, dir: URL? = nil, settings: Bool, active: Bool = false
   ) throws {
     let themed = view.environment(\.colorScheme, dark ? .dark : .light)
-    let window = settings ? PDSettingsWindow.make(themed, width: size.width, height: size.height) : NSWindow(
-      contentRect: CGRect(origin: .zero, size: size),
-      styleMask: [.titled], backing: .buffered, defer: false
-    )
+    let frame = CGRect(origin: .zero, size: size)
+    let window: NSWindow
+    if settings {
+      window = PDSettingsWindow.make(themed, width: size.width, height: size.height)
+    } else if active {
+      window = ActiveWindow(contentRect: frame, styleMask: [.titled], backing: .buffered, defer: false)
+    } else {
+      window = NSWindow(contentRect: frame, styleMask: [.titled], backing: .buffered, defer: false)
+    }
     let host = settings ? try XCTUnwrap(window.contentView?.superview) : NSHostingView(rootView: themed)
     let appearance = try XCTUnwrap(NSAppearance(named: dark ? .darkAqua : .aqua))
     window.appearance = appearance
@@ -111,6 +123,58 @@ final class ScreenshotRenderTests: XCTestCase {
       let model = GuideModel(pages: GuideApp.news, labels: labels, isNews: true)
       model.page = i
       try render(GuideView(model: model, close: {}), size: size, name: "news-\(page.id)", dir: dir)
+    }
+  }
+
+  func testHistoryHeaderFitsAtMinimumWidthAndLargestTypeSize() {
+    struct Header: View {
+      let controller: SlideoutController
+      @FocusState private var searchFocused: Bool
+
+      var body: some View {
+        HeaderView(controller: controller, searchFocused: $searchFocused)
+      }
+    }
+
+    let title = Defaults[.showTitle]
+    let search = Defaults[.showSearch]
+    let visibility = Defaults[.searchVisibility]
+    defer {
+      Defaults[.showTitle] = title
+      Defaults[.showSearch] = search
+      Defaults[.searchVisibility] = visibility
+    }
+    Defaults[.showTitle] = true
+    Defaults[.showSearch] = true
+    Defaults[.searchVisibility] = .always
+
+    let controller = SlideoutController(onContentResize: { _ in }, onSlideoutResize: { _ in })
+    let header = NSHostingController(rootView: Header(controller: controller).dynamicTypeSize(.accessibility5))
+    let width = controller.minimumContentWidth
+    let size = header.sizeThatFits(in: CGSize(width: width, height: 100))
+    XCTAssertGreaterThan(size.height, 0)
+    XCTAssertLessThanOrEqual(size.width, width)
+  }
+
+  func testRenderWelcome() throws {
+    guard let path = ProcessInfo.processInfo.environment["RENDER_WELCOME"] else {
+      throw XCTSkip("set RENDER_WELCOME=<dir> to render")
+    }
+    let dir = URL(fileURLWithPath: path)
+    let stage = ProcessInfo.processInfo.environment["WELCOME_STAGE"] ?? "after"
+    let endpoint = UsageData.endpoint
+    let blocked = UsageData.blocked
+    defer {
+      UsageData.endpoint = endpoint
+      UsageData.blocked = blocked
+    }
+    UsageData.endpoint = { stage == "before" ? "" : "http://127.0.0.1:8787" }
+    UsageData.blocked = true
+    for dark in [false, true] {
+      let view = WelcomeView(onDone: {}).environment(\.controlActiveState, .key)
+      let size = NSHostingView(rootView: view).fittingSize
+      try render(view, size: size, name: "MaccyPlus-\(stage)-\(dark ? "dark" : "light")",
+                 dark: dark, wait: 0.5, dir: dir, settings: false, active: true)
     }
   }
 
