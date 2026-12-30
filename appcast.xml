@@ -6,6 +6,23 @@
     <description>Most recent changes with links to updates.</description>
     <language>en</language>
     <item>
+      <title>2.14.1</title>
+      <description>
+        <![CDATA[
+          <ul>
+            <li>Added a switch for anonymous usage data to the Welcome window.</li>
+            <li>Use the MaccyPlus name in the history window, VoiceOver, Shortcuts and translated interface text.</li>
+            <li>A bug report or feature request you have typed but not sent is back when you open the window again after a quit, an update or a crash. It is kept only on this Mac.</li>
+            <li>The Guide and Welcome name the shortcuts you have set, also while they are open. Before, they always said ⌥⌘C and ⌥P. The tooltip of the Open shortcut in Settings › General names the right default.</li>
+          </ul>
+        ]]>
+      </description>
+      <pubDate>Wed, 30 Dec 2026 14:26:38 +0200</pubDate>
+      <releaseNotesLink>https://github.com/roypadina/maccyplus/releases/tag/v2.14.1</releaseNotesLink>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/roypadina/maccyplus/releases/download/v2.14.1/MaccyPlus.zip" sparkle:edSignature="mIUldNIHgFyDtA2vkDSOVzZZINi9+f+UWnf/dbrTtwK3joISZwV+v4BAXiE4IilSYbmr2sTteKAjTagNCX0pBA==" length="7999626" type="application/octet-stream" sparkle:version="96" sparkle:shortVersionString="2.14.1"/>
+    </item>
+    <item>
       <title>2.14.0</title>
       <description>
         <![CDATA[
