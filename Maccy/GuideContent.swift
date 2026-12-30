@@ -70,7 +70,7 @@ enum GuideApp {
               title: "A new look",
               text: "The history, its preview and every window have new colours and rounded letters, in light and dark. Settings has its pages in a sidebar, and every option is still there. Search and all shortcuts work as before.",
               picture: "The history popup in light and in dark, side by side.", art: .look, guide: "history"),
-    GuidePage(news: "fixes", introduced: "2.13.2", updated: "NEXT", changed: "Lists the fixes in this update",
+    GuidePage(news: "fixes", introduced: "2.13.2", updated: "2.14.1", changed: "Lists the fixes in this update",
               title: "Fixes in this update",
               text: "The Guide and Welcome name the shortcuts you have set. A report you typed but did not send is back after a quit, an update or a crash.",
               picture: "The history popup with a search and a few copied items.", art: .history)
