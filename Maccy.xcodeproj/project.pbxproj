@@ -221,6 +221,12 @@
 		F18F166970893C503065D056 /* View+ButtonAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB2945CD7912BE7C7D330C27 /* View+ButtonAction.swift */; };
 		FFFC00000000000000000001 /* String+UnsafeForTitleLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFFC00000000000000000002 /* String+UnsafeForTitleLayout.swift */; };
 		FFFC00000000000000000003 /* UnsafeForTitleLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFFC00000000000000000004 /* UnsafeForTitleLayoutTests.swift */; };
+		ACE2C526B88E4640A3D2880A /* CHANGELOG.md in Resources */ = {isa = PBXBuildFile; fileRef = C4B7E2A280F74E729735B096 /* CHANGELOG.md */; };
+		7475C1B7358D416ABDB8AF94 /* Changelog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DF419417E9B4B749B5F21E4 /* Changelog.swift */; };
+		D8029796E9F34D4DAECAF416 /* UpdateChoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 417297D3B4E3427AA48D0DC3 /* UpdateChoice.swift */; };
+		D390402B1A4D4715BDD139E9 /* UpdateNotice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69C2DA1715D24CDBBF6AB8D5 /* UpdateNotice.swift */; };
+		CF4E038B3FC042048533A8CA /* UpdateNoticePanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D6396D41A1149069DBE1051 /* UpdateNoticePanel.swift */; };
+		C673235D6255464AB1CEDCB6 /* PopupMove.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23B2052D39347C2A282245D /* PopupMove.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -729,6 +735,12 @@
 		F2E5FA9061DA4866BCFAFE90 /* km */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = km; path = km.lproj/AppearanceSettings.strings; sourceTree = "<group>"; };
 		FFFC00000000000000000002 /* String+UnsafeForTitleLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+UnsafeForTitleLayout.swift"; sourceTree = "<group>"; };
 		FFFC00000000000000000004 /* UnsafeForTitleLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnsafeForTitleLayoutTests.swift; sourceTree = "<group>"; };
+		C4B7E2A280F74E729735B096 /* CHANGELOG.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = CHANGELOG.md; sourceTree = "<group>"; };
+		3DF419417E9B4B749B5F21E4 /* Changelog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Changelog.swift; sourceTree = "<group>"; };
+		417297D3B4E3427AA48D0DC3 /* UpdateChoice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChoice.swift; sourceTree = "<group>"; };
+		69C2DA1715D24CDBBF6AB8D5 /* UpdateNotice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateNotice.swift; sourceTree = "<group>"; };
+		3D6396D41A1149069DBE1051 /* UpdateNoticePanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateNoticePanel.swift; sourceTree = "<group>"; };
+		F23B2052D39347C2A282245D /* PopupMove.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PopupMove.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -998,6 +1010,7 @@
 				DACCD5822C93605C00BAD74C /* Maccy.xctestplan */,
 				DA00992C256411F90030E697 /* appcast.xml */,
 				DA00992F256411F90030E697 /* LICENSE */,
+				C4B7E2A280F74E729735B096 /* CHANGELOG.md */,
 				DA00992D256411F90030E697 /* README.md */,
 				DAEE38441E3DBEB100DD2966 /* Products */,
 				C2D16D1C2EE365D52E1EE446 /* Frameworks */,
@@ -1033,6 +1046,11 @@
 				B61097FDF687D12BB5348F2B /* FeedbackCard.swift */,
 				2F071F12BF8E19DF19EE19A8 /* FeedbackKit.swift */,
 				E537D8F9F812DEC18DAFCD92 /* GuideContent.swift */,
+				3DF419417E9B4B749B5F21E4 /* Changelog.swift */,
+				417297D3B4E3427AA48D0DC3 /* UpdateChoice.swift */,
+				69C2DA1715D24CDBBF6AB8D5 /* UpdateNotice.swift */,
+				3D6396D41A1149069DBE1051 /* UpdateNoticePanel.swift */,
+				F23B2052D39347C2A282245D /* PopupMove.swift */,
 				51671C624499D576B0FCC7F5 /* GuideWindow.swift */,
 				1FBDE2C9AB04826317CDA17E /* GuideState.swift */,
 				DAEE38461E3DBEB100DD2966 /* AppDelegate.swift */,
@@ -1293,6 +1311,7 @@
 				DA740D7A2C21E6B0007B1A36 /* AdvancedSettings.strings in Resources */,
 				DA689FB02C1CD3B00009B887 /* StorageSettings.strings in Resources */,
 				DA5E62802C39E53F00F4C710 /* PreviewItemView.strings in Resources */,
+				ACE2C526B88E4640A3D2880A /* CHANGELOG.md in Resources */,
 				DA009932256411F90030E697 /* README.md in Resources */,
 				DA9C3C4A2C20D4B40056795D /* IgnoreSettings.strings in Resources */,
 				DFFFA3D6A2E9475C8FA9B5C1 /* BundledPlugins in Resources */,
@@ -1430,6 +1449,11 @@
 				B5EA61180B279CA17842D82F /* FeedbackCard.swift in Sources */,
 				ED9993BB6219558C2EAD81CD /* FeedbackKit.swift in Sources */,
 				B0FEE00C6FEF91E2A3162006 /* GuideContent.swift in Sources */,
+				7475C1B7358D416ABDB8AF94 /* Changelog.swift in Sources */,
+				D8029796E9F34D4DAECAF416 /* UpdateChoice.swift in Sources */,
+				D390402B1A4D4715BDD139E9 /* UpdateNotice.swift in Sources */,
+				CF4E038B3FC042048533A8CA /* UpdateNoticePanel.swift in Sources */,
+				C673235D6255464AB1CEDCB6 /* PopupMove.swift in Sources */,
 				98BDBEDE683E5B0DDDC34F07 /* GuideWindow.swift in Sources */,
 				011923EE8BF20A67EC144811 /* GuideState.swift in Sources */,
 				2F0EC7792E7727E3003E2EA9 /* HeightReaderModifier.swift in Sources */,

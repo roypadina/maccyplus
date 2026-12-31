@@ -132,7 +132,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     let quietLaunch = GuideLauncher.launchedAtLogin // MaccyPlus guide: read while launching
     let existingInstall = UserDefaults.standard.bool(forKey: "didShowWelcome") // before Welcome writes it
     migrateUserDefaults()
-    if !AppDelegate.isTesting { _ = SoftwareUpdater.shared } // MaccyPlus: starts the daily update check
+    if !AppDelegate.isTesting { _ = SoftwareUpdater.controller }
     disableUnusedGlobalHotkeys()
 
     // MaccyPlus: a window of ours opening (Settings, About, Guide, an update) closes the history popup right away.
@@ -257,6 +257,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
   private func showStatusMenu() {
     guard let button = statusItem.button else { return }
     let menu = NSMenu()
+    menu.autoenablesItems = false
     func item(_ title: String, _ action: Selector, key: String = "") {
       let item = NSMenuItem(title: title, action: action, keyEquivalent: key)
       item.target = self
@@ -278,7 +279,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
       }
       menu.addItem(.separator())
     }
-    item(SoftwareUpdater.shared.menuTitle, #selector(statusMenuCheckForUpdates))
+    item(SoftwareUpdater.menuTitle, #selector(statusMenuCheckForUpdates))
+    menu.items.last?.isEnabled = SoftwareUpdater.canCheck
     menu.addItem(.separator())
     item("Settings…", #selector(statusMenuSettings), key: ",")
     item("About MaccyPlus", #selector(statusMenuAbout))
@@ -304,7 +306,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     menu.popUp(positioning: nil, at: NSPoint(x: 0, y: button.bounds.height + 5), in: button)
   }
 
-  @objc private func statusMenuCheckForUpdates() { SoftwareUpdater.shared.checkForUpdates() }
+  @objc private func statusMenuCheckForUpdates() { SoftwareUpdater.check() }
   @objc private func statusMenuSettings() { AppState.shared.openPreferences() }
   @objc private func statusMenuAbout() { AppState.shared.openAbout() }
   @objc private func statusMenuSupportPreview() { SupportPrompt.present(record: false) }

@@ -2,94 +2,87 @@ import AppKit
 import OSLog
 import Sparkle
 
-@Observable
-class SoftwareUpdater {
-  // MaccyPlus: one updater for the app's lifetime, started at launch, so the scheduled check runs
-  // without Settings open (upstream created one per General pane).
-  static let shared = SoftwareUpdater()
+@MainActor enum SoftwareUpdater {
+    static let notice = UpdateNotice(
+        name: "MaccyPlus", theme: Look.theme,
+        isBusy: { GuideWindow.isShowing || GuideApp.isBusy },
+        makeWay: { SupportPrompt.makeWay() },
+        userCheck: { updater in AppState.shared.popup.close(); updater.checkForUpdates() })
+    static let controller: SPUStandardUpdaterController = {
+        let controller = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: presenter, userDriverDelegate: presenter)
+        notice.bind(controller.updater)
+        return controller
+    }()
 
-  var automaticallyChecksForUpdates = false {
-    didSet {
-      updater.automaticallyChecksForUpdates = automaticallyChecksForUpdates
+    static func check() {
+        if notice.offeredVersion != nil { notice.showWhatsNew() } else { notice.checkForUpdates() }
     }
-  }
 
-  /// Version of an update Sparkle found that is not installed yet; nil when none is known.
-  var availableVersion: String?
-  /// Title for the status-item menu: offers a found update, else a manual check.
-  var menuTitle: String {
-    availableVersion.map { "Install Update \($0)…" } ?? "Check for Updates…"
-  }
-
-  private var updater: SPUUpdater
-  private var automaticallyChecksForUpdatesObservation: NSKeyValueObservation?
-
-  private let updaterController = SPUStandardUpdaterController(
-    startingUpdater: true,
-    updaterDelegate: UpdateAlertPresenter.shared,
-    userDriverDelegate: UpdateAlertPresenter.shared
-  )
-
-  init() {
-    updater = updaterController.updater
-    automaticallyChecksForUpdatesObservation = updater.observe(
-      \.automaticallyChecksForUpdates,
-      options: [.initial, .new, .old]
-    ) { [unowned self] _, change in
-      guard change.newValue != change.oldValue, let newValue = change.newValue else {
-        return
-      }
-
-      MainActor.assumeIsolated {
-        self.automaticallyChecksForUpdates = newValue
-      }
+    static var menuTitle: String {
+        notice.offeredVersion.map { String(localized: "Install Update \($0)…") } ?? String(localized: "Check for Updates…")
     }
-  }
 
-  func checkForUpdates() {
-    updater.checkForUpdates()
-  }
-}
+    static var canCheck: Bool { notice.canCheck }
 
-/// MaccyPlus: a menu-bar-only app's scheduled update alert opens behind other windows, with no Dock
-/// icon to find it by. Dock icon + front while the alert is up, back to accessory when it closes.
-// @unchecked Sendable: no stored state.
-nonisolated final class UpdateAlertPresenter: NSObject, SPUUpdaterDelegate, SPUStandardUserDriverDelegate, @unchecked Sendable {
-  static let shared = UpdateAlertPresenter()
+    private static let presenter = Presenter()
+    private static var presentingUpdate = false
 
-  // Sparkle calls these on the main thread; its header just doesn't say so to Swift.
-  func updater(_ updater: SPUUpdater, didFindValidUpdate item: SUAppcastItem) {
-    let version = item.displayVersionString
-    MainActor.assumeIsolated { SoftwareUpdater.shared.availableVersion = version }
-  }
+    private final class Presenter: NSObject, SPUUpdaterDelegate, @preconcurrency SPUStandardUserDriverDelegate {
+        func updater(_ updater: SPUUpdater, shouldProceedWithUpdate item: SUAppcastItem, updateCheck: SPUUpdateCheck) throws {
+            try MainActor.assumeIsolated {
+                try notice.updater(updater, shouldProceedWithUpdate: item, updateCheck: updateCheck)
+            }
+        }
 
-  func updaterDidNotFindUpdate(_ updater: SPUUpdater, error: any Error) {
-    MainActor.assumeIsolated { SoftwareUpdater.shared.availableVersion = nil }
-  }
+        func updaterDidNotFindUpdate(_ updater: SPUUpdater, error: Error) {
+            MainActor.assumeIsolated { notice.updaterDidNotFindUpdate(updater, error: error) }
+        }
 
-  var supportsGentleScheduledUpdateReminders: Bool { true }
+        func updater(_ updater: SPUUpdater, didFinishUpdateCycleFor updateCheck: SPUUpdateCheck, error: Error?) {
+            MainActor.assumeIsolated { notice.updater(updater, didFinishUpdateCycleFor: updateCheck, error: error) }
+        }
 
-  // Sparkle calls these on the main thread; its header just doesn't say so to Swift.
-  func standardUserDriverWillHandleShowingUpdate(
-    _ handleShowingUpdate: Bool,
-    forUpdate update: SUAppcastItem,
-    state: SPUUserUpdateState
-  ) {
-    let userInitiated = state.userInitiated
-    MainActor.assumeIsolated {
-      NSApp.setActivationPolicy(.regular)
-      // A "Check for Updates…" click forces it and guards the hand-back after the .regular switch (macOS 14+); scheduled reminders never steal focus.
-      if userInitiated { NSApp.activate(ignoringOtherApps: true); keepUpdateWindowFront() } else { NSApp.activate() }
+        func updater(_ updater: SPUUpdater, userDidMake choice: SPUUserUpdateChoice, forUpdate item: SUAppcastItem, state: SPUUserUpdateState) {
+            MainActor.assumeIsolated { notice.updater(updater, userDidMake: choice, forUpdate: item, state: state) }
+        }
+
+        var supportsGentleScheduledUpdateReminders: Bool { true }
+
+        func standardUserDriverWillHandleShowingUpdate(_ handle: Bool, forUpdate item: SUAppcastItem, state: SPUUserUpdateState) {
+            MainActor.assumeIsolated {
+                notice.standardUserDriverWillHandleShowingUpdate(handle, forUpdate: item, state: state)
+                guard handle else { return }
+                presentingUpdate = true
+                AppState.shared.popup.close()
+                SupportPrompt.makeWay()
+                NSApp.setActivationPolicy(.regular)
+                if state.userInitiated {
+                    NSApp.activate(ignoringOtherApps: true)
+                    keepUpdateWindowFront()
+                } else {
+                    NSApp.activate()
+                }
+            }
+        }
+
+        func standardUserDriverWillShowReleaseNotesText(_ original: NSAttributedString, forUpdate item: SUAppcastItem,
+                                                        withBundleDisplayVersion installed: String, bundleVersion: String) -> NSAttributedString? {
+            guard let notes = item.itemDescription else { return nil }
+            return UpdateNotice.releaseNotes(notes, newerThan: installed, upTo: item.displayVersionString)
+        }
+
+        func standardUserDriverWillFinishUpdateSession() {
+            MainActor.assumeIsolated {
+                guard presentingUpdate else { return }
+                presentingUpdate = false
+                DispatchQueue.main.async {
+                    if !NSApp.windows.contains(where: { $0.isVisible && $0.canBecomeMain }) {
+                        NSApp.setActivationPolicy(.accessory)
+                    }
+                }
+            }
+        }
     }
-  }
-
-  func standardUserDriverWillFinishUpdateSession() {
-    DispatchQueue.main.async { // after Sparkle's window has closed
-      if !NSApp.windows.contains(where: { $0.isVisible && $0.canBecomeMain }) {
-        NSApp.setActivationPolicy(.accessory)
-      }
-    }
-  }
 }
 
 /// shortcut: ~0.5 s after the .accessory → .regular switch macOS hands activation back to the previous app (traced in

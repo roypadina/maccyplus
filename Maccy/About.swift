@@ -39,7 +39,7 @@ private struct AboutView: View {
         Text("Version \(info["CFBundleShortVersionString"] as? String ?? "") (\(info["CFBundleVersion"] as? String ?? ""))")
           .font(PDType.meta)
           .foregroundStyle(Look.theme.secondaryInk)
-        Button("Check for Updates…") { SoftwareUpdater.shared.checkForUpdates() }
+        Button("Check for Updates…") { SoftwareUpdater.notice.checkForUpdates() }
           .pdButton(tip: "Check for a new MaccyPlus version").padding(.top, 4)
       }
 

@@ -139,7 +139,6 @@ private struct GeneralPage: View {
   @Default(.pasteByDefault) private var pasteByDefault
   @Default(.removeFormattingByDefault) private var removeFormattingByDefault
 
-  @State private var updater = SoftwareUpdater.shared
   @State private var usageData = UsageData.enabled
 
   var body: some View {
@@ -148,7 +147,6 @@ private struct GeneralPage: View {
         PDLine(words("LaunchAtLogin", table)) {
           LaunchAtLogin.Toggle(words("LaunchAtLogin", table)).labelsHidden().toggleStyle(.switch).controlSize(.mini)
         }
-        PDToggle(words("CheckForUpdates", table), isOn: $updater.automaticallyChecksForUpdates)
         PDBlock {
           Button("MaccyPlus Guide") { GuideWindow.showTour() }
             .pdButton(small: true, tip: "A short tour of the history, actions, rules and shortcuts")
@@ -165,6 +163,8 @@ private struct GeneralPage: View {
           }
         }
       }
+
+      UpdateSettingsGroup(notice: SoftwareUpdater.notice)
 
       PDGroup {
         shortcut("Open", .popup) { newShortcut in

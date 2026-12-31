@@ -32,6 +32,10 @@ brew install --cask roypadina/tap/maccyplus
   <img alt="Rules and actions editor" src="docs/screenshots/actions-rules.png">
 </picture>
 
+## Updating
+
+In **Settings → General → Updates**, choose **Right away**, **Once a week**, **Quietly** or **Never check**. Quietly keeps the offer in Settings and the menu. Use **Check for Updates…** to check now.
+
 ## What MaccyPlus adds over Maccy
 
 | | Maccy | MaccyPlus |
@@ -426,7 +430,7 @@ Tipped on [Ko-fi](https://ko-fi.com/roypadina)? Add your Ko-fi name to the reque
 - how long ago MaccyPlus was installed, in ranges (0, 1, 2–7, 8–30, 31–90, 91+ days);
 - which of my other apps are installed on this Mac: only their names, checked against a fixed list of my apps (for example MeetAlert or PullPing);
 - which settings are on: booleans, choices and count ranges (0, 1–2, 3–5, 6–10, 11+), such as paste automatically, the search mode, the popup position, which kinds of items are stored, how many rules, ignored apps and plugin sources you have; also the Appearance switches and choices, whether the image height, preview delay and check interval are the default or changed, the sort order, whether each shortcut is unset, the default or changed (never the keys), how many rules are on or run automatically, how many actions have shortcuts, ignored types and plugins turned off ([the full list](Maccy/SupportPrompt.swift), `FeedbackPrompt.usageSettings()`);
-- how MaccyPlus was installed (Homebrew, downloaded into Applications, or elsewhere; found from Homebrew's folder names and links, no file is read) and its update settings (automatic checks on, off or not asked yet, automatic install on/off, whether you skipped a version);
+- how MaccyPlus was installed (Homebrew, downloaded into Applications, or elsewhere; found from Homebrew's folder names and links, no file is read) and its update settings (update choice, automatic install on/off, whether you skipped a version);
 - counts since the last report: launches, launches after a run that did not quit normally (a crash, force quit or power loss), Settings, the Guide and What's New opened by you, picks from the history, rule actions run and failed, and which button you chose on the feedback and Ko-fi cards.
 
 The complete list of fields is one function: `UsageData.report` in [UsageData.swift](Maccy/UsageData.swift). The report goes through a small relay I run on Cloudflare, which stores it (one row per install per day) and forwards it to [TelemetryDeck](https://telemetrydeck.com) (EU-hosted, built for privacy). Neither stores your IP address. The first report waits at least 24 hours after you install or update to a version that has the switch.

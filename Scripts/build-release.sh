@@ -34,6 +34,9 @@ fi
 rm -f build/MaccyPlus.zip
 ditto -c -k --keepParent "$APP" build/MaccyPlus.zip
 echo build/MaccyPlus.zip
+VER=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$APP/Contents/Info.plist")
+Scripts/appcast-notes.sh "$VER" > build/appcast-description.xml
+echo "appcast description: build/appcast-description.xml"
 # EdDSA signature + length for the appcast <enclosure> (needs the maintainer's Sparkle key in the keychain).
 SIGN_UPDATE=build/SourcePackages/artifacts/sparkle/Sparkle/bin/sign_update
 # Only the key whose public half the app ships (SUPublicEDKey); copies refuse any other.
