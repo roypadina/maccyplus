@@ -70,7 +70,7 @@ enum GuideApp {
               title: "A new look",
               text: "The history, its preview and every window have new colours and rounded letters, in light and dark. Settings has its pages in a sidebar, and every option is still there. Search and all shortcuts work as before.",
               picture: "The history popup in light and in dark, side by side.", art: .look, guide: "history"),
-    GuidePage(news: "update-choice", introduced: "NEXT",
+    GuidePage(news: "update-choice", introduced: "2.15.0",
               title: "Choose when updates appear",
               text: "Choose when updates appear in Settings › General. Drag the pop-up to move it. Use Later for a reminder.",
               picture: "The MaccyPlus menu.", art: .menu),
