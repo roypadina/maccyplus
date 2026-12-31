@@ -3,6 +3,7 @@ import XCTest
 @testable import Maccy  // apps: @testable import <the app target>
 
 /// GuideKit's version logic (spec §3.5 matrix) with made-up pages and a throwaway UserDefaults suite.
+@MainActor
 final class GuideStateTests: XCTestCase {
     private struct Page: GuideStamped, Equatable {
         let id: String
