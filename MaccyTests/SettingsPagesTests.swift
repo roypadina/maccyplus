@@ -8,7 +8,7 @@ struct SettingsPagesTests {
   // Upstream's own Settings pages are kept as upstream ships them, but MaccyPlus shows SettingsPages.swift instead. One of them changed
   // (an upstream merge): bring the change over to SettingsPages.swift, then put the new fingerprint here.
   @Test(arguments: [
-    ("GeneralSettingsPane", "82f3b82b1da76fc0"),
+    ("GeneralSettingsPane", "b8aab3aae131dd7a"),
     ("StorageSettingsPane", "5aa57e081d2dab42"),
     ("AppearanceSettingsPane", "f94f868cd06f93ea"),
     ("IgnoreSettingsPane", "eebb02e93a9ea212"),

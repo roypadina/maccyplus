@@ -315,7 +315,7 @@ private enum Theme {
 /// no keystroke can reach its buttons (a stray Return must not tip or opt out). Keyboard and
 /// VoiceOver users get the same three actions in the status item's right-click menu instead.
 enum SupportPanel {
-  private static var panel: PopupMovePanel?
+  private static var panel: MovablePromptPanel?
   static var current: NSPanel? { panel }  // a card's delayed close checks it is still the one on screen
   static var isShowing: Bool { panel != nil }
   private static var onAnswer: ((SupportPromptState.Answer) -> Void)?
@@ -326,7 +326,7 @@ enum SupportPanel {
     guard panel == nil else { return }
     let location = NSEvent.mouseLocation
     guard let screen = NSScreen.screens.first(where: { $0.frame.contains(location) }) ?? NSScreen.main else { return }
-    let p = PopupMovePanel(contentRect: .zero, styleMask: [.nonactivatingPanel, .borderless], backing: .buffered, defer: false)
+    let p = MovablePromptPanel(contentRect: .zero, styleMask: [.nonactivatingPanel, .borderless], backing: .buffered, defer: false)
     p.isReleasedWhenClosed = false  // Swift owns it via `panel`
     p.isFloatingPanel = true
     p.level = .floating  // below the history popup (.statusBar)
@@ -337,17 +337,7 @@ enum SupportPanel {
     p.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary]
     let host = NSHostingView(rootView: SupportPromptView(pastes: pastes, ruleActions: ruleActions))
     p.contentView = host
-    let move = PopupMove()
-    p.popupMove = move
-    move.attach(to: p) { size in
-        let insets = SupportPanel.insets
-        return PopupMove.Card(width: size.width - insets.leading - insets.trailing,
-                              leftInset: insets.leading, topInset: insets.top)
-    }
-    let size = host.fittingSize
-    let visible = screen.visibleFrame  // card lands 12pt in from the top-right corner (= the insets)
-    p.setFrame(NSRect(x: visible.maxX - size.width, y: visible.maxY - size.height,
-                      width: size.width, height: size.height), display: false)
+    p.place(size: host.fittingSize, insets: SupportPanel.insets, visibleFrame: screen.visibleFrame)
     p.orderFrontRegardless()
     panel = p
     self.onAnswer = onAnswer
@@ -360,7 +350,7 @@ enum SupportPanel {
       while ticks < 20 {
         try? await Task.sleep(for: .seconds(15))
         guard panel === p else { return }
-        guard !move.isDragging else { continue }
+        guard p.popupMove?.isDragging != true else { continue }
         ticks += 1
         if idleSeconds() > 120 || micInUse() { break }
       }
@@ -412,7 +402,7 @@ enum SupportPanel {
   static func close() {
     guard let p = panel else { return }
     panel = nil
-    p.popupMove?.detach()
+    p.stopMoving()
     onAnswer = nil
     NSAnimationContext.runAnimationGroup({ ctx in
       ctx.duration = 0.15
