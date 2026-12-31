@@ -32,13 +32,17 @@
 "toolbar_remove_paste_stack_action" = "Plakstapel stoppen";
 
 "Updates" = "Updates";
-"Tell me about new versions" = "Meld nieuwe versies";
-"Right away" = "Meteen";
+"Check for new versions every day" = "Dagelijks controleren op nieuwe versies";
+"Pop-up about a new version" = "Meldingsvenster voor een nieuwe versie";
+"When it is out" = "Zodra die uitkomt";
 "Once a week" = "Eens per week";
-"Quietly" = "Stil";
-"Never check" = "Nooit controleren";
-"Show a small pop-up once for each version" = "Toon één klein venster per versie";
+"Never" = "Nooit";
+"Release notes" = "Versieopmerkingen";
+"All Versions…" = "Alle versies…";
+"A new version always shows in the menu and here." = "Een nieuwe versie wordt altijd in het menu en hier getoond.";
+"The app looks for a new version only when you ask it to." = "De app zoekt alleen naar een nieuwe versie als je daarom vraagt.";
 "Updates install automatically when you quit." = "Updates worden automatisch geïnstalleerd bij het afsluiten.";
+"installs when you quit" = "wordt automatisch geïnstalleerd bij het afsluiten";
 "Version %@ is ready" = "Versie %@ is klaar";
 "What's New and Install…" = "Nieuw en installeren…";
 "Manual check" = "Handmatig controleren";
@@ -48,6 +52,8 @@
 "%lld versions newer than yours" = "Nieuwere versies: %lld";
 "What's New…" = "Wat is er nieuw…";
 "Read the changes and install the update" = "Lees de wijzigingen en installeer de update";
+"All Notes" = "Alle opmerkingen";
+"Open the release notes of every version in the browser" = "Open de versieopmerkingen van alle versies in de browser";
 "Later" = "Later";
 "Remind me later" = "Herinner me later";
 "Tomorrow" = "Morgen";

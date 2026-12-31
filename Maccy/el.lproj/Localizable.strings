@@ -29,13 +29,17 @@
 "toolbar_remove_paste_stack_action" = "Διακοπή στοίβας επικόλλησης";
 
 "Updates" = "Ενημερώσεις";
-"Tell me about new versions" = "Ειδοποίηση για νέες εκδόσεις";
-"Right away" = "Αμέσως";
+"Check for new versions every day" = "Καθημερινός έλεγχος για νέες εκδόσεις";
+"Pop-up about a new version" = "Αναδυόμενο παράθυρο για νέα έκδοση";
+"When it is out" = "Μόλις κυκλοφορήσει";
 "Once a week" = "Μία φορά την εβδομάδα";
-"Quietly" = "Διακριτικά";
-"Never check" = "Ποτέ έλεγχος";
-"Show a small pop-up once for each version" = "Εμφάνιση μικρού παραθύρου μία φορά ανά έκδοση";
+"Never" = "Ποτέ";
+"Release notes" = "Σημειώσεις έκδοσης";
+"All Versions…" = "Όλες οι εκδόσεις…";
+"A new version always shows in the menu and here." = "Μια νέα έκδοση εμφανίζεται πάντα στο μενού και εδώ.";
+"The app looks for a new version only when you ask it to." = "Η εφαρμογή ελέγχει για νέα έκδοση μόνο όταν της το ζητήσετε.";
 "Updates install automatically when you quit." = "Οι ενημερώσεις εγκαθίστανται αυτόματα κατά την έξοδο.";
+"installs when you quit" = "εγκαθίσταται αυτόματα κατά την έξοδο";
 "Version %@ is ready" = "Η έκδοση %@ είναι έτοιμη";
 "What's New and Install…" = "Τι νέο υπάρχει και εγκατάσταση…";
 "Manual check" = "Χειροκίνητος έλεγχος";
@@ -45,6 +49,8 @@
 "%lld versions newer than yours" = "Νεότερες εκδόσεις: %lld";
 "What's New…" = "Τι νέο υπάρχει…";
 "Read the changes and install the update" = "Διαβάστε τις αλλαγές και εγκαταστήστε την ενημέρωση";
+"All Notes" = "Όλες οι σημειώσεις";
+"Open the release notes of every version in the browser" = "Άνοιγμα των σημειώσεων όλων των εκδόσεων στο πρόγραμμα περιήγησης";
 "Later" = "Αργότερα";
 "Remind me later" = "Υπενθύμιση αργότερα";
 "Tomorrow" = "Αύριο";

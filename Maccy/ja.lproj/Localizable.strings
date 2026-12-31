@@ -32,13 +32,17 @@
 "toolbar_remove_paste_stack_action" = "ペーストスタックを停止";
 
 "Updates" = "アップデート";
-"Tell me about new versions" = "新しいバージョンを知らせる";
-"Right away" = "すぐに";
+"Check for new versions every day" = "新しいバージョンを毎日確認";
+"Pop-up about a new version" = "新しいバージョンのポップアップ";
+"When it is out" = "リリースされたらすぐ";
 "Once a week" = "週に一度";
-"Quietly" = "控えめに";
-"Never check" = "確認しない";
-"Show a small pop-up once for each version" = "バージョンごとに小さなポップアップを一度だけ表示";
+"Never" = "表示しない";
+"Release notes" = "リリースノート";
+"All Versions…" = "すべてのバージョン…";
+"A new version always shows in the menu and here." = "新しいバージョンは常にメニューとこの設定欄に表示されます。";
+"The app looks for a new version only when you ask it to." = "新しいバージョンは手動で確認したときにのみ検索されます。";
 "Updates install automatically when you quit." = "終了時にアップデートが自動でインストールされます。";
+"installs when you quit" = "終了時に自動でインストール";
 "Version %@ is ready" = "バージョン %@ を利用できます";
 "What's New and Install…" = "新機能の確認とインストール…";
 "Manual check" = "手動で確認";
@@ -48,6 +52,8 @@
 "%lld versions newer than yours" = "新しいバージョンの数：%lld";
 "What's New…" = "新機能…";
 "Read the changes and install the update" = "変更内容を確認してアップデートをインストール";
+"All Notes" = "全リリースノート";
+"Open the release notes of every version in the browser" = "すべてのバージョンのリリースノートをブラウザで開く";
 "Later" = "後で";
 "Remind me later" = "後で通知する";
 "Tomorrow" = "明日";

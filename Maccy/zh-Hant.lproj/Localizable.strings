@@ -32,13 +32,17 @@
 "toolbar_remove_paste_stack_action" = "停止貼上堆疊";
 
 "Updates" = "更新";
-"Tell me about new versions" = "通知我有新版本";
-"Right away" = "立即";
+"Check for new versions every day" = "每天檢查是否有新版本";
+"Pop-up about a new version" = "新版本彈出視窗";
+"When it is out" = "一發佈就顯示";
 "Once a week" = "每週一次";
-"Quietly" = "靜默";
-"Never check" = "永不檢查";
-"Show a small pop-up once for each version" = "每個版本只顯示一次小彈出視窗";
+"Never" = "永不顯示";
+"Release notes" = "版本說明";
+"All Versions…" = "所有版本…";
+"A new version always shows in the menu and here." = "新版本一律會顯示在選單及這裡。";
+"The app looks for a new version only when you ask it to." = "應用程式只會在你手動檢查時尋找新版本。";
 "Updates install automatically when you quit." = "結束應用程式時會自動安裝更新。";
+"installs when you quit" = "結束應用程式時會自動安裝";
 "Version %@ is ready" = "版本 %@ 已就緒";
 "What's New and Install…" = "查看更新內容並安裝…";
 "Manual check" = "手動檢查";
@@ -48,6 +52,8 @@
 "%lld versions newer than yours" = "較新版本數：%lld";
 "What's New…" = "更新內容…";
 "Read the changes and install the update" = "查看變更並安裝更新";
+"All Notes" = "所有說明";
+"Open the release notes of every version in the browser" = "在瀏覽器中開啟所有版本的版本說明";
 "Later" = "稍後";
 "Remind me later" = "稍後提醒我";
 "Tomorrow" = "明天";

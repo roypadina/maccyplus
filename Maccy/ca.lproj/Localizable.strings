@@ -32,13 +32,17 @@
 "toolbar_remove_paste_stack_action" = "Atura la pila d'enganxat";
 
 "Updates" = "Actualitzacions";
-"Tell me about new versions" = "Avisa’m de les versions noves";
-"Right away" = "De seguida";
+"Check for new versions every day" = "Comprova cada dia si hi ha versions noves";
+"Pop-up about a new version" = "Finestra emergent de nova versió";
+"When it is out" = "Tan bon punt surti";
 "Once a week" = "Un cop per setmana";
-"Quietly" = "Discretament";
-"Never check" = "No comprovis mai";
-"Show a small pop-up once for each version" = "Mostra una finestra petita un cop per versió";
+"Never" = "Mai";
+"Release notes" = "Notes de la versió";
+"All Versions…" = "Totes les versions…";
+"A new version always shows in the menu and here." = "Una versió nova sempre es mostra al menú i aquí.";
+"The app looks for a new version only when you ask it to." = "L’aplicació només comprova si hi ha una versió nova quan ho demanes.";
 "Updates install automatically when you quit." = "Les actualitzacions s’instal·len automàticament en sortir.";
+"installs when you quit" = "s’instal·la automàticament en sortir";
 "Version %@ is ready" = "La versió %@ està disponible";
 "What's New and Install…" = "Novetats i instal·lació…";
 "Manual check" = "Comprovació manual";
@@ -48,6 +52,8 @@
 "%lld versions newer than yours" = "Versions més noves: %lld";
 "What's New…" = "Novetats…";
 "Read the changes and install the update" = "Llegeix els canvis i instal·la l’actualització";
+"All Notes" = "Totes les notes";
+"Open the release notes of every version in the browser" = "Obre les notes de totes les versions al navegador";
 "Later" = "Més tard";
 "Remind me later" = "Recorda-m’ho més tard";
 "Tomorrow" = "Demà";

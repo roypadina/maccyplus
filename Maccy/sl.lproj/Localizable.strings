@@ -29,13 +29,17 @@
 "toolbar_remove_paste_stack_action" = "Ustavi sklad za lepljenje";
 
 "Updates" = "Posodobitve";
-"Tell me about new versions" = "Obvesti me o novih različicah";
-"Right away" = "Takoj";
+"Check for new versions every day" = "Vsak dan preveri, ali so na voljo nove različice";
+"Pop-up about a new version" = "Pojavno okno za novo različico";
+"When it is out" = "Takoj ob izidu";
 "Once a week" = "Enkrat tedensko";
-"Quietly" = "Tiho";
-"Never check" = "Nikoli ne preverjaj";
-"Show a small pop-up once for each version" = "Prikaži majhno okno enkrat za vsako različico";
+"Never" = "Nikoli";
+"Release notes" = "Opombe ob izdaji";
+"All Versions…" = "Vse različice…";
+"A new version always shows in the menu and here." = "Nova različica je vedno prikazana v meniju in tukaj.";
+"The app looks for a new version only when you ask it to." = "Aplikacija preveri, ali je na voljo nova različica, samo na tvojo zahtevo.";
 "Updates install automatically when you quit." = "Posodobitve se samodejno namestijo ob izhodu.";
+"installs when you quit" = "samodejno se namesti ob izhodu";
 "Version %@ is ready" = "Različica %@ je pripravljena";
 "What's New and Install…" = "Novosti in namestitev…";
 "Manual check" = "Ročno preverjanje";
@@ -45,6 +49,8 @@
 "%lld versions newer than yours" = "Število novejših različic: %lld";
 "What's New…" = "Novosti…";
 "Read the changes and install the update" = "Preberi spremembe in namesti posodobitev";
+"All Notes" = "Vse opombe";
+"Open the release notes of every version in the browser" = "Odpri opombe za vse izdaje v brskalniku";
 "Later" = "Pozneje";
 "Remind me later" = "Opomni me pozneje";
 "Tomorrow" = "Jutri";

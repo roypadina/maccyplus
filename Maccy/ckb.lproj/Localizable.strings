@@ -32,13 +32,17 @@
 "toolbar_remove_paste_stack_action" = "وەستاندنی کۆمەڵەی لکاندن";
 
 "Updates" = "نوێکردنەوەکان";
-"Tell me about new versions" = "دەربارەی وەشانە نوێکان ئاگادارم بکەرەوە";
-"Right away" = "دەستبەجێ";
+"Check for new versions every day" = "هەموو ڕۆژێک بگەڕێ بۆ وەشانی نوێ";
+"Pop-up about a new version" = "پەنجەرەی ئاگاداریی وەشانی نوێ";
+"When it is out" = "هەر کە بڵاو کرایەوە";
 "Once a week" = "هەفتەی جارێک";
-"Quietly" = "بە بێدەنگی";
-"Never check" = "هەرگیز پشکنین مەکە";
-"Show a small pop-up once for each version" = "بۆ هەر وەشانێک جارێک پەنجەرەیەکی بچووک پیشان بدە";
+"Never" = "هەرگیز";
+"Release notes" = "تێبینییەکانی وەشان";
+"All Versions…" = "هەموو وەشانەکان…";
+"A new version always shows in the menu and here." = "وەشانی نوێ هەمیشە لە مێنیو و لێرە پیشان دەدرێت.";
+"The app looks for a new version only when you ask it to." = "بەرنامەکە تەنها کاتێک دەگەڕێ بۆ وەشانی نوێ کە داوای لێ دەکەیت.";
 "Updates install automatically when you quit." = "کاتێک دەردەچیت نوێکردنەوەکان خۆکار دادەمەزرێن.";
+"installs when you quit" = "کاتێک دەردەچیت خۆکار دادەمەزرێت";
 "Version %@ is ready" = "وەشانی %@ ئامادەیە";
 "What's New and Install…" = "نوێیەکان و دامەزراندن…";
 "Manual check" = "پشکنینی دەستی";
@@ -48,6 +52,8 @@
 "%lld versions newer than yours" = "ژمارەی وەشانە نوێترەکان: %lld";
 "What's New…" = "چی نوێیە…";
 "Read the changes and install the update" = "گۆڕانکارییەکان بخوێنەوە و نوێکردنەوەکە دابمەزرێنە";
+"All Notes" = "هەموو تێبینییەکان";
+"Open the release notes of every version in the browser" = "تێبینییەکانی هەموو وەشانەکان لە وێبگەڕدا بکەرەوە";
 "Later" = "دواتر";
 "Remind me later" = "دواتر بیرم بخەرەوە";
 "Tomorrow" = "سبەی";

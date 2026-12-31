@@ -32,13 +32,17 @@
 "toolbar_remove_paste_stack_action" = "Hentikan tumpukan tempel";
 
 "Updates" = "Pembaruan";
-"Tell me about new versions" = "Beri tahu saya tentang versi baru";
-"Right away" = "Segera";
+"Check for new versions every day" = "Periksa versi baru setiap hari";
+"Pop-up about a new version" = "Jendela pemberitahuan versi baru";
+"When it is out" = "Begitu dirilis";
 "Once a week" = "Seminggu sekali";
-"Quietly" = "Tanpa gangguan";
-"Never check" = "Jangan pernah periksa";
-"Show a small pop-up once for each version" = "Tampilkan jendela kecil sekali untuk setiap versi";
+"Never" = "Tidak pernah";
+"Release notes" = "Catatan rilis";
+"All Versions…" = "Semua versi…";
+"A new version always shows in the menu and here." = "Versi baru selalu tampil di menu dan di sini.";
+"The app looks for a new version only when you ask it to." = "Aplikasi hanya memeriksa versi baru saat Anda memintanya.";
 "Updates install automatically when you quit." = "Pembaruan dipasang otomatis saat aplikasi ditutup.";
+"installs when you quit" = "dipasang otomatis saat aplikasi ditutup";
 "Version %@ is ready" = "Versi %@ siap";
 "What's New and Install…" = "Yang baru dan pasang…";
 "Manual check" = "Periksa manual";
@@ -48,6 +52,8 @@
 "%lld versions newer than yours" = "Versi yang lebih baru: %lld";
 "What's New…" = "Yang baru…";
 "Read the changes and install the update" = "Baca perubahan dan pasang pembaruan";
+"All Notes" = "Semua catatan";
+"Open the release notes of every version in the browser" = "Buka catatan rilis semua versi di peramban";
 "Later" = "Nanti";
 "Remind me later" = "Ingatkan nanti";
 "Tomorrow" = "Besok";

@@ -34,7 +34,7 @@ brew install --cask roypadina/tap/maccyplus
 
 ## Updating
 
-In **Settings → General → Updates**, choose **Right away**, **Once a week**, **Quietly** or **Never check**. Quietly keeps the offer in Settings and the menu. Use **Check for Updates…** to check now.
+In **Settings → General → Updates**, choose when a pop-up tells you about a new version: **When it is out**, **Once a week** or **Never**. A new version always shows in Settings and the menu. Turn off **Check for new versions every day** to stop the checks. Use **Check for Updates…** to check now.
 
 ## What MaccyPlus adds over Maccy
 

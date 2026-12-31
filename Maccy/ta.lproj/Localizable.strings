@@ -32,13 +32,17 @@
 "toolbar_remove_paste_stack_action" = "ஒட்டுதல் அடுக்கை நிறுத்து";
 
 "Updates" = "புதுப்பிப்புகள்";
-"Tell me about new versions" = "புதிய பதிப்புகளைப் பற்றி தெரிவி";
-"Right away" = "உடனே";
+"Check for new versions every day" = "தினமும் புதிய பதிப்புகளைச் சரிபார்";
+"Pop-up about a new version" = "புதிய பதிப்புக்கான மேலெழும் சாளரம்";
+"When it is out" = "வெளியானவுடன்";
 "Once a week" = "வாரத்திற்கு ஒருமுறை";
-"Quietly" = "அமைதியாக";
-"Never check" = "ஒருபோதும் சரிபார்க்காதே";
-"Show a small pop-up once for each version" = "ஒவ்வொரு பதிப்பிற்கும் ஒருமுறை சிறிய சாளரத்தைக் காட்டு";
+"Never" = "ஒருபோதும் இல்லை";
+"Release notes" = "வெளியீட்டுக் குறிப்புகள்";
+"All Versions…" = "அனைத்துப் பதிப்புகளும்…";
+"A new version always shows in the menu and here." = "புதிய பதிப்பு எப்போதும் பட்டியிலும் இங்கும் காட்டப்படும்.";
+"The app looks for a new version only when you ask it to." = "நீங்கள் கேட்கும்போது மட்டுமே செயலி புதிய பதிப்பு உள்ளதா என்று சரிபார்க்கும்.";
 "Updates install automatically when you quit." = "வெளியேறும்போது புதுப்பிப்புகள் தானாக நிறுவப்படும்.";
+"installs when you quit" = "செயலியிலிருந்து வெளியேறும்போது தானாக நிறுவப்படும்";
 "Version %@ is ready" = "பதிப்பு %@ தயாராக உள்ளது";
 "What's New and Install…" = "புதியவை மற்றும் நிறுவல்…";
 "Manual check" = "கைமுறையாகச் சரிபார்";
@@ -48,6 +52,8 @@
 "%lld versions newer than yours" = "புதிய பதிப்புகளின் எண்ணிக்கை: %lld";
 "What's New…" = "புதியவை…";
 "Read the changes and install the update" = "மாற்றங்களைப் படித்துப் புதுப்பிப்பை நிறுவு";
+"All Notes" = "அனைத்துக் குறிப்புகளும்";
+"Open the release notes of every version in the browser" = "எல்லாப் பதிப்புகளின் வெளியீட்டுக் குறிப்புகளையும் உலாவியில் திற";
 "Later" = "பின்னர்";
 "Remind me later" = "பின்னர் நினைவூட்டு";
 "Tomorrow" = "நாளை";

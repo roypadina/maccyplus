@@ -32,13 +32,17 @@
 "toolbar_remove_paste_stack_action" = "Yapıştırma yığınını durdur";
 
 "Updates" = "Güncellemeler";
-"Tell me about new versions" = "Yeni sürümleri bana bildir";
-"Right away" = "Hemen";
+"Check for new versions every day" = "Her gün yeni sürüm olup olmadığını denetle";
+"Pop-up about a new version" = "Yeni sürüm bildirim penceresi";
+"When it is out" = "Yayımlanır yayımlanmaz";
 "Once a week" = "Haftada bir";
-"Quietly" = "Sessizce";
-"Never check" = "Asla denetleme";
-"Show a small pop-up once for each version" = "Her sürüm için bir kez küçük bir pencere göster";
+"Never" = "Asla";
+"Release notes" = "Sürüm notları";
+"All Versions…" = "Tüm sürümler…";
+"A new version always shows in the menu and here." = "Yeni sürüm her zaman menüde ve burada görünür.";
+"The app looks for a new version only when you ask it to." = "Uygulama yalnızca sen istediğinde yeni sürüm olup olmadığını denetler.";
 "Updates install automatically when you quit." = "Çıkarken güncellemeler otomatik yüklenir.";
+"installs when you quit" = "uygulamadan çıkarken otomatik yüklenir";
 "Version %@ is ready" = "%@ sürümü hazır";
 "What's New and Install…" = "Yenilikler ve yükleme…";
 "Manual check" = "Elle denetle";
@@ -48,6 +52,8 @@
 "%lld versions newer than yours" = "Daha yeni sürüm sayısı: %lld";
 "What's New…" = "Yenilikler…";
 "Read the changes and install the update" = "Değişiklikleri oku ve güncellemeyi yükle";
+"All Notes" = "Tüm notlar";
+"Open the release notes of every version in the browser" = "Tüm sürümlerin notlarını tarayıcıda aç";
 "Later" = "Daha sonra";
 "Remind me later" = "Daha sonra hatırlat";
 "Tomorrow" = "Yarın";

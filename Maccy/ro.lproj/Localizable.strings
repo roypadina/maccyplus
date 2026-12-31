@@ -27,13 +27,17 @@
 "toolbar_remove_paste_stack_action" = "Oprește stiva de lipire";
 
 "Updates" = "Actualizări";
-"Tell me about new versions" = "Anunță-mă când apar versiuni noi";
-"Right away" = "Imediat";
+"Check for new versions every day" = "Verifică zilnic dacă există versiuni noi";
+"Pop-up about a new version" = "Fereastră pop-up pentru o versiune nouă";
+"When it is out" = "Imediat ce apare";
 "Once a week" = "O dată pe săptămână";
-"Quietly" = "Discret";
-"Never check" = "Nu verifica niciodată";
-"Show a small pop-up once for each version" = "Afișează o fereastră mică o dată pentru fiecare versiune";
+"Never" = "Niciodată";
+"Release notes" = "Note de lansare";
+"All Versions…" = "Toate versiunile…";
+"A new version always shows in the menu and here." = "O versiune nouă apare întotdeauna în meniu și aici.";
+"The app looks for a new version only when you ask it to." = "Aplicația caută o versiune nouă doar când îi ceri.";
 "Updates install automatically when you quit." = "Actualizările se instalează automat când închizi aplicația.";
+"installs when you quit" = "se instalează automat când închizi aplicația";
 "Version %@ is ready" = "Versiunea %@ este gata";
 "What's New and Install…" = "Noutăți și instalare…";
 "Manual check" = "Verificare manuală";
@@ -43,6 +47,8 @@
 "%lld versions newer than yours" = "Versiuni mai noi: %lld";
 "What's New…" = "Noutăți…";
 "Read the changes and install the update" = "Citește modificările și instalează actualizarea";
+"All Notes" = "Toate notele";
+"Open the release notes of every version in the browser" = "Deschide în browser notele de lansare pentru toate versiunile";
 "Later" = "Mai târziu";
 "Remind me later" = "Amintește-mi mai târziu";
 "Tomorrow" = "Mâine";

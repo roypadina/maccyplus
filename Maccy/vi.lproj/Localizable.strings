@@ -32,13 +32,17 @@
 "toolbar_remove_paste_stack_action" = "Dừng ngăn xếp dán";
 
 "Updates" = "Bản cập nhật";
-"Tell me about new versions" = "Báo cho tôi về phiên bản mới";
-"Right away" = "Ngay lập tức";
+"Check for new versions every day" = "Kiểm tra phiên bản mới mỗi ngày";
+"Pop-up about a new version" = "Cửa sổ bật lên báo phiên bản mới";
+"When it is out" = "Ngay khi phát hành";
 "Once a week" = "Mỗi tuần một lần";
-"Quietly" = "Im lặng";
-"Never check" = "Không bao giờ kiểm tra";
-"Show a small pop-up once for each version" = "Hiện cửa sổ nhỏ một lần cho mỗi phiên bản";
+"Never" = "Không bao giờ";
+"Release notes" = "Ghi chú phát hành";
+"All Versions…" = "Tất cả phiên bản…";
+"A new version always shows in the menu and here." = "Phiên bản mới luôn hiển thị trong menu và tại đây.";
+"The app looks for a new version only when you ask it to." = "Ứng dụng chỉ kiểm tra phiên bản mới khi bạn yêu cầu.";
 "Updates install automatically when you quit." = "Bản cập nhật tự cài đặt khi bạn thoát ứng dụng.";
+"installs when you quit" = "tự cài đặt khi bạn thoát ứng dụng";
 "Version %@ is ready" = "Phiên bản %@ đã sẵn sàng";
 "What's New and Install…" = "Có gì mới và cài đặt…";
 "Manual check" = "Kiểm tra thủ công";
@@ -48,6 +52,8 @@
 "%lld versions newer than yours" = "Số phiên bản mới hơn: %lld";
 "What's New…" = "Có gì mới…";
 "Read the changes and install the update" = "Đọc các thay đổi và cài đặt bản cập nhật";
+"All Notes" = "Tất cả ghi chú";
+"Open the release notes of every version in the browser" = "Mở ghi chú phát hành của mọi phiên bản trong trình duyệt";
 "Later" = "Để sau";
 "Remind me later" = "Nhắc tôi sau";
 "Tomorrow" = "Ngày mai";

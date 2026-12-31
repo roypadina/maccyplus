@@ -25,13 +25,17 @@
 "toolbar_remove_paste_stack_action" = "إيقاف مكدس اللصق";
 
 "Updates" = "التحديثات";
-"Tell me about new versions" = "أخبرني بالإصدارات الجديدة";
-"Right away" = "فورًا";
+"Check for new versions every day" = "التحقق من وجود إصدارات جديدة يوميًا";
+"Pop-up about a new version" = "نافذة منبثقة للإصدار الجديد";
+"When it is out" = "عند صدوره";
 "Once a week" = "مرة في الأسبوع";
-"Quietly" = "بهدوء";
-"Never check" = "عدم التحقق";
-"Show a small pop-up once for each version" = "إظهار نافذة صغيرة مرة واحدة لكل إصدار";
+"Never" = "أبدًا";
+"Release notes" = "ملاحظات الإصدار";
+"All Versions…" = "كل الإصدارات…";
+"A new version always shows in the menu and here." = "يظهر الإصدار الجديد دائمًا في القائمة وهنا.";
+"The app looks for a new version only when you ask it to." = "لا يتحقق التطبيق من وجود إصدار جديد إلا عندما تطلب ذلك.";
 "Updates install automatically when you quit." = "تُثبَّت التحديثات تلقائيًا عند الخروج.";
+"installs when you quit" = "يُثبَّت تلقائيًا عند الخروج";
 "Version %@ is ready" = "الإصدار %@ جاهز";
 "What's New and Install…" = "الجديد والتثبيت…";
 "Manual check" = "التحقق يدويًا";
@@ -41,6 +45,8 @@
 "%lld versions newer than yours" = "عدد الإصدارات الأحدث: %lld";
 "What's New…" = "ما الجديد…";
 "Read the changes and install the update" = "اقرأ التغييرات وثبّت التحديث";
+"All Notes" = "كل الملاحظات";
+"Open the release notes of every version in the browser" = "افتح ملاحظات جميع الإصدارات في المتصفح";
 "Later" = "لاحقًا";
 "Remind me later" = "ذكّرني لاحقًا";
 "Tomorrow" = "غدًا";

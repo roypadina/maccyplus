@@ -5,6 +5,7 @@ import Sparkle
 @MainActor enum SoftwareUpdater {
     static let notice = UpdateNotice(
         name: "MaccyPlus", theme: Look.theme,
+        releaseNotes: URL(string: "https://github.com/roypadina/maccyplus/blob/main/CHANGELOG.md")!,
         isBusy: { GuideWindow.isShowing || GuideApp.isBusy },
         makeWay: { SupportPrompt.makeWay() },
         userCheck: { updater in AppState.shared.popup.close(); updater.checkForUpdates() })

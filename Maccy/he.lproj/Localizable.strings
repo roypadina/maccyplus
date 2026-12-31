@@ -32,13 +32,17 @@
 "toolbar_remove_paste_stack_action" = "עצירת ערימת ההדבקה";
 
 "Updates" = "עדכונים";
-"Tell me about new versions" = "להודיע לי על גרסאות חדשות";
-"Right away" = "מייד";
+"Check for new versions every day" = "לבדוק כל יום אם יש גרסאות חדשות";
+"Pop-up about a new version" = "חלון קופץ על גרסה חדשה";
+"When it is out" = "מיד כשהיא יוצאת";
 "Once a week" = "פעם בשבוע";
-"Quietly" = "בשקט";
-"Never check" = "לא לבדוק אף פעם";
-"Show a small pop-up once for each version" = "להציג חלון קטן פעם אחת לכל גרסה";
+"Never" = "אף פעם";
+"Release notes" = "הערות גרסה";
+"All Versions…" = "כל הגרסאות…";
+"A new version always shows in the menu and here." = "גרסה חדשה תמיד מופיעה בתפריט וכאן.";
+"The app looks for a new version only when you ask it to." = "האפליקציה בודקת אם יש גרסה חדשה רק כשמבקשים ממנה.";
 "Updates install automatically when you quit." = "עדכונים מותקנים אוטומטית בעת היציאה.";
+"installs when you quit" = "מותקן אוטומטית בעת היציאה";
 "Version %@ is ready" = "גרסה %@ מוכנה";
 "What's New and Install…" = "מה חדש והתקנה…";
 "Manual check" = "בדיקה ידנית";
@@ -48,6 +52,8 @@
 "%lld versions newer than yours" = "גרסאות חדשות יותר: %lld";
 "What's New…" = "מה חדש…";
 "Read the changes and install the update" = "אפשר לקרוא את השינויים ולהתקין את העדכון";
+"All Notes" = "כל ההערות";
+"Open the release notes of every version in the browser" = "לפתוח בדפדפן את הערות הגרסה של כל הגרסאות";
 "Later" = "מאוחר יותר";
 "Remind me later" = "להזכיר לי מאוחר יותר";
 "Tomorrow" = "מחר";

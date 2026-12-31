@@ -32,13 +32,17 @@
 "toolbar_remove_paste_stack_action" = "停止粘贴堆栈";
 
 "Updates" = "更新";
-"Tell me about new versions" = "通知我有新版本";
-"Right away" = "立即";
+"Check for new versions every day" = "每天检查是否有新版本";
+"Pop-up about a new version" = "新版本弹窗";
+"When it is out" = "发布时立即显示";
 "Once a week" = "每周一次";
-"Quietly" = "静默";
-"Never check" = "从不检查";
-"Show a small pop-up once for each version" = "每个版本仅显示一次小弹窗";
+"Never" = "从不";
+"Release notes" = "发行说明";
+"All Versions…" = "所有版本…";
+"A new version always shows in the menu and here." = "新版本始终会显示在菜单和此处。";
+"The app looks for a new version only when you ask it to." = "应用仅在你手动检查时查找新版本。";
 "Updates install automatically when you quit." = "退出应用时会自动安装更新。";
+"installs when you quit" = "退出时自动安装";
 "Version %@ is ready" = "版本 %@ 已就绪";
 "What's New and Install…" = "查看更新内容并安装…";
 "Manual check" = "手动检查";
@@ -48,6 +52,8 @@
 "%lld versions newer than yours" = "较新版本数：%lld";
 "What's New…" = "更新内容…";
 "Read the changes and install the update" = "查看改动并安装更新";
+"All Notes" = "全部说明";
+"Open the release notes of every version in the browser" = "在浏览器中打开所有版本的发行说明";
 "Later" = "稍后";
 "Remind me later" = "稍后提醒我";
 "Tomorrow" = "明天";

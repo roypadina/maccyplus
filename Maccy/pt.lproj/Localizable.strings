@@ -32,13 +32,17 @@
 "toolbar_remove_paste_stack_action" = "Parar pilha de colagem";
 
 "Updates" = "Atualizações";
-"Tell me about new versions" = "Avisar sobre novas versões";
-"Right away" = "De imediato";
+"Check for new versions every day" = "Procurar novas versões todos os dias";
+"Pop-up about a new version" = "Janela de aviso de nova versão";
+"When it is out" = "Assim que for lançada";
 "Once a week" = "Uma vez por semana";
-"Quietly" = "Discretamente";
-"Never check" = "Nunca procurar";
-"Show a small pop-up once for each version" = "Mostrar uma janela pequena uma vez por versão";
+"Never" = "Nunca";
+"Release notes" = "Notas de lançamento";
+"All Versions…" = "Todas as versões…";
+"A new version always shows in the menu and here." = "Uma nova versão aparece sempre no menu e aqui.";
+"The app looks for a new version only when you ask it to." = "A aplicação só procura uma nova versão quando o pede.";
 "Updates install automatically when you quit." = "As atualizações são instaladas automaticamente ao sair.";
+"installs when you quit" = "é instalada automaticamente ao sair";
 "Version %@ is ready" = "A versão %@ está pronta";
 "What's New and Install…" = "Novidades e instalação…";
 "Manual check" = "Pesquisa manual";
@@ -48,6 +52,8 @@
 "%lld versions newer than yours" = "Versões mais recentes: %lld";
 "What's New…" = "Novidades…";
 "Read the changes and install the update" = "Leia as alterações e instale a atualização";
+"All Notes" = "Todas as notas";
+"Open the release notes of every version in the browser" = "Abrir as notas de lançamento de todas as versões no navegador";
 "Later" = "Mais tarde";
 "Remind me later" = "Lembrar mais tarde";
 "Tomorrow" = "Amanhã";

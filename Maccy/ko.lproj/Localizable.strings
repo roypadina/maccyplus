@@ -32,13 +32,17 @@
 "toolbar_remove_paste_stack_action" = "붙여넣기 스택 중지";
 
 "Updates" = "업데이트";
-"Tell me about new versions" = "새 버전 알림";
-"Right away" = "즉시";
+"Check for new versions every day" = "매일 새 버전 확인";
+"Pop-up about a new version" = "새 버전 팝업";
+"When it is out" = "출시 즉시";
 "Once a week" = "일주일에 한 번";
-"Quietly" = "조용히";
-"Never check" = "확인 안 함";
-"Show a small pop-up once for each version" = "버전마다 작은 팝업을 한 번만 표시";
+"Never" = "표시 안 함";
+"Release notes" = "릴리스 노트";
+"All Versions…" = "모든 버전…";
+"A new version always shows in the menu and here." = "새 버전은 항상 메뉴와 여기에 표시됩니다.";
+"The app looks for a new version only when you ask it to." = "사용자가 요청할 때만 앱이 새 버전을 확인합니다.";
 "Updates install automatically when you quit." = "앱을 종료하면 업데이트가 자동으로 설치됩니다.";
+"installs when you quit" = "앱을 종료하면 자동으로 설치됨";
 "Version %@ is ready" = "버전 %@이 준비되었습니다";
 "What's New and Install…" = "새로운 기능 및 설치…";
 "Manual check" = "수동 확인";
@@ -48,6 +52,8 @@
 "%lld versions newer than yours" = "더 새로운 버전: %lld개";
 "What's New…" = "새로운 기능…";
 "Read the changes and install the update" = "변경 사항을 읽고 업데이트 설치";
+"All Notes" = "전체 노트";
+"Open the release notes of every version in the browser" = "브라우저에서 모든 버전의 릴리스 노트 열기";
 "Later" = "나중에";
 "Remind me later" = "나중에 다시 알림";
 "Tomorrow" = "내일";

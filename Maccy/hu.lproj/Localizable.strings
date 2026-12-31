@@ -33,13 +33,17 @@
 "toolbar_remove_paste_stack_action" = "Beillesztési verem leállítása";
 
 "Updates" = "Frissítések";
-"Tell me about new versions" = "Értesítsen az új verziókról";
-"Right away" = "Azonnal";
+"Check for new versions every day" = "Új verziók keresése naponta";
+"Pop-up about a new version" = "Felugró ablak az új verzióról";
+"When it is out" = "Amint megjelenik";
 "Once a week" = "Hetente egyszer";
-"Quietly" = "Csendben";
-"Never check" = "Soha ne keressen";
-"Show a small pop-up once for each version" = "Kis felugró ablak megjelenítése verziónként egyszer";
+"Never" = "Soha";
+"Release notes" = "Kiadási megjegyzések";
+"All Versions…" = "Összes verzió…";
+"A new version always shows in the menu and here." = "Az új verzió mindig megjelenik a menüben és itt is.";
+"The app looks for a new version only when you ask it to." = "Az alkalmazás csak akkor keres új verziót, ha kéred.";
 "Updates install automatically when you quit." = "A frissítések kilépéskor automatikusan települnek.";
+"installs when you quit" = "kilépéskor automatikusan települ";
 "Version %@ is ready" = "A(z) %@ verzió elérhető";
 "What's New and Install…" = "Újdonságok és telepítés…";
 "Manual check" = "Kézi ellenőrzés";
@@ -49,6 +53,8 @@
 "%lld versions newer than yours" = "Újabb verziók száma: %lld";
 "What's New…" = "Újdonságok…";
 "Read the changes and install the update" = "A változások elolvasása és a frissítés telepítése";
+"All Notes" = "Összes megjegyzés";
+"Open the release notes of every version in the browser" = "Az összes verzió kiadási megjegyzéseinek megnyitása a böngészőben";
 "Later" = "Később";
 "Remind me later" = "Emlékeztessen később";
 "Tomorrow" = "Holnap";

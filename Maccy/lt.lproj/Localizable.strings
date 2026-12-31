@@ -25,13 +25,17 @@
 "toolbar_remove_paste_stack_action" = "Sustabdyti įklijavimo rietuvę";
 
 "Updates" = "Naujinimai";
-"Tell me about new versions" = "Pranešti apie naujas versijas";
-"Right away" = "Iškart";
+"Check for new versions every day" = "Kasdien tikrinti, ar yra naujų versijų";
+"Pop-up about a new version" = "Iškylantysis langas apie naują versiją";
+"When it is out" = "Vos išleidus";
 "Once a week" = "Kartą per savaitę";
-"Quietly" = "Tyliai";
-"Never check" = "Niekada netikrinti";
-"Show a small pop-up once for each version" = "Rodyti mažą langą vieną kartą kiekvienai versijai";
+"Never" = "Niekada";
+"Release notes" = "Laidos pastabos";
+"All Versions…" = "Visos versijos…";
+"A new version always shows in the menu and here." = "Nauja versija visada rodoma meniu ir čia.";
+"The app looks for a new version only when you ask it to." = "Programa tikrina, ar yra nauja versija, tik jums paprašius.";
 "Updates install automatically when you quit." = "Naujinimai automatiškai įdiegiami uždarant programą.";
+"installs when you quit" = "automatiškai įdiegiama uždarant programą";
 "Version %@ is ready" = "Versija %@ paruošta";
 "What's New and Install…" = "Naujienos ir diegimas…";
 "Manual check" = "Tikrinimas rankiniu būdu";
@@ -41,6 +45,8 @@
 "%lld versions newer than yours" = "Naujesnių versijų skaičius: %lld";
 "What's New…" = "Naujienos…";
 "Read the changes and install the update" = "Perskaitykite pakeitimus ir įdiekite naujinimą";
+"All Notes" = "Visos pastabos";
+"Open the release notes of every version in the browser" = "Atverti visų versijų laidos pastabas naršyklėje";
 "Later" = "Vėliau";
 "Remind me later" = "Priminti vėliau";
 "Tomorrow" = "Rytoj";

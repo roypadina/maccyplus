@@ -28,13 +28,17 @@
 "toolbar_remove_paste_stack_action" = "पेस्ट स्टैक रोकें";
 
 "Updates" = "अपडेट";
-"Tell me about new versions" = "नए संस्करणों की सूचना दें";
-"Right away" = "तुरंत";
+"Check for new versions every day" = "हर दिन नए संस्करणों की जाँच करें";
+"Pop-up about a new version" = "नए संस्करण की पॉप-अप विंडो";
+"When it is out" = "जारी होते ही";
 "Once a week" = "हफ़्ते में एक बार";
-"Quietly" = "चुपचाप";
-"Never check" = "कभी न जाँचें";
-"Show a small pop-up once for each version" = "हर संस्करण के लिए एक बार छोटी पॉप-अप विंडो दिखाएँ";
+"Never" = "कभी नहीं";
+"Release notes" = "रिलीज़ नोट्स";
+"All Versions…" = "सभी संस्करण…";
+"A new version always shows in the menu and here." = "नया संस्करण हमेशा मेनू में और यहाँ दिखता है।";
+"The app looks for a new version only when you ask it to." = "ऐप नए संस्करण की जाँच तभी करता है जब आप कहते हैं।";
 "Updates install automatically when you quit." = "ऐप बंद करने पर अपडेट अपने आप इंस्टॉल होते हैं।";
+"installs when you quit" = "ऐप बंद करने पर अपने आप इंस्टॉल होगा";
 "Version %@ is ready" = "संस्करण %@ तैयार है";
 "What's New and Install…" = "नया क्या है और इंस्टॉल करें…";
 "Manual check" = "मैन्युअल जाँच";
@@ -44,6 +48,8 @@
 "%lld versions newer than yours" = "नए संस्करणों की संख्या: %lld";
 "What's New…" = "नया क्या है…";
 "Read the changes and install the update" = "बदलाव पढ़ें और अपडेट इंस्टॉल करें";
+"All Notes" = "सभी नोट्स";
+"Open the release notes of every version in the browser" = "सभी संस्करणों के रिलीज़ नोट्स ब्राउज़र में खोलें";
 "Later" = "बाद में";
 "Remind me later" = "बाद में याद दिलाएँ";
 "Tomorrow" = "कल";

@@ -32,13 +32,17 @@
 "toolbar_remove_paste_stack_action" = "Stopp innlimingsstabelen";
 
 "Updates" = "Oppdateringer";
-"Tell me about new versions" = "Varsle meg om nye versjoner";
-"Right away" = "Med en gang";
+"Check for new versions every day" = "Se etter nye versjoner hver dag";
+"Pop-up about a new version" = "Varselvindu for ny versjon";
+"When it is out" = "Så snart den kommer ut";
 "Once a week" = "Én gang i uken";
-"Quietly" = "Diskret";
-"Never check" = "Aldri se etter";
-"Show a small pop-up once for each version" = "Vis et lite vindu én gang per versjon";
+"Never" = "Aldri";
+"Release notes" = "Versjonsmerknader";
+"All Versions…" = "Alle versjoner…";
+"A new version always shows in the menu and here." = "En ny versjon vises alltid i menyen og her.";
+"The app looks for a new version only when you ask it to." = "Appen ser bare etter en ny versjon når du ber om det.";
 "Updates install automatically when you quit." = "Oppdateringer installeres automatisk når du avslutter.";
+"installs when you quit" = "installeres automatisk når du avslutter";
 "Version %@ is ready" = "Versjon %@ er klar";
 "What's New and Install…" = "Nyheter og installering…";
 "Manual check" = "Manuell sjekk";
@@ -48,6 +52,8 @@
 "%lld versions newer than yours" = "Nyere versjoner: %lld";
 "What's New…" = "Nyheter…";
 "Read the changes and install the update" = "Les endringene og installer oppdateringen";
+"All Notes" = "Alle merknader";
+"Open the release notes of every version in the browser" = "Åpne versjonsmerknadene for alle versjoner i nettleseren";
 "Later" = "Senere";
 "Remind me later" = "Minn meg på det senere";
 "Tomorrow" = "I morgen";

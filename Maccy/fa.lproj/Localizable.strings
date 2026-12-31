@@ -32,13 +32,17 @@
 "toolbar_remove_paste_stack_action" = "توقف پشتهٔ جای‌گذاری";
 
 "Updates" = "به‌روزرسانی‌ها";
-"Tell me about new versions" = "از نسخه‌های جدید باخبرم کن";
-"Right away" = "فوری";
+"Check for new versions every day" = "هر روز نسخه‌های جدید را بررسی کن";
+"Pop-up about a new version" = "پنجرهٔ بازشوی نسخهٔ جدید";
+"When it is out" = "به‌محض انتشار";
 "Once a week" = "هفته‌ای یک بار";
-"Quietly" = "بی‌سروصدا";
-"Never check" = "هرگز بررسی نکن";
-"Show a small pop-up once for each version" = "برای هر نسخه یک بار پنجرهٔ کوچکی نشان بده";
+"Never" = "هرگز";
+"Release notes" = "یادداشت‌های انتشار";
+"All Versions…" = "همهٔ نسخه‌ها…";
+"A new version always shows in the menu and here." = "نسخهٔ جدید همیشه در منو و اینجا نمایش داده می‌شود.";
+"The app looks for a new version only when you ask it to." = "برنامه فقط وقتی درخواست کنی وجود نسخهٔ جدید را بررسی می‌کند.";
 "Updates install automatically when you quit." = "به‌روزرسانی‌ها هنگام خروج خودکار نصب می‌شوند.";
+"installs when you quit" = "هنگام خروج خودکار نصب می‌شود";
 "Version %@ is ready" = "نسخهٔ %@ آماده است";
 "What's New and Install…" = "تازه‌ها و نصب…";
 "Manual check" = "بررسی دستی";
@@ -48,6 +52,8 @@
 "%lld versions newer than yours" = "نسخه‌های جدیدتر: %lld";
 "What's New…" = "تازه‌ها…";
 "Read the changes and install the update" = "تغییرات را بخوان و به‌روزرسانی را نصب کن";
+"All Notes" = "همهٔ یادداشت‌ها";
+"Open the release notes of every version in the browser" = "یادداشت‌های انتشار همهٔ نسخه‌ها را در مرورگر باز کن";
 "Later" = "بعداً";
 "Remind me later" = "بعداً یادآوری کن";
 "Tomorrow" = "فردا";

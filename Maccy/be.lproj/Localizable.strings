@@ -25,13 +25,17 @@
 "toolbar_remove_paste_stack_action" = "Спыніць стос устаўкі";
 
 "Updates" = "Абнаўленні";
-"Tell me about new versions" = "Паведамляць пра новыя версіі";
-"Right away" = "Адразу";
+"Check for new versions every day" = "Штодня правяраць наяўнасць новых версій";
+"Pop-up about a new version" = "Усплывальнае акно пра новую версію";
+"When it is out" = "Адразу пасля выпуску";
 "Once a week" = "Раз на тыдзень";
-"Quietly" = "Ціха";
-"Never check" = "Ніколі не правяраць";
-"Show a small pop-up once for each version" = "Паказваць невялікае акно адзін раз для кожнай версіі";
+"Never" = "Ніколі";
+"Release notes" = "Нататкі да выпуску";
+"All Versions…" = "Усе версіі…";
+"A new version always shows in the menu and here." = "Новая версія заўсёды паказваецца ў меню і тут.";
+"The app looks for a new version only when you ask it to." = "Праграма правярае наяўнасць новай версіі толькі па вашым запыце.";
 "Updates install automatically when you quit." = "Абнаўленні ўсталёўваюцца аўтаматычна пры выхадзе.";
+"installs when you quit" = "аўтаматычна ўсталюецца пры выхадзе";
 "Version %@ is ready" = "Версія %@ гатовая";
 "What's New and Install…" = "Што новага і ўсталяванне…";
 "Manual check" = "Ручная праверка";
@@ -41,6 +45,8 @@
 "%lld versions newer than yours" = "Колькасць навейшых версій: %lld";
 "What's New…" = "Што новага…";
 "Read the changes and install the update" = "Прачытайце пра змены і ўсталюйце абнаўленне";
+"All Notes" = "Усе нататкі";
+"Open the release notes of every version in the browser" = "Адкрыць нататкі да ўсіх выпускаў у браўзеры";
 "Later" = "Пазней";
 "Remind me later" = "Нагадаць пазней";
 "Tomorrow" = "Заўтра";

@@ -26,13 +26,17 @@
 "toolbar_remove_paste_stack_action" = "Apturēt ielīmēšanas steku";
 
 "Updates" = "Atjauninājumi";
-"Tell me about new versions" = "Ziņot par jaunām versijām";
-"Right away" = "Uzreiz";
+"Check for new versions every day" = "Katru dienu pārbaudīt, vai ir jaunas versijas";
+"Pop-up about a new version" = "Uznirstošais logs par jaunu versiju";
+"When it is out" = "Tiklīdz tā ir izlaista";
 "Once a week" = "Reizi nedēļā";
-"Quietly" = "Klusi";
-"Never check" = "Nekad nepārbaudīt";
-"Show a small pop-up once for each version" = "Rādīt mazu logu vienu reizi katrai versijai";
+"Never" = "Nekad";
+"Release notes" = "Versijas piezīmes";
+"All Versions…" = "Visas versijas…";
+"A new version always shows in the menu and here." = "Jauna versija vienmēr tiek rādīta izvēlnē un šeit.";
+"The app looks for a new version only when you ask it to." = "Lietotne pārbauda, vai ir jauna versija, tikai pēc jūsu pieprasījuma.";
 "Updates install automatically when you quit." = "Aizverot lietotni, atjauninājumi tiek instalēti automātiski.";
+"installs when you quit" = "tiek automātiski instalēts, aizverot lietotni";
 "Version %@ is ready" = "Versija %@ ir gatava";
 "What's New and Install…" = "Jaunumi un instalēšana…";
 "Manual check" = "Manuāla pārbaude";
@@ -42,6 +46,8 @@
 "%lld versions newer than yours" = "Jaunāku versiju skaits: %lld";
 "What's New…" = "Jaunumi…";
 "Read the changes and install the update" = "Izlasiet izmaiņas un instalējiet atjauninājumu";
+"All Notes" = "Visas piezīmes";
+"Open the release notes of every version in the browser" = "Atvērt visu versiju piezīmes pārlūkprogrammā";
 "Later" = "Vēlāk";
 "Remind me later" = "Atgādināt vēlāk";
 "Tomorrow" = "Rīt";

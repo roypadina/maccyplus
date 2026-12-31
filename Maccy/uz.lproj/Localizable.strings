@@ -32,13 +32,17 @@
 "toolbar_remove_paste_stack_action" = "Joylashtirish to‘plamini to‘xtatish";
 
 "Updates" = "Yangilanishlar";
-"Tell me about new versions" = "Yangi versiyalar haqida xabar ber";
-"Right away" = "Darhol";
+"Check for new versions every day" = "Har kuni yangi versiyalarni tekshir";
+"Pop-up about a new version" = "Yangi versiya haqida qalqib chiquvchi oyna";
+"When it is out" = "Chiqishi bilan";
 "Once a week" = "Haftada bir marta";
-"Quietly" = "Jim";
-"Never check" = "Hech qachon tekshirma";
-"Show a small pop-up once for each version" = "Har bir versiya uchun kichik oynani bir marta ko‘rsat";
+"Never" = "Hech qachon";
+"Release notes" = "Versiya eslatmalari";
+"All Versions…" = "Barcha versiyalar…";
+"A new version always shows in the menu and here." = "Yangi versiya har doim menyuda va shu yerda ko‘rinadi.";
+"The app looks for a new version only when you ask it to." = "Ilova yangi versiyani faqat o‘zingiz so‘raganingizda tekshiradi.";
 "Updates install automatically when you quit." = "Chiqishda yangilanishlar avtomatik o‘rnatiladi.";
+"installs when you quit" = "chiqishda avtomatik o‘rnatiladi";
 "Version %@ is ready" = "%@ versiyasi tayyor";
 "What's New and Install…" = "Yangiliklar va o‘rnatish…";
 "Manual check" = "Qo‘lda tekshirish";
@@ -48,6 +52,8 @@
 "%lld versions newer than yours" = "Yangiroq versiyalar soni: %lld";
 "What's New…" = "Yangiliklar…";
 "Read the changes and install the update" = "O‘zgarishlarni o‘qing va yangilanishni o‘rnating";
+"All Notes" = "Barcha eslatmalar";
+"Open the release notes of every version in the browser" = "Barcha versiyalarning eslatmalarini brauzerda oching";
 "Later" = "Keyinroq";
 "Remind me later" = "Keyinroq eslat";
 "Tomorrow" = "Ertaga";

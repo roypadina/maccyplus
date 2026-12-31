@@ -32,13 +32,17 @@
 "toolbar_remove_paste_stack_action" = "Зупинити стос вставлення";
 
 "Updates" = "Оновлення";
-"Tell me about new versions" = "Сповіщати про нові версії";
-"Right away" = "Одразу";
+"Check for new versions every day" = "Щодня перевіряти наявність нових версій";
+"Pop-up about a new version" = "Спливне вікно про нову версію";
+"When it is out" = "Одразу після випуску";
 "Once a week" = "Раз на тиждень";
-"Quietly" = "Тихо";
-"Never check" = "Ніколи не перевіряти";
-"Show a small pop-up once for each version" = "Показувати невелике вікно раз для кожної версії";
+"Never" = "Ніколи";
+"Release notes" = "Примітки до випуску";
+"All Versions…" = "Усі версії…";
+"A new version always shows in the menu and here." = "Нова версія завжди відображається в меню й тут.";
+"The app looks for a new version only when you ask it to." = "Застосунок перевіряє наявність нової версії лише за вашим запитом.";
 "Updates install automatically when you quit." = "Оновлення встановлюються автоматично під час виходу.";
+"installs when you quit" = "автоматично встановлюється під час виходу";
 "Version %@ is ready" = "Версія %@ готова";
 "What's New and Install…" = "Що нового й установлення…";
 "Manual check" = "Ручна перевірка";
@@ -48,6 +52,8 @@
 "%lld versions newer than yours" = "Кількість новіших версій: %lld";
 "What's New…" = "Що нового…";
 "Read the changes and install the update" = "Дізнайтеся про зміни та встановіть оновлення";
+"All Notes" = "Усі примітки";
+"Open the release notes of every version in the browser" = "Відкрити примітки до всіх випусків у браузері";
 "Later" = "Пізніше";
 "Remind me later" = "Нагадати пізніше";
 "Tomorrow" = "Завтра";

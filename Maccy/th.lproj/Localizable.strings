@@ -32,13 +32,17 @@
 "toolbar_remove_paste_stack_action" = "หยุดกองการวาง";
 
 "Updates" = "รายการอัปเดต";
-"Tell me about new versions" = "แจ้งเมื่อมีเวอร์ชันใหม่";
-"Right away" = "ทันที";
+"Check for new versions every day" = "ตรวจสอบเวอร์ชันใหม่ทุกวัน";
+"Pop-up about a new version" = "หน้าต่างแจ้งเตือนเวอร์ชันใหม่";
+"When it is out" = "ทันทีที่เผยแพร่";
 "Once a week" = "สัปดาห์ละครั้ง";
-"Quietly" = "แบบเงียบ";
-"Never check" = "ไม่ตรวจสอบ";
-"Show a small pop-up once for each version" = "แสดงหน้าต่างเล็กหนึ่งครั้งต่อเวอร์ชัน";
+"Never" = "ไม่แสดงเลย";
+"Release notes" = "บันทึกประจำรุ่น";
+"All Versions…" = "ทุกเวอร์ชัน…";
+"A new version always shows in the menu and here." = "เวอร์ชันใหม่จะแสดงในเมนูและที่นี่เสมอ";
+"The app looks for a new version only when you ask it to." = "แอปจะตรวจสอบเวอร์ชันใหม่เฉพาะเมื่อคุณสั่งให้ตรวจสอบ";
 "Updates install automatically when you quit." = "ระบบจะติดตั้งอัปเดตอัตโนมัติเมื่อออกจากแอป";
+"installs when you quit" = "ติดตั้งอัตโนมัติเมื่อออกจากแอป";
 "Version %@ is ready" = "เวอร์ชัน %@ พร้อมแล้ว";
 "What's New and Install…" = "มีอะไรใหม่และติดตั้ง…";
 "Manual check" = "ตรวจสอบด้วยตนเอง";
@@ -48,6 +52,8 @@
 "%lld versions newer than yours" = "เวอร์ชันที่ใหม่กว่า: %lld";
 "What's New…" = "มีอะไรใหม่…";
 "Read the changes and install the update" = "อ่านการเปลี่ยนแปลงและติดตั้งอัปเดต";
+"All Notes" = "บันทึกทั้งหมด";
+"Open the release notes of every version in the browser" = "เปิดบันทึกประจำรุ่นของทุกเวอร์ชันในเบราว์เซอร์";
 "Later" = "ไว้ทีหลัง";
 "Remind me later" = "เตือนฉันในภายหลัง";
 "Tomorrow" = "พรุ่งนี้";

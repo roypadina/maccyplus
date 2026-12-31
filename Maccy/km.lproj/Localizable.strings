@@ -25,13 +25,17 @@
 "toolbar_remove_paste_stack_action" = "បញ្ឈប់ជង់បិទភ្ជាប់";
 
 "Updates" = "បច្ចុប្បន្នភាព";
-"Tell me about new versions" = "ជូនដំណឹងអំពីកំណែថ្មី";
-"Right away" = "ភ្លាមៗ";
+"Check for new versions every day" = "ពិនិត្យរកកំណែថ្មីរៀងរាល់ថ្ងៃ";
+"Pop-up about a new version" = "ផ្ទាំងលោតសម្រាប់កំណែថ្មី";
+"When it is out" = "ពេលចេញផ្សាយភ្លាម";
 "Once a week" = "ម្តងក្នុងមួយសប្តាហ៍";
-"Quietly" = "ស្ងាត់ៗ";
-"Never check" = "មិនពិនិត្យទេ";
-"Show a small pop-up once for each version" = "បង្ហាញផ្ទាំងតូចម្តងសម្រាប់កំណែនីមួយៗ";
+"Never" = "មិនដែល";
+"Release notes" = "កំណត់ចំណាំការចេញផ្សាយ";
+"All Versions…" = "កំណែទាំងអស់…";
+"A new version always shows in the menu and here." = "កំណែថ្មីតែងតែបង្ហាញក្នុងម៉ឺនុយ និងនៅទីនេះ។";
+"The app looks for a new version only when you ask it to." = "កម្មវិធីពិនិត្យរកកំណែថ្មីតែនៅពេលអ្នកស្នើប៉ុណ្ណោះ។";
 "Updates install automatically when you quit." = "បច្ចុប្បន្នភាពដំឡើងដោយស្វ័យប្រវត្តិពេលចាកចេញ។";
+"installs when you quit" = "ដំឡើងដោយស្វ័យប្រវត្តិពេលចាកចេញពីកម្មវិធី";
 "Version %@ is ready" = "កំណែ %@ រួចរាល់";
 "What's New and Install…" = "អ្វីថ្មី និងដំឡើង…";
 "Manual check" = "ពិនិត្យដោយដៃ";
@@ -41,6 +45,8 @@
 "%lld versions newer than yours" = "ចំនួនកំណែថ្មីជាង៖ %lld";
 "What's New…" = "អ្វីថ្មី…";
 "Read the changes and install the update" = "អានការផ្លាស់ប្តូរ ហើយដំឡើងបច្ចុប្បន្នភាព";
+"All Notes" = "កំណត់ចំណាំទាំងអស់";
+"Open the release notes of every version in the browser" = "បើកកំណត់ចំណាំការចេញផ្សាយនៃកំណែទាំងអស់ក្នុងកម្មវិធីរុករក";
 "Later" = "ពេលក្រោយ";
 "Remind me later" = "រំលឹកពេលក្រោយ";
 "Tomorrow" = "ថ្ងៃស្អែក";

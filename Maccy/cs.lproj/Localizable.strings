@@ -27,13 +27,17 @@
 "toolbar_remove_paste_stack_action" = "Zastavit zásobník vložení";
 
 "Updates" = "Aktualizace";
-"Tell me about new versions" = "Upozorňovat na nové verze";
-"Right away" = "Ihned";
+"Check for new versions every day" = "Každý den kontrolovat nové verze";
+"Pop-up about a new version" = "Okno s upozorněním na novou verzi";
+"When it is out" = "Hned po vydání";
 "Once a week" = "Jednou týdně";
-"Quietly" = "Potichu";
-"Never check" = "Nikdy nekontrolovat";
-"Show a small pop-up once for each version" = "Zobrazit malé okno jednou pro každou verzi";
+"Never" = "Nikdy";
+"Release notes" = "Poznámky k vydání";
+"All Versions…" = "Všechny verze…";
+"A new version always shows in the menu and here." = "Nová verze se vždy zobrazí v nabídce i zde.";
+"The app looks for a new version only when you ask it to." = "Aplikace zkontroluje dostupnost nové verze, jen když o to požádáte.";
 "Updates install automatically when you quit." = "Aktualizace se automaticky nainstalují při ukončení.";
+"installs when you quit" = "při ukončení se automaticky nainstaluje";
 "Version %@ is ready" = "Verze %@ je připravena";
 "What's New and Install…" = "Novinky a instalace…";
 "Manual check" = "Ruční kontrola";
@@ -43,6 +47,8 @@
 "%lld versions newer than yours" = "Počet novějších verzí: %lld";
 "What's New…" = "Novinky…";
 "Read the changes and install the update" = "Přečíst změny a nainstalovat aktualizaci";
+"All Notes" = "Všechny poznámky";
+"Open the release notes of every version in the browser" = "Otevřít poznámky ke všem verzím v prohlížeči";
 "Later" = "Později";
 "Remind me later" = "Připomenout později";
 "Tomorrow" = "Zítra";
