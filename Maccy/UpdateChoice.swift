@@ -56,8 +56,8 @@ struct UpdateSettingsGroup: View {
     @ObservedObject var notice: UpdateNotice
 
     var body: some View {
-        UpdateSettingsRows(checks: Binding(get: { notice.checks }, set: notice.setChecks),
-                           choice: Binding(get: { notice.choice }, set: notice.choose),
+        UpdateSettingsRows(checks: Binding(get: { notice.checks }, set: { notice.setChecks($0) }),
+                           choice: Binding(get: { notice.choice }, set: { notice.choose($0) }),
                            automaticInstall: notice.automaticInstall, version: notice.offeredVersion,
                            canCheck: notice.canCheck, showWhatsNew: notice.showWhatsNew,
                            openReleaseNotes: notice.openReleaseNotes, check: notice.checkForUpdates)
