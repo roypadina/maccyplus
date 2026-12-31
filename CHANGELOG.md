@@ -47,13 +47,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Usage data (when on) also says how the app was installed (Homebrew or download), Sparkle's update settings, launches and whether the last run quit normally, how often Settings, the Guide and What's New are opened, and the rest of your settings as on/off, choices or counts (never what you copied, shortcut keys, rule or plugin names). README › Usage data lists every field.
 
 ### Fixed
-- The Ko-fi card no longer appears right after an action shortcut that only beeped (for example, no rule matched).
-- The Ko-fi and feedback cards stay away while "Paste automatically" is on but MaccyPlus has no Accessibility permission, so a paste that did not happen is never followed by a card.
+- The feedback card stays away while "Paste automatically" is on but MaccyPlus has no Accessibility permission, so a paste that did not happen is never followed by it.
 
 ## [2.13.2] - 2026-12-15
 
 ### Changed
-- The Ko-fi card closes by itself when a call starts (it asks again in 2 weeks), so it never sits over a call.
 - What's New now ends with a "Fixes in this update" page that lists the bug fixes of each release, starting with the fixes from 2.13.1.
 
 ## [2.13.1] - 2026-12-14
@@ -68,20 +66,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - **Report a Bug…** and **Request a Feature…** in the menu-bar icon's right-click menu: write it in the app and it becomes a GitHub issue, no GitHub account needed. You choose whether to include the app and Mac details (versions, Accessibility, Paste automatically on/off, number of rules).
-- Now and then, at the same quiet moment as the Ko-fi card, a small card asks whether anything is broken or missing. "Don't Ask Again" stops it for good.
+- Now and then a small card asks whether anything is broken or missing. "Don't Ask Again" stops it for good.
 - Anonymous usage data, sent once a day (app and macOS version, which settings are on, counts such as picks from history). Turn it off in Settings › General › Share anonymous usage data. Details in the README.
-
-### Changed
-- After you send a bug report, the Ko-fi card waits until the next version or 30 days.
-- Tipped on Ko-fi? Add your Ko-fi name to a feature request and it goes to the front of the queue.
 
 ## [2.12.1] - 2026-12-10
 
 ### Changed
 - What's New after updates is always on; the Settings switch is gone.
-
-### Fixed
-- After the Guide or What's New opens by itself, the support card stays away for a day, also across a relaunch.
 
 ## [2.12.0] - 2026-12-07
 
@@ -90,9 +81,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - What's New after updates: when an update brings new features, a short What's New window shows them, once. A launch at login opens nothing; the right-click menu marks "What's New in MaccyPlus" as New until you open it. Turn it off in Settings › General › Show What's New after updates.
 - Check for Updates… and MaccyPlus Guide at the bottom of the history popup.
 - Indonesian translation (from Maccy 2.8.0).
-
-### Changed
-- The Ko-fi card's receipt shows since when it counts ("Since" the day you installed 2.11.0) instead of today's date, and the card stays away for up to a day after the Guide or What's New opened by itself.
 
 ### Fixed
 - A pinned item that has no free shortcut key no longer runs on an unrelated key press (from Maccy 2.8.0).
@@ -110,8 +98,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.11.0] - 2026-11-14
 
-### Added
-- Ko-fi support card: about 20 seconds after you pick an item from the history (copy or paste), or a rule action finishes, a small receipt card may ask for a tip. It waits until 7 days after you install or update to this version, and until more than 60 picks from the history. It asks at most 3 times a year, only when you used the Mac in the last 10 seconds and are not typing, and never while the history popup, a MaccyPlus window, an update prompt or a menu is open, the screen is locked or the microphone is in use. "Ask me in 2 weeks" snoozes it. "Nope, don't ask again" keeps it quiet until the next major version, and for at least 90 days. A card still open when you open the history popup, a MaccyPlus window or an update prompt, or when the Mac sleeps or locks, closes and counts as a snooze; one left unanswered for 5 minutes, or 2 minutes without input, fades and counts as a snooze too. The card never takes keyboard focus, and the same three choices head the right-click menu while it shows, for keyboard and VoiceOver users. Hold ⌥ in the right-click menu for "Show Support Prompt Now" to preview it. The pick and rule-action counts (since this version) stay on your Mac, in the app's preferences; nothing is sent.
+### Changed
+- Maintenance release: small internal fixes.
 
 ## [2.10.4] - 2026-11-04
 
@@ -169,7 +157,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [2.8.3] - 2026-10-23
 
 ### Added
-- About: request a feature / contribute. Two new buttons in the About window open the feature-request form and CONTRIBUTING.md; Ko-fi supporters' requests go to the front of the queue.
+- About: request a feature / contribute. Two new buttons in the About window open the feature-request form and CONTRIBUTING.md.
 
 ## [2.8.2] - 2026-10-23
 
@@ -194,17 +182,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [2.7.3] - 2026-10-03
 
 ### Changed
-- New About window: everything fits, MaccyPlus credits and Ko-fi up front, links point to the MaccyPlus fork; original Maccy credits kept below.
+- New About window: everything fits, MaccyPlus credits up front, links point to the MaccyPlus fork; original Maccy credits kept below.
 
 ## [2.7.2] - 2026-10-03
 
 ### Changed
-- About panel keeps the original Maccy credits first; MaccyPlus credits and Ko-fi link follow below.
+- About panel keeps the original Maccy credits first; MaccyPlus credits follow below.
 
 ## [2.7.1] - 2026-10-03
 
 ### Added
-- About panel credits the author and links to Ko-fi and GitHub; README Ko-fi support section.
+- About panel credits the author and links to GitHub.
 
 ## [2.7.0] - 2026-10-02
 
